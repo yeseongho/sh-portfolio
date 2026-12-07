@@ -871,7 +871,7 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
           key={clickCount}
           className="absolute -top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap animate-bounce"
         >
-          <div className="relative bg-white text-[#0F172A] px-4 py-2 rounded-2xl border-2 border-[#4D7CFE] shadow-[0_8px_24px_rgba(77,124,254,0.45)] text-xs sm:text-sm font-bold tracking-tight">
+          <div className="hero-greeting relative bg-white text-[#0F172A] px-4 py-2 rounded-2xl border-2 border-[#4D7CFE] shadow-[0_8px_24px_rgba(77,124,254,0.45)] text-xs sm:text-sm font-bold tracking-tight">
             {t("안녕하세요 잘부탁드립니다")}
             <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r-2 border-b-2 border-[#4D7CFE] rotate-45" />
           </div>
@@ -879,7 +879,7 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
       )}
 
       {/* 배경 발광 */}
-      <div className="absolute w-72 h-72 rounded-full bg-[#4D7CFE]/15 blur-3xl pointer-events-none" />
+      <div className="hero-character-glow absolute w-72 h-72 rounded-full bg-[#4D7CFE]/15 blur-3xl pointer-events-none" />
 
       <button
         type="button"
@@ -889,7 +889,7 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
       >
         <svg
           viewBox="0 0 260 225"
-          className="w-[260px] h-[225px] sm:w-[300px] sm:h-[260px] drop-shadow-[0_14px_28px_rgba(5,10,28,0.85)]"
+          className="hero-character-art w-[260px] h-[225px] sm:w-[300px] sm:h-[260px] drop-shadow-[0_14px_28px_rgba(5,10,28,0.85)]"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -1060,7 +1060,7 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
           )}
 
           {/* 바닥 그림자 */}
-          <ellipse cx="132" cy="208" rx="108" ry="6" fill="#050917" opacity="0.85" />
+          <ellipse className="hero-ground-shadow" cx="132" cy="208" rx="108" ry="6" fill="#050917" opacity="0.85" />
 
           {/* 캐릭터 본체 */}
           <g className={isSleeping ? "" : "animate-hero-breathe"}>
@@ -4196,6 +4196,25 @@ export default function App() {
 
         html[data-sh-theme="light"] body { background: #ffffff; color: #172554; }
         [data-portfolio-theme="light"] { background-color: #fff; color: #172554; }
+
+        /* Light-mode character: soft blue halo and subtle contact shadow. */
+        [data-portfolio-theme="light"] .hero-character-glow {
+          background: radial-gradient(ellipse at center, rgba(147,197,253,.18) 0%, rgba(191,219,254,.09) 42%, transparent 72%);
+          filter: blur(18px);
+        }
+        [data-portfolio-theme="light"] .hero-character-art {
+          filter: drop-shadow(0 3px 5px rgba(45,67,110,.10));
+        }
+        [data-portfolio-theme="light"] .hero-ground-shadow {
+          fill: #64748b;
+          opacity: .20;
+          rx: 88px;
+          ry: 4px;
+        }
+        [data-portfolio-theme="light"] .hero-greeting {
+          box-shadow: 0 4px 12px rgba(77,124,254,.15);
+        }
+
         [data-portfolio-theme="light"] .bento-card { background: linear-gradient(155deg,#fff,#f1f5ff); border-color:#c3d0ed; box-shadow:0 6px 20px rgba(38,63,116,.10); }
         [data-portfolio-theme="light"] .bento-card-interactive:hover { border-color:#5379d9; box-shadow:0 10px 24px rgba(38,63,116,.16); }
         [data-portfolio-theme="light"] [class*="bg-[#0B1736]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
