@@ -738,31 +738,11 @@ const readPreference = (key, fallback, allowed) => {
   try { const value = localStorage.getItem(key); return allowed.includes(value) ? value : fallback; } catch { return fallback; }
 };
 
-const PixelCloud = ({ className = "", variant = "blue" }) => (
-  <svg
-    viewBox="0 0 64 28"
-    className={className}
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    shapeRendering="crispEdges"
-  >
-    {variant === "blue" ? (
-      <>
-        <rect x="20" y="2" width="20" height="4" fill="#6E8BFF" />
-        <rect x="14" y="6" width="32" height="4" fill="#5D7CF6" />
-        <rect x="8" y="10" width="44" height="4" fill="#4D7CFE" />
-        <rect x="4" y="14" width="54" height="4" fill="#3B63D6" />
-        <rect x="2" y="18" width="60" height="4" fill="#2A469E" />
-        <rect x="8" y="22" width="48" height="4" fill="#1D3173" />
-      </>
-    ) : (
-      <>
-        <rect x="22" y="4" width="16" height="4" fill="#374B8A" />
-        <rect x="14" y="8" width="32" height="4" fill="#2B3C73" />
-        <rect x="6" y="12" width="48" height="4" fill="#212F5E" />
-        <rect x="10" y="16" width="40" height="4" fill="#182349" />
-      </>
-    )}
+const ComicCloud = ({ className = "", variant = "blue" }) => (
+  <svg viewBox="0 0 160 90" className={className} aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <path d="M45 74 Q20 85 16 65 Q-2 51 17 39 Q10 17 35 20 Q45 -2 68 13 Q89 -4 105 17 Q133 7 139 32 Q161 39 150 58 Q143 77 119 70 L105 83 L99 68 Q80 87 66 72 L48 86 Z" fill="#fffaf0" stroke="#171717" strokeWidth="3.5" strokeLinejoin="round"/>
+    <path d="M22 45 Q37 57 51 47 Q53 66 74 62 M112 24 Q99 37 111 46 M120 61 Q134 58 138 46" fill="none" stroke="#d8d5ce" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M4 16 L14 25 M148 9 L140 20 M155 77 L145 73" stroke="#171717" strokeWidth="3" strokeLinecap="round"/>
   </svg>
 );
 
@@ -2395,9 +2375,9 @@ const LoadingScreen = ({ onComplete }) => {
         <span className="absolute top-20 left-[38%] w-1.5 h-1.5 bg-[#81D4FF] animate-pulse" />
         <span className="absolute top-10 right-[25%] w-1 h-1 bg-white/70" />
         <span className="absolute top-28 right-[14%] w-1.5 h-1.5 bg-[#A78BFA] animate-pulse" />
-        <PixelCloud className="absolute top-14 -left-4 w-32 sm:w-44 opacity-90" variant="blue" />
-        <PixelCloud className="absolute top-8 right-6 w-28 sm:w-36 opacity-80" variant="dark" />
-        <PixelCloud className="absolute top-36 left-[12%] w-24 opacity-70" variant="dark" />
+        <ComicCloud className="absolute top-14 -left-4 w-32 sm:w-44 opacity-90" variant="blue" />
+        <ComicCloud className="absolute top-8 right-6 w-28 sm:w-36 opacity-80" variant="dark" />
+        <ComicCloud className="absolute top-36 left-[12%] w-24 opacity-70" variant="dark" />
       </div>
 
       {/* 중앙 LOADING... 웨이브 애니메이션 & 픽셀 분할 진행 바 */}
@@ -2724,15 +2704,16 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
   const featuredProjects = PROJECTS_DATA.slice(0, 2);
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="comic-home space-y-10 pb-12">
       {/* 상단 히어로 & STATUS 섹션 */}
-      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
-        <div className="lg:col-span-5 space-y-5">
+      <section className="comic-hero relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
+        <div className="comic-issue"><span>SH / THE PORTFOLIO</span><span>VOL. 01 · 2026</span></div>
+        <div className="comic-intro lg:col-span-5 space-y-5">
           <div className="space-y-2">
             <p className="font-display font-bold text-lg sm:text-xl text-[#E2E8F0] tracking-tight">
               {PROFILE_DATA.heroGreeting}
             </p>
-            <h1 className="font-pixel text-3xl sm:text-4xl xl:text-[42px] leading-tight text-white drop-shadow-[0_3px_0_#2563EB]">
+            <h1 className="comic-name font-pixel text-3xl sm:text-4xl xl:text-[42px] leading-tight text-white">
               {PROFILE_DATA.heroName}
             </h1>
           </div>
@@ -2755,7 +2736,10 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 중앙 오리지널 치비 일러스트 캐릭터 */}
-        <div className="lg:col-span-4 flex justify-center">
+        <div className="comic-character lg:col-span-4 flex justify-center relative">
+          <svg className="comic-effects" viewBox="0 0 320 280" aria-hidden="true"><g fill="#17212b"><path d="M18 65l34 12-39-3z M27 48l28 21-22-29z M278 200l28 14-33-5z M284 189l24 1-22 6z"/><path d="M270 24l6 13 14 4-14 5-5 14-5-14-14-5 14-4z" fill="#fff" stroke="#171717" strokeWidth="2"/><path d="M40 213l4 9 10 3-10 3-4 10-4-10-10-3 10-3z" fill="#fff" stroke="#171717" strokeWidth="2"/></g></svg>
+          <ComicCloud className="comic-puff puff-left" />
+          <ComicCloud className="comic-puff puff-right" />
           <HeroPixelCharacter
             onCharacterClick={(unlocked) => {
               if (unlocked) onTriggerFireworks();
@@ -2764,7 +2748,7 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 우측 STATUS 카드 */}
-        <div className="lg:col-span-3">
+        <div className="comic-status lg:col-span-3">
           <div className="bento-card p-5 relative overflow-hidden">
             <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#2A3C6E]">
               <span className="font-display font-bold text-xs tracking-widest text-[#E2E8F0] uppercase">
@@ -2806,17 +2790,18 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
       {/* 중단 Bento Grid 6개 메뉴 카드 */}
       <section aria-label={t("주요 메뉴 바로가기")}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {bentoItems.map((item) => (
+          {bentoItems.map((item, index) => (
             <button
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className="bento-card bento-card-interactive group p-5 sm:p-6 flex items-center gap-4 text-left"
+              className="comic-menu bento-card bento-card-interactive group p-5 sm:p-6 flex items-center gap-4 text-left"
             >
               <div className="shrink-0 w-14 h-14 rounded-xl bg-[#0D152C] border border-[#283B6E] flex items-center justify-center group-hover:border-[#60A5FA] transition-colors">
                 <BentoMenuIcon type={item.icon} />
               </div>
               <div className="min-w-0 flex-1">
+                <span className="comic-index">CH. {String(index + 1).padStart(2,"0")}</span>
                 <h2 className="font-display font-bold text-lg text-white group-hover:text-[#81D4FF] transition-colors">
                   {item.title}
                 </h2>
@@ -3702,10 +3687,10 @@ const AwardsView = () => {
   const awards = localize(BASE_AWARDS_DATA, lang);
   const certs = localize(BASE_CERTIFICATIONS_DATA, lang);
   const all = [...awards, ...certs];
-  const [filter, setFilter] = useState("all");
+  
   const [selectedId, setSelectedId] = useState(all[0].id);
   const [imageError, setImageError] = useState(false);
-  const items = filter === "awards" ? awards : filter === "certs" ? certs : all;
+  const items = all;
   const selected = items.find(i => i.id === selectedId) || items[0];
   const evidence = AWARD_EVIDENCE[selected.id] || {};
   const tier = item => AWARD_TIERS[item.id] || ["인증", "Credential", "blue"];
@@ -3713,22 +3698,26 @@ const AwardsView = () => {
   useEffect(() => setImageError(false), [selected.id]);
   const select = id => { setSelectedId(id); setImageError(false); };
   return <div className="space-y-7 pb-12 achievement-page">
-    <div className="flex items-center gap-3"><BentoMenuIcon type="awards"/><div><span className="font-display text-xs tracking-widest text-[#81D4FF]">ACHIEVEMENT COLLECTION</span><h1 className="font-pixel text-2xl sm:text-3xl text-white mt-2">Awards</h1></div></div>
+    <div className="flex items-center gap-3"><BentoMenuIcon type="awards"/><div><span className="font-display text-xs tracking-widest text-[#81D4FF]">ACHIEVEMENT COLLECTION</span><h1 className="font-pixel text-2xl sm:text-3xl text-white mt-2">ACHIEVEMENTS!</h1></div></div>
     <section className="bento-card p-5 sm:p-7 space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap"><div><p className="font-display text-xs tracking-widest text-[#81D4FF]">PLAYER RECORD</p><h2 className="text-xl font-bold text-white mt-1">{en ? "Achievement collection" : "업적 컬렉션"}</h2></div><span className="achievement-unlocked"><CheckCircle2 className="w-4 h-4"/> UNLOCKED {String(all.length).padStart(2,"0")}</span></div>
       <div className="grid grid-cols-3 gap-2 sm:gap-4">{[[all.length,en?"Total":"전체 업적"],[awards.length,en?"Awards":"수상"],[certs.length,en?"Credentials":"자격·역량"]].map(([n,label]) => <div key={label} className="achievement-stat"><span className="font-pixel text-lg sm:text-2xl">{String(n).padStart(2,"0")}</span><span className="text-xs text-[#94A3B8] mt-2">{label}</span></div>)}</div>
       <div className="flex gap-1.5" aria-hidden="true">{all.map(i=><span key={i.id} className="achievement-slot" style={{background: i.type === "AWARD" ? "#527cfa" : "#7b65d6"}}/>)}</div>
       <p className="text-xs text-[#94A3B8]">{en ? "Collected awards and credentials · select a badge to explore its details." : "획득한 수상 및 자격 업적 · 배지를 선택해 상세 기록을 확인하세요."}</p>
     </section>
-    <div className="flex flex-wrap gap-2" aria-label={en?"Filter achievements":"업적 분류"}>{[["all",en?"All":"전체",all.length],["awards",en?"Awards":"수상",awards.length],["certs",en?"Credentials":"자격·역량",certs.length]].map(([id,label,count])=><button type="button" key={id} aria-pressed={filter===id} onClick={()=>{setFilter(id);select((id==="awards"?awards:id==="certs"?certs:all)[0].id);}} className="achievement-filter">{label} <span>{count}</span></button>)}</div>
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
-      <section className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label={en?"Achievement badges":"업적 배지 목록"}>
-        {items.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
+      <div className="lg:col-span-3 space-y-6">
+      {[{id:"awards", list:awards, title:en?"Awards":"수상경력", label:"01 / AWARDS", Icon:Trophy},{id:"credentials", list:certs, title:en?"Certifications & competency":"자격증 및 SW 역량", label:"02 / CREDENTIALS", Icon:Award}].map(({id,list,title,label,Icon}) => <section key={id} className={`comic-record-group ${id}`} aria-label={title}>
+        <div className="comic-record-heading"><Icon className="w-6 h-6"/><div><span>{label}</span><h2>{title}</h2></div><strong>{String(list.length).padStart(2,"0")}</strong></div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 sm:p-4">
+        {list.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
           <div className="flex items-center justify-between gap-2"><div className={`achievement-icon tier-${tier(item)[2]}`}><AwardPixelIcon type={item.iconType}/></div><div className="text-right"><span className="text-[10px] font-display text-[#81D4FF]">UNLOCKED</span><div className={`achievement-rank tier-${tier(item)[2]}`}>{tier(item)[en?1:0]}</div></div></div>
           <div><h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">{item.title}</h3><p className="text-xs text-[#94A3B8] mt-1">{item.issuer}</p></div>
           <div className="flex items-center justify-between text-xs text-[#94A3B8]"> <span>{date(item) || (en?"View record":"기록 보기")}</span><ChevronRight className="w-4 h-4"/></div>
         </button>)}
-      </section>
+        </div>
+      </section>)}
+      </div>
       <section className="lg:col-span-2 bento-card p-5 sm:p-6 space-y-4 lg:sticky lg:top-24" aria-label={en?"Selected achievement":"선택한 업적 상세"} aria-live="polite">
         <div className="flex items-center gap-3"><div className={`achievement-icon achievement-icon-large tier-${tier(selected)[2]}`}><AwardPixelIcon type={selected.iconType}/></div><div><span className="font-display text-xs text-[#81D4FF]">ACHIEVEMENT UNLOCKED</span><div className={`achievement-rank tier-${tier(selected)[2]}`}>{tier(selected)[en?1:0]}</div></div></div>
         <h2 className="text-xl font-bold text-white">{selected.title}</h2>
@@ -3979,8 +3968,8 @@ const ContactView = () => {
   return (
     <div className="space-y-8 pb-12">
       <div className="bento-card p-8 sm:p-12 text-center space-y-5 relative overflow-hidden">
-        <PixelCloud className="absolute top-6 left-6 w-28 opacity-40 pointer-events-none" variant="blue" />
-        <PixelCloud className="absolute bottom-6 right-6 w-28 opacity-40 pointer-events-none" variant="dark" />
+        <ComicCloud className="absolute top-6 left-6 w-28 opacity-40 pointer-events-none" variant="blue" />
+        <ComicCloud className="absolute bottom-6 right-6 w-28 opacity-40 pointer-events-none" variant="dark" />
 
         <span className="inline-block px-3.5 py-1 rounded-full text-xs font-display font-semibold bg-[#182956] text-[#81D4FF] border border-[#4D7CFE]/50">
           GET IN TOUCH
@@ -4071,11 +4060,11 @@ const ContactView = () => {
  * ============================================================================
  */
 export default function App() {
-  const [theme, setTheme] = useState(() => readPreference("sh_theme", "dark", ["dark", "light"]));
+  const [theme, setTheme] = useState(() => readPreference("sh_comic_v3_theme", "light", ["dark", "light"]));
   const [lang, setLang] = useState(() => readPreference("sh_lang", "ko", ["ko", "en"]));
   const t = value => localize(value, lang);
   useEffect(() => {
-    try { localStorage.setItem("sh_theme", theme); localStorage.setItem("sh_lang", lang); } catch {}
+    try { localStorage.setItem("sh_comic_v3_theme", theme); localStorage.setItem("sh_lang", lang); } catch {}
     document.documentElement.lang = lang;
     document.documentElement.dataset.shTheme = theme;
     return () => { delete document.documentElement.dataset.shTheme; };
@@ -4119,7 +4108,7 @@ export default function App() {
     <PortfolioContext.Provider value={{lang, t}}>
     <div data-portfolio-theme={theme} className="min-h-screen bg-[#090E20] text-[#F1F5F9] retro-grid-bg flex flex-col selection:bg-[#4D7CFE] selection:text-white">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
         .resume-download { background:#315bc9; color:#fff; border:1px solid #7197ff; transition:transform .2s, background .2s; }
         .resume-download:hover { background:#2448ad; transform:translateY(-2px); }
@@ -4456,6 +4445,55 @@ export default function App() {
             transition: none !important;
           }
         }
+
+        /* SKY COMIC V3 — no radial rays, no conic gradients */
+        [data-portfolio-theme] { --ink:#101820; --paper:#203244; --canvas:#142331; --fg:#f2fbff; --muted:#bad1df; --accent:#6dcef5; --dot:rgba(109,206,245,.16); --panel:#244359; }
+        [data-portfolio-theme="light"] { --paper:#fffefa; --canvas:#e5f5fc; --fg:#142331; --muted:#40596b; --dot:rgba(25,90,125,.16); --panel:#b8e4fa; }
+        [data-portfolio-theme].retro-grid-bg,[data-portfolio-theme] .retro-grid-bg {background-color:var(--canvas)!important;background-image:radial-gradient(var(--dot) 1.15px,transparent 1.5px)!important;background-size:8px 8px!important;color:var(--fg)!important;}
+        [data-portfolio-theme] .font-pixel {font-family:'Barlow Condensed',Impact,'Arial Black','Pretendard',sans-serif!important;font-weight:900;letter-spacing:.025em;}
+        [data-portfolio-theme] h1.font-pixel {font-style:italic;font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;color:#6dcef5!important;-webkit-text-stroke:1.4px #101820;paint-order:stroke fill;text-shadow:3px 3px 0 #101820;}
+        [data-portfolio-theme] .bento-card {background:var(--paper)!important;border:2px solid var(--ink)!important;border-radius:2px!important;box-shadow:5px 5px 0 var(--ink)!important;backdrop-filter:none;}
+        [data-portfolio-theme] .bento-card-interactive:hover,[data-portfolio-theme] .achievement-card:hover {transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)!important;}
+        [data-portfolio-theme] .bento-card-interactive:active {transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)!important;}
+        [data-portfolio-theme] header,[data-portfolio-theme] footer {background:var(--paper)!important;border-color:var(--ink)!important;border-style:solid;border-width:0 0 3px;}
+        [data-portfolio-theme] footer {border-width:3px 0 0;}
+        [data-portfolio-theme] .resume-download {background:#6dcef5!important;color:#101820!important;border:2px solid #101820!important;border-radius:2px!important;box-shadow:3px 3px 0 #101820;}
+        [data-portfolio-theme] .comic-hero {isolation:isolate;border:3px solid #101820;border-radius:2px;padding:clamp(16px,3vw,34px);background:var(--paper);box-shadow:7px 7px 0 #101820;gap:24px;}
+        .comic-issue {grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;background:#101820;color:#fff;padding:9px 13px;font:800 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.14em;}
+        .comic-issue span:last-child {color:#6dcef5;}
+        .comic-intro {min-width:0;}
+        [data-portfolio-theme] .comic-name {font-size:clamp(3.8rem,7vw,6.3rem)!important;transform:rotate(-3deg);transform-origin:left center;line-height:1.05;letter-spacing:-.035em;text-shadow:5px 5px 0 #101820!important;-webkit-text-stroke:2px #101820!important;}
+        [data-portfolio-theme] .comic-intro p:first-child {font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:900;letter-spacing:.1em;}
+        [data-portfolio-theme] .comic-intro span {border-radius:2px!important;border:1.5px solid #101820!important;background:#b8e4fa!important;color:#142331!important;}
+        [data-portfolio-theme] .comic-character {isolation:isolate;min-width:0;padding:15px 0;min-height:290px;border:2px solid #101820;background-color:#6dcef5;background-image:radial-gradient(rgba(19,67,95,.30) 1.4px,transparent 1.8px);background-size:7px 7px;box-shadow:4px 4px 0 #101820;}
+        .comic-character:before {content:'';position:absolute;inset:14% 7%;z-index:-1;background:#d9f4ff;border:2px solid #101820;border-radius:46% 54% 42% 58% / 53% 41% 59% 47%;transform:rotate(-9deg);}
+        .comic-effects {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+        .comic-puff {position:absolute;width:76px;pointer-events:none;z-index:2;animation:comic-puff 3.5s ease-in-out infinite;filter:drop-shadow(2px 2px 0 #101820);}
+        .puff-left {left:-10px;top:3%;transform:rotate(-17deg);}.puff-right {right:-8px;bottom:10%;width:65px;animation-delay:-1.7s;}
+        @keyframes comic-puff {0%,100% {transform:translateY(0) scale(1);}50%{transform:translateY(-5px) scale(1.07);}}
+        [data-portfolio-theme] .hero-character-glow {display:none;}
+        [data-portfolio-theme] .hero-character-art {filter:drop-shadow(3px 4px 0 #101820)!important;max-width:100%;height:auto;}
+        [data-portfolio-theme] .hero-greeting {border:2px solid #101820!important;box-shadow:3px 3px 0 #101820!important;border-radius:12px;}
+        [data-portfolio-theme] .comic-status .bento-card {border-top:8px solid #6dcef5!important;}
+        [data-portfolio-theme] .comic-menu {position:relative;min-height:112px;overflow:hidden;}
+        [data-portfolio-theme] .comic-menu:nth-child(2n) {background:var(--panel)!important;}
+        .comic-menu:after {content:'';position:absolute;right:0;top:0;width:54px;height:100%;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.6px);background-size:6px 6px;pointer-events:none;}
+        .comic-index {font:900 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.15em;color:var(--muted);}
+        [data-portfolio-theme] .comic-menu h2 {font-family:'Barlow Condensed','Pretendard',sans-serif;font-style:italic;font-size:1.55rem;line-height:1.1;font-weight:900;color:var(--fg)!important;}
+        [data-portfolio-theme] .comic-menu > div:first-child {border:2px solid #101820!important;border-radius:2px!important;background:#d9f4ff!important;}
+        [data-portfolio-theme] .achievement-stat {background:var(--paper)!important;color:var(--fg)!important;border:2px solid #101820!important;border-radius:2px!important;box-shadow:3px 3px 0 #101820;}
+        [data-portfolio-theme] .achievement-card[aria-pressed=true] {outline:3px solid #2389bc;outline-offset:-5px;}
+        .comic-record-group {border:2px solid #101820;background:var(--paper);box-shadow:5px 5px 0 #101820;}
+        .comic-record-heading {display:flex;align-items:center;gap:12px;padding:14px 16px;background:#6dcef5;color:#101820;border-bottom:3px solid #101820;background-image:radial-gradient(#10182020 1px,transparent 1.4px);background-size:7px 7px;}
+        .credentials .comic-record-heading {background-color:#b8e4fa;}
+        .comic-record-heading span {font-size:11px;font-weight:900;letter-spacing:.12em;}
+        .comic-record-heading h2 {font-size:1.25rem;font-weight:900;line-height:1.2;}
+        .comic-record-heading strong {margin-left:auto;font:900 2.5rem/1 'Barlow Condensed',Impact,sans-serif;}
+        [data-portfolio-theme="light"] .achievement-page .achievement-icon {background:#d9f2ff;border-color:#101820;}
+        [data-portfolio-theme="light"] .achievement-page .credentials .achievement-icon {background:#edf8ff;}
+        [data-portfolio-theme] :focus-visible {outline:3px solid #2389bc;outline-offset:3px;}
+        @media(max-width:640px){.comic-puff{width:58px}.comic-hero{gap:20px!important}.comic-character{min-height:250px}.comic-issue{font-size:11px}.comic-name{overflow-wrap:anywhere;}}
+        @media(prefers-reduced-motion:reduce){.comic-puff{animation:none;}}
       `}</style>
 
       {/* 최초 접속 웨이브 로딩 화면 */}
@@ -4466,11 +4504,11 @@ export default function App() {
 
       {/* 장식용 배경 픽셀 구름 */}
       <div className="relative flex-1 overflow-x-clip">
-        <PixelCloud
+        <ComicCloud
           className="hidden xl:block absolute top-28 -left-6 w-36 opacity-50 pointer-events-none"
           variant="dark"
         />
-        <PixelCloud
+        <ComicCloud
           className="hidden lg:block absolute top-72 -right-4 w-40 opacity-85 pointer-events-none"
           variant="blue"
         />
@@ -4511,7 +4549,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-white">SH Portfolio</span>
             <span>·</span>
-            <span>Modern Bento Grid &amp; Retro Pixel Art</span>
+            <span>Retro American Comic Book &amp; Pixel Art</span>
           </div>
           <div className="flex items-center gap-4">
             <a
