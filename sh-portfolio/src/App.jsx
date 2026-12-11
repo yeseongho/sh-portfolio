@@ -738,33 +738,7 @@ const readPreference = (key, fallback, allowed) => {
   try { const value = localStorage.getItem(key); return allowed.includes(value) ? value : fallback; } catch { return fallback; }
 };
 
-const PixelCloud = ({ className = "", variant = "blue" }) => (
-  <svg
-    viewBox="0 0 64 28"
-    className={className}
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    shapeRendering="crispEdges"
-  >
-    {variant === "blue" ? (
-      <>
-        <rect x="20" y="2" width="20" height="4" fill="#6E8BFF" />
-        <rect x="14" y="6" width="32" height="4" fill="#5D7CF6" />
-        <rect x="8" y="10" width="44" height="4" fill="#4D7CFE" />
-        <rect x="4" y="14" width="54" height="4" fill="#3B63D6" />
-        <rect x="2" y="18" width="60" height="4" fill="#2A469E" />
-        <rect x="8" y="22" width="48" height="4" fill="#1D3173" />
-      </>
-    ) : (
-      <>
-        <rect x="22" y="4" width="16" height="4" fill="#374B8A" />
-        <rect x="14" y="8" width="32" height="4" fill="#2B3C73" />
-        <rect x="6" y="12" width="48" height="4" fill="#212F5E" />
-        <rect x="10" y="16" width="40" height="4" fill="#182349" />
-      </>
-    )}
-  </svg>
-);
+const PixelCloud = ({ className = "", variant = "blue" }) => <svg viewBox="0 0 120 62" className={className} aria-hidden="true"><path d="M13 48Q-1 39 12 28Q7 12 25 15Q37-2 53 12Q70 1 81 17Q104 10 106 29Q126 42 105 51H39L22 59 26 50Z" fill="#fff" stroke="#17212b" strokeWidth="3.5" strokeLinejoin="round"/><path d="M20 38q10 10 25 6m39 1 15-5" fill="none" stroke="#9acde4" strokeWidth="3" strokeLinecap="round"/></svg>;
 
 const PixelHeart = ({ filled = true }) => (
   <svg
@@ -814,27 +788,23 @@ const getTimeMode = () => {
 };
 
 // 메인 히어로 캐릭터 (치비 일러스트 스타일 + 클릭 인사 말풍선 + 12~13/17~18시 식사 모션 + 23:00~08:00 수면 모션)
+
 const HeroPixelCharacter = ({ onCharacterClick }) => {
   const { lang, t } = React.useContext(PortfolioContext);
 
   const [clickCount, setClickCount] = useState(0);
   const [showGreeting, setShowGreeting] = useState(false);
   const [timeMode, setTimeMode] = useState(() => getTimeMode());
-  const [manualOverride, setManualOverride] = useState(null); // null | 'coding' | 'eating' | 'sleeping'
+  const [manualOverride, setManualOverride] = useState(null);
   const greetingTimerRef = useRef(null);
 
   useEffect(() => {
-    const checkTime = () => {
-      setTimeMode(getTimeMode());
-    };
-    const interval = setInterval(checkTime, 30000);
+    const interval = setInterval(() => setTimeMode(getTimeMode()), 30000);
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (greetingTimerRef.current) clearTimeout(greetingTimerRef.current);
-    };
+  useEffect(() => () => {
+    if (greetingTimerRef.current) clearTimeout(greetingTimerRef.current);
   }, []);
 
   const currentMode = manualOverride !== null ? manualOverride : timeMode;
@@ -850,10 +820,7 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
   const handleClick = () => {
     setShowGreeting(true);
     if (greetingTimerRef.current) clearTimeout(greetingTimerRef.current);
-    greetingTimerRef.current = setTimeout(() => {
-      setShowGreeting(false);
-    }, 3200);
-
+    greetingTimerRef.current = setTimeout(() => setShowGreeting(false), 3200);
     const next = clickCount + 1;
     if (next >= 5) {
       setClickCount(0);
@@ -866,21 +833,16 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
 
   return (
     <div className="relative flex flex-col items-center justify-center select-none group">
-      {/* 클릭 시 나타나는 인사 말풍선 */}
       {showGreeting && (
-        <div
-          key={clickCount}
-          className="absolute -top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap animate-bounce"
-        >
-          <div className="hero-greeting relative bg-white text-[#0F172A] px-4 py-2 rounded-2xl border-2 border-[#4D7CFE] shadow-[0_8px_24px_rgba(77,124,254,0.45)] text-xs sm:text-sm font-bold tracking-tight">
+        <div key={clickCount} className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap animate-bounce">
+          <div className="hero-greeting relative px-4 py-2 text-xs sm:text-sm font-bold tracking-tight">
             {t("안녕하세요 잘부탁드립니다")}
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r-2 border-b-2 border-[#4D7CFE] rotate-45" />
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r-[3px] border-b-[3px] border-[#17212B] rotate-45" />
           </div>
         </div>
       )}
 
-      {/* 배경 발광 */}
-      <div className="hero-character-glow absolute w-72 h-72 rounded-full pointer-events-none" />
+      <div className="hero-character-glow absolute w-80 h-80 rounded-full pointer-events-none" />
       <div className="comic-puff comic-puff-a" aria-hidden="true" />
       <div className="comic-puff comic-puff-b" aria-hidden="true" />
       <div className="comic-puff comic-puff-c" aria-hidden="true" />
@@ -892,741 +854,131 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
         type="button"
         onClick={handleClick}
         aria-label={t("예성호 일러스트 캐릭터 (클릭 시 인사, 5번 클릭 시 폭죽)")}
-        className="comic-character-frame relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6DCEF5] rounded-[28px] p-3 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+        className="comic-character-frame relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6DCEF5] rounded-[30px] p-3 sm:p-4 transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
       >
-        <svg
-          viewBox="0 0 260 225"
-          className="hero-character-art w-[260px] h-[225px] sm:w-[300px] sm:h-[260px] drop-shadow-[0_14px_28px_rgba(5,10,28,0.85)]"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg viewBox="0 0 320 292" className="hero-character-art w-[285px] h-auto sm:w-[320px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={lang === "en" ? "Comic programmer mascot" : "코믹북 개발자 캐릭터"}>
           <defs>
-            <linearGradient id="hairGrad" x1="80" y1="30" x2="170" y2="125" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#1E294B" />
-              <stop offset="60%" stopColor="#11182F" />
-              <stop offset="100%" stopColor="#090D1C" />
+            <linearGradient id="heroHood" x1="75" y1="146" x2="230" y2="231" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#8DDBFB" />
+              <stop offset="58%" stopColor="#6DCEF5" />
+              <stop offset="100%" stopColor="#349DCC" />
             </linearGradient>
-            <linearGradient id="skinGrad" x1="95" y1="80" x2="155" y2="140" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFE9D6" />
-              <stop offset="100%" stopColor="#F5C9AC" />
+            <linearGradient id="heroSkin" x1="112" y1="93" x2="205" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FDE8D7" />
+              <stop offset="100%" stopColor="#F2C4A7" />
             </linearGradient>
-            <linearGradient id="hoodieBlue" x1="115" y1="125" x2="185" y2="180" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#4D8BFF" />
-              <stop offset="100%" stopColor="#1D4ED8" />
+            <linearGradient id="heroHair" x1="107" y1="45" x2="207" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#283848" />
+              <stop offset="100%" stopColor="#142230" />
             </linearGradient>
-            <linearGradient id="laptopLid" x1="35" y1="138" x2="112" y2="186" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3B4D7A" />
-              <stop offset="50%" stopColor="#1E294B" />
-              <stop offset="100%" stopColor="#11182E" />
-            </linearGradient>
-            <linearGradient id="headsetCup" x1="145" y1="80" x2="178" y2="118" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#CBD5E1" />
-            </linearGradient>
-            <linearGradient id="riceBowlGrad" x1="78" y1="142" x2="118" y2="164" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="70%" stopColor="#E2E8F0" />
-              <stop offset="100%" stopColor="#94A3B8" />
-            </linearGradient>
-            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#4D7CFE" stopOpacity="0" />
-            </radialGradient>
           </defs>
+          <g stroke="#17212B" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+            <ellipse cx="161" cy="264" rx="98" ry="10" fill="#BFDDEB" opacity="0.72" stroke="none" />
+            <path d="M28 71c-17-5-21-20-8-29-4-11 8-18 19-13 8-14 25-13 31 0 13-2 22 9 18 20 11 9 6 22-11 27l-21 2-11 14-2-13z" fill="#fff" />
+            <path d="M254 54c-11-11-8-25 5-28-1-12 12-16 21-9 13-10 25-4 25 7 10 3 14 14 6 24 8 8 4 20-8 24l-17 1-8 12-1-11z" fill="#fff" />
+            <path d="M48 31l4 10 10 2-8 6 2 10-9-5-8 5 2-10-8-6 10-2z" fill="#6DCEF5" />
 
-          {/* 주변 십자 별 반짝임 */}
-          <g className="animate-pulse">
-            <circle cx="64" cy="34" r="10" fill="url(#starGlow)" />
-            <path d="M64 25V43M55 34H73" stroke="#93C5FD" strokeWidth="2.4" strokeLinecap="round" />
-            <path d="M138 18V28M133 23H143" stroke="#BFDBFE" strokeWidth="2" strokeLinecap="round" />
-            <path d="M26 112V124M20 118H32" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="222" cy="144" r="11" fill="url(#starGlow)" />
-            <path d="M222 134V154M212 144H232" stroke="#60A5FA" strokeWidth="2.4" strokeLinecap="round" />
-          </g>
+            <g className={isSleeping ? "" : "animate-hero-breathe"}>
+              <path d="M98 213c-24-1-38 10-42 28-3 12 4 18 17 18h173c13 0 20-8 18-18-4-18-20-30-47-28z" fill="#253341" />
+              <path d="M114 159c-25 9-42 30-41 58l15 20h145l15-22c0-28-14-47-40-57l-47-6z" fill="url(#heroHood)" />
+              <path d="M128 156c19-8 48-9 66 0l-10 22c-11-6-36-6-47 0z" fill="#fff" />
+              <path d="M130 180v40m28-42v43m29-42v42" fill="none" />
+              <path d="M115 156c9-22 19-29 47-31 35-1 49 8 60 31" fill="#fff" />
 
-          {/* 좌측 작은 풀잎 */}
-          <g transform="translate(8, 196)">
-            <path d="M4 12C4 7 7 5 9 12" fill="#22C55E" />
-            <path d="M10 12C10 4 14 2 16 12" fill="#4ADE80" />
-            <path d="M16 12C17 7 20 6 21 12" fill="#16A34A" />
-          </g>
+              <g transform={isSleeping ? "translate(-4 12) rotate(-8 162 110)" : undefined}>
+                <path d="M111 81c-2-30 17-49 50-54 34-5 62 11 72 42 7 20 1 51-7 66-11 20-33 31-65 31-34 0-59-13-67-39-4-14-7-29-5-46z" fill="url(#heroHair)" />
+                <path d="M116 90c4-31 27-47 59-46 33 1 53 18 56 49 3 34-10 66-57 70-44 4-64-21-58-73z" fill="url(#heroSkin)" />
+                <path d="M108 86c2-13 7-24 17-34 10 4 22 5 33 2 17-4 32-1 46 7 12 7 20 18 25 32l-10-10c-11 0-21-5-29-14-7 11-17 17-31 17-8-8-16-13-27-14-6 9-14 14-24 14z" fill="#1B2B3A" strokeWidth="3.2" />
+                <path d="M129 54c10-10 28-16 45-11m8 1c11 3 21 11 29 24" fill="none" stroke="#7DA9BF" strokeWidth="4" />
+                <path d="M113 79c3-32 26-52 62-51 38 0 62 21 65 55" fill="none" stroke="#17212B" strokeWidth="10" />
+                <path d="M113 79c3-32 26-52 62-51 38 0 62 21 65 55" fill="none" stroke="#fff" strokeWidth="5.8" />
+                <rect x="102" y="89" width="18" height="42" rx="8" fill="#fff" />
+                <rect x="231" y="89" width="18" height="42" rx="8" fill="#fff" />
+                <path d="M107 98v19m129-19v19" fill="none" stroke="#329BC9" strokeWidth="4" />
+                {isSleeping ? (
+                  <>
+                    <path d="M136 112q11 10 23 0m29 0q11 10 23 0" fill="none" />
+                    <ellipse cx="174" cy="136" rx="5" ry="3.2" fill="#A7655A" />
+                  </>
+                ) : isEating ? (
+                  <>
+                    <path d="M136 110q10-12 21 0m28 0q10-12 21 0" fill="none" />
+                    <path d="M159 132q12 10 26 0" fill="none" />
+                  </>
+                ) : (
+                  <>
+                    <ellipse cx="147" cy="111" rx="6" ry="9" fill="#17212B" />
+                    <ellipse cx="196" cy="111" rx="6" ry="9" fill="#17212B" />
+                    <circle cx="149" cy="107" r="2.3" fill="#fff" stroke="none" />
+                    <circle cx="198" cy="107" r="2.3" fill="#fff" stroke="none" />
+                    <path d="M161 132q12 9 24 0" fill="none" />
+                  </>
+                )}
+                <path d="M171 118l-4 8 7 1" fill="none" strokeWidth="2.4" />
+                <path d="M131 126l4 4m4-5l4 4m52-4l4 4m4-5l4 4" fill="none" stroke="#D4867E" strokeWidth="2.1" />
+              </g>
 
-          {/* 상태 말풍선: 수면('자는 중..') / 식사('밥먹는 중 !') / 개발(하트 말풍선) */}
-          {isSleeping ? (
-            <g className="animate-hero-float">
-              <rect
-                x="156"
-                y="24"
-                width="84"
-                height="34"
-                rx="12"
-                fill="#131C35"
-                stroke="#81D4FF"
-                strokeWidth="2.2"
-              />
-              <path
-                d="M174 58L168 67L184 58"
-                fill="#131C35"
-                stroke="#81D4FF"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <path d="M172 57.5H185" stroke="#131C35" strokeWidth="2.8" />
-              <text
-                x="198"
-                y="45"
-                textAnchor="middle"
-                fill="#E0F2FE"
-                fontSize="12"
-                fontWeight="700"
-                fontFamily="Pretendard, sans-serif"
-              >
-                {t("자는 중..")}
-              </text>
-              <text
-                x="138"
-                y="54"
-                fill="#81D4FF"
-                fontSize="13"
-                fontWeight="800"
-                fontFamily="Space Grotesk, sans-serif"
-              >
-                Z
-              </text>
-              <text
-                x="148"
-                y="42"
-                fill="#A78BFA"
-                fontSize="10"
-                fontWeight="800"
-                fontFamily="Space Grotesk, sans-serif"
-              >
-                z
-              </text>
+              {isSleeping ? (
+                <>
+                  <path d="M116 201c19-12 50-17 76-9 12 4 23 9 31 17l-16 13H128z" fill="#fff" />
+                  <path d="M221 207c-14-10-35-16-57-16-14 0-29 3-42 9l18 18h69z" fill="#5FAED2" />
+                </>
+              ) : isEating ? (
+                <>
+                  <path d="M110 191c7-15 22-17 39-5l6 21-20 12-26-7z" fill="#F8D7C2" />
+                  <path d="M150 199c14-10 35-11 53-1l-7 26h-43z" fill="#fff" />
+                  <ellipse cx="173" cy="199" rx="27" ry="7.2" fill="#fff" />
+                  <path d="M203 188c8-14 21-16 35-5l-4 28-24 8-12-13z" fill="#F8D7C2" />
+                  <path d="M195 186l26-30m-18 33l26-30" fill="none" strokeWidth="2.4" />
+                </>
+              ) : (
+                <>
+                  <path d="M107 192c8-15 22-16 38-4l7 18-18 12-26-7z" fill="#F8D7C2" />
+                  <path d="M212 192c-8-15-22-16-38-4l-7 18 18 12 26-7z" fill="#F8D7C2" />
+                  <path d="M88 184h136l17 39H106z" fill="#243545" />
+                  <path d="M105 223h136l-9 8H113z" fill="#fff" />
+                  <path d="M150 202l-9 8 9 8m27-16l9 8-9 8m-15-19l-6 21" fill="none" stroke="#6DCEF5" />
+                </>
+              )}
             </g>
-          ) : isEating ? (
-            <g className="animate-hero-float">
-              <rect
-                x="152"
-                y="24"
-                width="92"
-                height="34"
-                rx="12"
-                fill="#131C35"
-                stroke="#FBBF24"
-                strokeWidth="2.2"
-              />
-              <path
-                d="M174 58L168 67L184 58"
-                fill="#131C35"
-                stroke="#FBBF24"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <path d="M172 57.5H185" stroke="#131C35" strokeWidth="2.8" />
-              <text
-                x="198"
-                y="45"
-                textAnchor="middle"
-                fill="#FEF3C7"
-                fontSize="12"
-                fontWeight="700"
-                fontFamily="Pretendard, sans-serif"
-              >
-                {t("밥먹는 중 !")}
-              </text>
+
+            <g transform="translate(225 18)" className="animate-hero-float">
+              <path d="M0 9c0-5 4-9 9-9h62c6 0 10 4 10 10v21c0 6-4 10-10 10H31L16 52l3-11H9c-5 0-9-4-9-10z" fill="#fff" />
+              <text x="40" y="25" textAnchor="middle" fill="#17212B" stroke="none" fontSize="18" fontWeight="900" fontStyle="italic">{isSleeping ? "ZZZ..." : isEating ? "YUMMY!" : "CODING!"}</text>
             </g>
-          ) : (
-            <g className="animate-hero-float">
-              <rect
-                x="174"
-                y="34"
-                width="48"
-                height="42"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0F172A"
-                strokeWidth="2.5"
-              />
-              <path
-                d="M188 76L185 86L197 76"
-                fill="#FFFFFF"
-                stroke="#0F172A"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              <path d="M186.5 75.5H198" stroke="#FFFFFF" strokeWidth="3" />
-              <path
-                d="M198 64.5C198 64.5 186 56.5 186 49.5C186 45.8 188.9 43 192.5 43C195 43 197 44.4 198 46.5C199 44.4 201 43 203.5 43C207.1 43 210 45.8 210 49.5C210 56.5 198 64.5 198 64.5Z"
-                fill="#F43F5E"
-                stroke="#0F172A"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-            </g>
-          )}
-
-          {/* 바닥 그림자 */}
-          <ellipse className="hero-ground-shadow" cx="132" cy="208" rx="108" ry="6" fill="#050917" opacity="0.85" />
-
-          {/* 캐릭터 본체 */}
-          <g className={isSleeping ? "" : "animate-hero-breathe"}>
-            {/* 파란 백팩 */}
-            <path
-              d="M156 132C171 132 181 143 181 160C181 174 173 184 160 184H150V132H156Z"
-              fill="url(#hoodieBlue)"
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M167 142C172 146 174 154 173 166"
-              stroke="#93C5FD"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-
-            {/* 앉은 다리 & 신발 */}
-            <path
-              d="M72 184C60 184 52 191 52 199C52 204 58 207 68 207H154C164 207 170 203 170 197C170 189 160 184 146 184H72Z"
-              fill="#1E294B"
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <ellipse
-              cx="116"
-              cy="197"
-              rx="18"
-              ry="10"
-              fill="#27355E"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-            />
-
-            {/* 상체 화이트 & 블루 후드 */}
-            <path
-              d="M94 134C94 126 105 122 126 122C147 122 158 128 158 140V182C158 186 153 188 145 188H102C95 188 92 184 92 178L94 134Z"
-              fill="#F8FAFC"
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M100 130C106 138 118 141 132 140C146 139 156 134 159 127C162 121 153 117 140 118H108C100 118 96 124 100 130Z"
-              fill="url(#hoodieBlue)"
-              stroke="#0F172A"
-              strokeWidth="2.3"
-            />
-            <path
-              d="M117 139V174M128 140V174"
-              stroke="#60A5FA"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-
-            {isSleeping ? (
-              /* 수면 모션: 팔을 모으고 고개를 숙여 잠든 자세 */
-              <g>
-                <path
-                  d="M96 156C106 150 134 150 144 158C149 162 146 171 136 171H102C93 171 91 161 96 156Z"
-                  fill="#F1F5F9"
-                  stroke="#0F172A"
-                  strokeWidth="2.4"
-                />
-                <g transform="translate(-4, 14) rotate(-8 125 100)">
-                  <path
-                    d="M84 94C84 74 102 62 126 62C148 62 162 75 162 96C162 118 148 130 123 130C98 130 84 117 84 94Z"
-                    fill="url(#skinGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2.5"
-                  />
-                  <path
-                    d="M94 104C97 108 103 108 106 104"
-                    stroke="#0F172A"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M122 104C125 108 131 108 134 104"
-                    stroke="#0F172A"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                  <ellipse cx="95" cy="112" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.65" />
-                  <ellipse cx="132" cy="112" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.65" />
-                  <circle cx="113" cy="115" r="2.2" fill="#B45309" />
-
-                  <path
-                    d="M78 96C75 76 84 56 104 47C98 46 92 47 86 50C93 41 107 37 123 38C146 39 167 53 173 74C178 89 175 105 166 114C164 103 160 95 154 91C150 96 144 98 137 96C132 89 125 85 117 86C112 93 105 96 97 95C91 90 85 91 78 96Z"
-                    fill="url(#hairGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M106 39C128 36 154 50 160 79"
-                    stroke="#F8FAFC"
-                    strokeWidth="6.5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M106 39C128 36 154 50 160 79"
-                    stroke="#0F172A"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <ellipse
-                    cx="159"
-                    cy="95"
-                    rx="13"
-                    ry="16"
-                    fill="url(#headsetCup)"
-                    stroke="#0F172A"
-                    strokeWidth="2.4"
-                  />
-                </g>
-              </g>
-            ) : isEating ? (
-              /* 식사 모션 (12:00~13:00, 17:00~18:00): 행복한 웃음 + 밥그릇 & 젓가락질 */
-              <g>
-                {/* 얼굴 */}
-                <path
-                  d="M84 94C84 74 102 62 126 62C148 62 162 75 162 96C162 118 148 130 123 130C98 130 84 117 84 94Z"
-                  fill="url(#skinGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                />
-
-                {/* 기분 좋게 휘어진 반달 웃음 눈 */}
-                <path
-                  d="M93 103C96 98 102 98 105 103"
-                  stroke="#0F172A"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M121 103C124 98 130 98 133 103"
-                  stroke="#0F172A"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-
-                {/* 발그레한 볼터치 & 맛있게 먹는 입 */}
-                <ellipse cx="94" cy="111" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.72" />
-                <ellipse cx="132" cy="111" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.72" />
-                <ellipse
-                  cx="113"
-                  cy="115"
-                  rx="4.2"
-                  ry="3.2"
-                  fill="#F43F5E"
-                  stroke="#0F172A"
-                  strokeWidth="1.6"
-                />
-
-                {/* 헤어스타일 */}
-                <path
-                  d="M78 96C75 76 84 56 104 47C98 46 92 47 86 50C93 41 107 37 123 38C146 39 167 53 173 74C178 89 175 105 166 114C164 103 160 95 154 91C150 96 144 98 137 96C132 89 125 85 117 86C112 93 105 96 97 95C91 90 85 91 78 96Z"
-                  fill="url(#hairGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M84 68C87 60 94 54 102 52"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-
-                {/* 흰색 오버이어 헤드셋 */}
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#F8FAFC"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <ellipse
-                  cx="159"
-                  cy="95"
-                  rx="13"
-                  ry="16"
-                  fill="url(#headsetCup)"
-                  stroke="#0F172A"
-                  strokeWidth="2.4"
-                />
-                <ellipse
-                  cx="156"
-                  cy="95"
-                  rx="7.5"
-                  ry="10"
-                  fill="#E2E8F0"
-                  stroke="#94A3B8"
-                  strokeWidth="1.5"
-                />
-
-                {/* 왼손으로 받쳐 든 따끈한 밥그릇 */}
-                <g>
-                  {/* 고봉 흰쌀밥 */}
-                  <path
-                    d="M81 144C84 133 112 133 115 144Z"
-                    fill="#FFFFFF"
-                    stroke="#0F172A"
-                    strokeWidth="2.2"
-                  />
-                  {/* 밥그릇 본체 */}
-                  <path
-                    d="M78 144H118C117 156 109 162 98 162C87 162 79 156 78 144Z"
-                    fill="url(#riceBowlGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2.3"
-                  />
-                  <path d="M81 149H115" stroke="#3B82F6" strokeWidth="2.2" />
-                  {/* 모락모락 김 애니메이션 */}
-                  <path
-                    d="M90 130C88 125 92 121 90 116"
-                    stroke="#E2E8F0"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    opacity="0.85"
-                  />
-                  <path
-                    d="M105 129C103 124 107 120 105 115"
-                    stroke="#E2E8F0"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    opacity="0.85"
-                  />
-                  {/* 왼손 */}
-                  <ellipse
-                    cx="85"
-                    cy="155"
-                    rx="7"
-                    ry="5.5"
-                    fill="url(#skinGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2"
-                  />
-                </g>
-
-                {/* 오른팔 & 젓가락질 애니메이션 */}
-                <g className="animate-eat-chopsticks">
-                  <path
-                    d="M140 140C150 143 151 154 139 156L127 155"
-                    fill="#F8FAFC"
-                    stroke="#0F172A"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                  {/* 젓가락 */}
-                  <line
-                    x1="128"
-                    y1="152"
-                    x2="101"
-                    y2="137"
-                    stroke="#D97706"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="127"
-                    y1="156"
-                    x2="100"
-                    y2="142"
-                    stroke="#B45309"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                  {/* 오른손 */}
-                  <circle
-                    cx="127"
-                    cy="154"
-                    r="6"
-                    fill="url(#skinGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2"
-                  />
-                </g>
-              </g>
-            ) : (
-              /* 평상시 코딩 모션 */
-              <g>
-                {/* 오른팔 및 손 */}
-                <path
-                  d="M140 140C151 142 156 153 152 164C148 172 135 173 118 171"
-                  fill="#F8FAFC"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <ellipse
-                  cx="113"
-                  cy="170"
-                  rx="8"
-                  ry="6"
-                  fill="url(#skinGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                />
-
-                {/* 얼굴 */}
-                <path
-                  d="M84 94C84 74 102 62 126 62C148 62 162 75 162 96C162 118 148 130 123 130C98 130 84 117 84 94Z"
-                  fill="url(#skinGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                />
-
-                {/* 깜빡이는 큰 눈 */}
-                <g className="animate-hero-blink" style={{ transformOrigin: "114px 102px" }}>
-                  <rect x="94" y="94" width="10" height="15" rx="5" fill="#0F172A" />
-                  <circle cx="97" cy="98" r="2.2" fill="#FFFFFF" />
-                  <rect x="122" y="94" width="10" height="15" rx="5" fill="#0F172A" />
-                  <circle cx="125" cy="98" r="2.2" fill="#FFFFFF" />
-                </g>
-
-                {/* 볼터치 & 미소 */}
-                <ellipse cx="94" cy="112" rx="5" ry="2.8" fill="#FDA4AF" opacity="0.6" />
-                <ellipse cx="132" cy="112" rx="5" ry="2.8" fill="#FDA4AF" opacity="0.6" />
-                <path
-                  d="M110 114C112 116.5 116 116.5 118 114"
-                  stroke="#9A3412"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-
-                {/* 헤어스타일 */}
-                <path
-                  d="M78 96C75 76 84 56 104 47C98 46 92 47 86 50C93 41 107 37 123 38C146 39 167 53 173 74C178 89 175 105 166 114C164 103 160 95 154 91C150 96 144 98 137 96C132 89 125 85 117 86C112 93 105 96 97 95C91 90 85 91 78 96Z"
-                  fill="url(#hairGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M84 68C87 60 94 54 102 52"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-                <ellipse cx="114" cy="54" rx="5" ry="2.5" fill="#6366F1" opacity="0.55" />
-                <ellipse cx="127" cy="55" rx="4" ry="2" fill="#6366F1" opacity="0.45" />
-
-                {/* 흰색 오버이어 헤드셋 */}
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#F8FAFC"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <ellipse
-                  cx="159"
-                  cy="95"
-                  rx="13"
-                  ry="16"
-                  fill="url(#headsetCup)"
-                  stroke="#0F172A"
-                  strokeWidth="2.4"
-                />
-                <ellipse
-                  cx="156"
-                  cy="95"
-                  rx="7.5"
-                  ry="10"
-                  fill="#E2E8F0"
-                  stroke="#94A3B8"
-                  strokeWidth="1.5"
-                />
-              </g>
-            )}
-
-            {/* 노트북 (식사 중일 때는 덮어서 옆에 내려둔 상태, 코딩/수면 중일 때는 펼쳐진 상태) */}
-            {isEating ? (
-              <g>
-                {/* 덮어서 책상 바닥에 내려둔 슬림 노트북 */}
-                <rect
-                  x="26"
-                  y="181"
-                  width="66"
-                  height="6"
-                  rx="3"
-                  fill="#3B4D7A"
-                  stroke="#0F172A"
-                  strokeWidth="2.2"
-                />
-                <rect
-                  x="24"
-                  y="187"
-                  width="70"
-                  height="5"
-                  rx="2.5"
-                  fill="#94A3B8"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                />
-                <line
-                  x1="32"
-                  y1="183.5"
-                  x2="86"
-                  y2="183.5"
-                  stroke="#93C5FD"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </g>
-            ) : (
-              <g>
-                <rect
-                  x="44"
-                  y="183"
-                  width="82"
-                  height="6"
-                  rx="3"
-                  fill="#94A3B8"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M34 140C34 136 37 134 41 134H105C109 134 112 136 113 140L118 183H40L34 140Z"
-                  fill="url(#laptopLid)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M39 137H106"
-                  stroke="#E2E8F0"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                {/* 노트북 화면 코드 심볼 </> */}
-                <path
-                  d="M64 153L56 159L64 165M88 153L96 159L88 165M79 151L73 167"
-                  stroke={isSleeping ? "#64748B" : "#E0F2FE"}
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </g>
-            )}
-          </g>
-
-          {/* 우측 엎드린 흰 고양이 */}
-          <g transform="translate(174, 166)">
-            <ellipse cx="32" cy="39" rx="28" ry="4" fill="#050917" opacity="0.7" />
-            <path
-              d="M52 33C60 33 65 29 64 24C63 20 58 21 56 25"
-              stroke="#F8FAFC"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M52 33C60 33 65 29 64 24C63 20 58 21 56 25"
-              stroke="#0F172A"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M14 22C14 14 24 11 36 12C48 13 55 20 55 29C55 35 49 38 38 38H14C8 38 5 34 6 29C7 24 11 22 14 22Z"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-            />
-            <path
-              d="M8 16L6 4L16 10M28 16L32 4L22 10"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <path d="M9 13L8 7L14 11" fill="#FBCFE8" />
-            <path d="M27 13L29 7L23 11" fill="#FBCFE8" />
-            <ellipse
-              cx="19"
-              cy="20"
-              rx="14"
-              ry="11"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-            />
-            <path
-              d="M11 20C12.5 21.5 14.5 21.5 16 20M22 20C23.5 21.5 25.5 21.5 27 20"
-              stroke="#0F172A"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <ellipse cx="10" cy="23" rx="3" ry="1.8" fill="#FDA4AF" opacity="0.7" />
-            <ellipse cx="28" cy="23" rx="3" ry="1.8" fill="#FDA4AF" opacity="0.7" />
-            <path
-              d="M17 23.5L19 25L21 23.5"
-              stroke="#0F172A"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <ellipse
-              cx="10"
-              cy="35"
-              rx="6"
-              ry="3.5"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2"
-            />
-            <ellipse
-              cx="24"
-              cy="35"
-              rx="6"
-              ry="3.5"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2"
-            />
           </g>
         </svg>
       </button>
 
-      {/* 현재 시간대 모드 표시 및 미리보기 토글 */}
-      <div className="mt-1 flex items-center gap-2">
+      <div className="mt-2 flex items-center gap-2 flex-wrap justify-center">
         <button
           type="button"
           onClick={handleCycleMode}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#131C35]/90 border border-[#3B5BDB]/40 text-[11px] text-[#94A3B8] hover:text-white hover:border-[#81D4FF]/60 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border-[3px] border-[#17212B] text-[11px] text-[#17212B] shadow-[3px_3px_0_#17212B] hover:-translate-y-[1px] transition-transform"
           title={t("12:00~13:00, 17:00~18:00 식사 / 23:00~08:00 수면 자동 전환 · 클릭하여 모션 미리보기 전환")}
         >
           {isSleeping ? (
-            <>
-              <Moon className="w-3 h-3 text-[#81D4FF]" />
-              <span>{t("23:00~08:00 수면 모드 · 클릭해 전환")}</span>
-            </>
+            <><Moon className="w-3.5 h-3.5 text-[#2F7FEF]" /><span>{t("23:00~08:00 수면 모드 · 클릭해 전환")}</span></>
           ) : isEating ? (
-            <>
-              <Utensils className="w-3 h-3 text-amber-300" />
-              <span>{t("12~13시·17~18시 식사 모드 · 클릭해 전환")}</span>
-            </>
+            <><Utensils className="w-3.5 h-3.5 text-[#C0841A]" /><span>{t("식사 모드 · 클릭해 전환")}</span></>
           ) : (
-            <>
-              <Sun className="w-3 h-3 text-amber-300" />
-              <span>{t("개발 집중 모드 · 클릭해 전환")}</span>
-            </>
+            <><Code2 className="w-3.5 h-3.5 text-[#2F7FEF]" /><span>{t("코딩 모드 · 클릭해 전환")}</span></>
           )}
         </button>
+        {manualOverride !== null && (
+          <button
+            type="button"
+            onClick={() => setManualOverride(null)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#DFF3FC] border-[3px] border-[#17212B] text-[11px] font-semibold text-[#17212B] shadow-[3px_3px_0_#17212B]"
+          >
+            {t("실시간 모드로 복귀")}
+          </button>
+        )}
       </div>
     </div>
   );
 };
+
 
 // 캐릭터 5회 클릭 시 화면 전체에 터지는 레트로 픽셀 폭죽 효과
 const FireworksEffect = ({ onComplete }) => {
@@ -1652,6 +1004,7 @@ const FireworksEffect = ({ onComplete }) => {
 
   return (
     <div className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
+      <div className="comic-celebration" aria-hidden="true">POW!<small>ACHIEVEMENT UNLOCKED</small></div>
       {bursts.map((burst) => (
         <div
           key={burst.id}
@@ -1691,83 +1044,69 @@ const FireworksEffect = ({ onComplete }) => {
 };
 
 // Bento Grid 6개 메뉴 전용 레트로 픽셀 아이콘 (첨부 시안 스타일)
+
 const BentoMenuIcon = ({ type }) => {
+  const common = { className: "w-12 h-10" };
   switch (type) {
     case "about":
       return (
-        <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges">
-          <rect x="2" y="2" width="32" height="24" rx="2" fill="#38BDF8" />
-          <rect x="4" y="4" width="28" height="20" fill="#7DD3FC" />
-          <rect x="6" y="7" width="9" height="11" fill="#0284C7" />
-          <rect x="9" y="9" width="3" height="3" fill="#FDE6D8" />
-          <rect x="7" y="13" width="7" height="4" fill="#1E3A8A" />
-          <rect x="18" y="8" width="11" height="2" fill="#0369A1" />
-          <rect x="18" y="12" width="9" height="2" fill="#0369A1" />
-          <rect x="18" y="16" width="11" height="2" fill="#0369A1" />
+        <svg viewBox="0 0 64 48" {...common} xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#17212B" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="8" y="6" width="48" height="35" rx="8" fill="#fff" />
+            <circle cx="22" cy="21" r="7" fill="#B8E4FA" />
+            <path d="M16 34c3-5 8-7 13-7s10 2 13 7" />
+            <path d="M36 16h11m-11 7h14m-14 7h10" />
+          </g>
         </svg>
       );
     case "projects":
       return (
-        <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges">
-          <rect x="2" y="2" width="32" height="24" fill="#4F46E5" />
-          <rect x="4" y="4" width="28" height="4" fill="#60A5FA" />
-          <rect x="4" y="8" width="28" height="16" fill="#1E293B" />
-          <rect x="10" y="14" width="2" height="2" fill="#38BDF8" />
-          <rect x="8" y="16" width="2" height="2" fill="#38BDF8" />
-          <rect x="10" y="18" width="2" height="2" fill="#38BDF8" />
-          <rect x="17" y="13" width="2" height="8" fill="#A78BFA" />
-          <rect x="24" y="14" width="2" height="2" fill="#38BDF8" />
-          <rect x="26" y="16" width="2" height="2" fill="#38BDF8" />
-          <rect x="24" y="18" width="2" height="2" fill="#38BDF8" />
+        <svg viewBox="0 0 64 48" {...common} xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#17212B" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="6" y="8" width="52" height="32" rx="6" fill="#fff" />
+            <rect x="11" y="13" width="42" height="22" rx="4" fill="#DFF3FC" />
+            <path d="M21 24l-5 4 5 4m22-8l5 4-5 4m-12-9l-3 10" />
+          </g>
         </svg>
       );
     case "research":
       return (
-        <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges">
-          <rect x="3" y="5" width="30" height="20" fill="#4338CA" />
-          <rect x="5" y="4" width="12" height="18" fill="#E0E7FF" />
-          <rect x="19" y="4" width="12" height="18" fill="#C7D2FE" />
-          <rect x="17" y="5" width="2" height="18" fill="#6366F1" />
-          <rect x="7" y="8" width="8" height="2" fill="#818CF8" />
-          <rect x="7" y="12" width="8" height="2" fill="#818CF8" />
-          <rect x="7" y="16" width="6" height="2" fill="#818CF8" />
-          <rect x="21" y="8" width="8" height="2" fill="#6366F1" />
-          <rect x="21" y="12" width="8" height="2" fill="#6366F1" />
-          <rect x="21" y="16" width="6" height="2" fill="#6366F1" />
+        <svg viewBox="0 0 64 48" {...common} xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#17212B" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M13 10h18c5 0 7 2 9 5 2-3 4-5 9-5h2v27h-2c-6 0-8 2-11 5-3-3-5-5-11-5H13z" fill="#fff" />
+            <path d="M22 18h8m-8 7h10m15-7h-5m5 7h-8" />
+          </g>
         </svg>
       );
     case "awards":
       return (
-        <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges">
-          <rect x="11" y="3" width="14" height="11" fill="#FACC15" />
-          <rect x="7" y="5" width="4" height="6" fill="#EAB308" />
-          <rect x="25" y="5" width="4" height="6" fill="#EAB308" />
-          <rect x="13" y="5" width="3" height="7" fill="#FEF08A" />
-          <rect x="13" y="14" width="10" height="3" fill="#CA8A04" />
-          <rect x="16" y="17" width="4" height="4" fill="#FACC15" />
-          <rect x="11" y="21" width="14" height="4" fill="#B45309" />
-          <rect x="12" y="22" width="12" height="2" fill="#F59E0B" />
+        <svg viewBox="0 0 64 48" {...common} xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#17212B" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M23 9h18v10c0 6-4 11-9 12-5-1-9-6-9-12z" fill="#FFE38A" />
+            <path d="M19 12h4v7c0 3-2 5-4 5-2 0-4-2-4-5v-2m30-5h4v7c0 3-2 5-4 5-2 0-4-2-4-5v-2" />
+            <path d="M28 31h8v6h-8zm-6 6h20v5H22z" fill="#B8E4FA" />
+          </g>
         </svg>
       );
     case "activities":
       return (
-        <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges">
-          <rect x="15" y="4" width="6" height="6" fill="#7DD3FC" />
-          <rect x="12" y="11" width="12" height="9" fill="#38BDF8" />
-          <rect x="6" y="7" width="5" height="5" fill="#60A5FA" />
-          <rect x="4" y="13" width="8" height="8" fill="#2563EB" />
-          <rect x="25" y="7" width="5" height="5" fill="#60A5FA" />
-          <rect x="24" y="13" width="8" height="8" fill="#2563EB" />
-          <rect x="10" y="20" width="16" height="4" fill="#1D4ED8" />
+        <svg viewBox="0 0 64 48" {...common} xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#17212B" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="21" cy="18" r="6" fill="#B8E4FA" />
+            <circle cx="43" cy="18" r="6" fill="#B8E4FA" />
+            <path d="M11 36c2-6 7-10 13-10s11 4 13 10M31 36c2-6 7-10 13-10s11 4 13 10" />
+          </g>
         </svg>
       );
     case "skills":
     default:
       return (
-        <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges">
-          <polygon points="18,3 31,9 18,15 5,9" fill="#67E8F9" />
-          <polygon points="18,10 31,15 18,20 5,15" fill="#38BDF8" />
-          <polygon points="18,16 31,21 18,26 5,21" fill="#6366F1" />
+        <svg viewBox="0 0 64 48" {...common} xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#17212B" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M32 8l18 10-18 10-18-10z" fill="#DFF3FC" />
+            <path d="M32 20l18 10-18 10-18-10z" fill="#B8E4FA" />
+            <path d="M22 30l10 5 10-5" />
+          </g>
         </svg>
       );
   }
@@ -2260,93 +1599,26 @@ const ProjectPixelArtworkOriginal = ({ variant, imageUrl, alt }) => {
 // Awards & Certifications 픽셀 아이콘
 const ProjectPixelArtwork = props => <div className="project-artwork w-full h-full"><ProjectPixelArtworkOriginal {...props} /></div>;
 
+
 const AwardPixelIcon = ({ type }) => {
+  const common = { className: "w-10 h-10" };
   switch (type) {
     case "trophy-bronze":
-      return <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-        <rect x="6" y="3" width="12" height="9" fill="#D99A65" />
-        <rect x="3" y="5" width="3" height="5" fill="#B87333" />
-        <rect x="18" y="5" width="3" height="5" fill="#B87333" />
-        <rect x="8" y="5" width="4" height="4" fill="#F7D6B5" />
-        <rect x="10" y="12" width="4" height="5" fill="#C68642" />
-        <rect x="7" y="17" width="10" height="4" fill="#8B4513" />
-      </svg>;
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8h20v11c0 8-5 13-10 14-5-1-10-6-10-14z" fill="#E6B28B"/><path d="M9 11h5v7c0 3-2 6-5 6-2 0-4-2-4-4m29-9h5v7c0 3 2 6 5 6 2 0 4-2 4-4"/><path d="M19 33h10v5H19zm-6 5h22v5H13z" fill="#C9854C"/></g></svg>;
     case "trophy-silver":
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="6" y="3" width="12" height="9" fill="#E2E8F0" />
-          <rect x="3" y="5" width="3" height="5" fill="#94A3B8" />
-          <rect x="18" y="5" width="3" height="5" fill="#94A3B8" />
-          <rect x="8" y="5" width="3" height="6" fill="#FFFFFF" />
-          <rect x="10" y="12" width="4" height="5" fill="#CBD5E1" />
-          <rect x="7" y="17" width="10" height="4" fill="#475569" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8h20v11c0 8-5 13-10 14-5-1-10-6-10-14z" fill="#E8EEF4"/><path d="M9 11h5v7c0 3-2 6-5 6-2 0-4-2-4-4m29-9h5v7c0 3 2 6 5 6 2 0 4-2 4-4"/><path d="M19 33h10v5H19zm-6 5h22v5H13z" fill="#BFCAD6"/></g></svg>;
     case "trophy-special":
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="6" y="3" width="12" height="9" fill="#FACC15" />
-          <rect x="3" y="5" width="3" height="5" fill="#EAB308" />
-          <rect x="18" y="5" width="3" height="5" fill="#EAB308" />
-          <rect x="8" y="5" width="3" height="6" fill="#FEF08A" />
-          <rect x="10" y="12" width="4" height="5" fill="#F59E0B" />
-          <rect x="7" y="17" width="10" height="4" fill="#92400E" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M14 8h20v11c0 8-5 13-10 14-5-1-10-6-10-14z" fill="#FFE38A"/><path d="M9 11h5v7c0 3-2 6-5 6-2 0-4-2-4-4m29-9h5v7c0 3 2 6 5 6 2 0 4-2 4-4"/><path d="M19 33h10v5H19zm-6 5h22v5H13z" fill="#F2B94B"/></g></svg>;
     case "medal-design":
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="7" y="2" width="4" height="7" fill="#4D7CFE" />
-          <rect x="13" y="2" width="4" height="7" fill="#A78BFA" />
-          <rect x="6" y="9" width="12" height="12" fill="#38BDF8" />
-          <rect x="8" y="11" width="8" height="8" fill="#E0F2FE" />
-          <rect x="11" y="13" width="2" height="4" fill="#0284C7" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M18 7l6 10 6-10h6L29 20h-10L12 7z" fill="#6DCEF5"/><circle cx="24" cy="29" r="10" fill="#DFF3FC"/><path d="M24 23l2 4 5 .7-4 3.5.9 5-3.9-2-3.9 2 .9-5-4-3.5 5-.7z" fill="#FFE38A"/></g></svg>;
     case "badge-volunteer":
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="5" y="4" width="14" height="14" fill="#F43F5E" />
-          <rect x="7" y="6" width="10" height="10" fill="#FDA4AF" />
-          <rect x="9" y="9" width="2" height="2" fill="#BE123C" />
-          <rect x="13" y="9" width="2" height="2" fill="#BE123C" />
-          <rect x="9" y="11" width="6" height="2" fill="#BE123C" />
-          <rect x="11" y="13" width="2" height="2" fill="#BE123C" />
-          <rect x="8" y="18" width="3" height="4" fill="#E11D48" />
-          <rect x="13" y="18" width="3" height="4" fill="#E11D48" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M24 15c2-5 10-6 13-1 2 4 1 9-3 12l-10 8-10-8c-4-3-5-8-3-12 3-5 11-4 13 1z" fill="#FFB6C3"/><path d="M17 34l-3 8m17-8l3 8"/></g></svg>;
     case "chip":
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="6" y="6" width="12" height="12" fill="#4D7CFE" />
-          <rect x="8" y="8" width="8" height="8" fill="#1E293B" />
-          <rect x="10" y="10" width="4" height="4" fill="#81D4FF" />
-          <rect x="4" y="8" width="2" height="2" fill="#94A3B8" />
-          <rect x="4" y="14" width="2" height="2" fill="#94A3B8" />
-          <rect x="18" y="8" width="2" height="2" fill="#94A3B8" />
-          <rect x="18" y="14" width="2" height="2" fill="#94A3B8" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><rect x="12" y="12" width="24" height="24" rx="4" fill="#6DCEF5"/><rect x="18" y="18" width="12" height="12" rx="2" fill="#fff"/><path d="M18 6v6m12-6v6M18 36v6m12-6v6M6 18h6m-6 12h6m24-12h6m-6 12h6"/></g></svg>;
     case "scroll":
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="5" y="4" width="14" height="16" fill="#FDE68A" />
-          <rect x="4" y="4" width="16" height="3" fill="#D97706" />
-          <rect x="4" y="17" width="16" height="3" fill="#D97706" />
-          <rect x="8" y="9" width="8" height="2" fill="#92400E" />
-          <rect x="8" y="13" width="6" height="2" fill="#92400E" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M15 10h18c3 0 5 2 5 5v17c0 3-2 5-5 5H18c-4 0-7-3-7-7V17c0-4 3-7 7-7z" fill="#FFF4CF"/><path d="M19 18h12m-12 7h12m-12 7h8"/><path d="M11 17c0-4 3-7 7-7"/></g></svg>;
     default:
-      return (
-        <svg viewBox="0 0 24 24" className="w-9 h-9" shapeRendering="crispEdges">
-          <rect x="6" y="4" width="12" height="16" fill="#38BDF8" />
-          <rect x="8" y="6" width="8" height="12" fill="#0F172A" />
-          <rect x="9" y="8" width="3" height="4" fill="#34D399" />
-          <rect x="12" y="11" width="3" height="4" fill="#34D399" />
-        </svg>
-      );
+      return <svg viewBox="0 0 48 48" {...common} xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#17212B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><rect x="12" y="10" width="24" height="28" rx="4" fill="#DFF3FC"/><path d="M18 18h12m-12 7h12m-12 7h8"/></g></svg>;
   }
 };
 
@@ -2355,165 +1627,66 @@ const AwardPixelIcon = ({ type }) => {
  * 3. INITIAL RETRO LOADING SCREEN (최초 2초 웨이브 로딩 화면)
  * ============================================================================
  */
-const LoadingScreen = ({ onComplete }) => {
-  const { lang, t } = React.useContext(PortfolioContext);
 
+const LoadingScreen = ({ onComplete }) => {
+  const { t } = React.useContext(PortfolioContext);
   const [progress, setProgress] = useState(0);
   const [fadingOut, setFadingOut] = useState(false);
-
   const letters = ["L", "O", "A", "D", "I", "N", "G", ".", ".", "."];
-  const totalSegments = 10;
 
   useEffect(() => {
     const start = Date.now();
-    const duration = 2000;
+    const duration = 2100;
 
     const timer = setInterval(() => {
       const elapsed = Date.now() - start;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
       setProgress(pct);
-
       if (elapsed >= duration) {
         clearInterval(timer);
         setFadingOut(true);
-        setTimeout(() => {
-          onComplete();
-        }, 450);
+        setTimeout(() => onComplete(), 420);
       }
     }, 40);
 
     return () => clearInterval(timer);
   }, [onComplete]);
 
-  const filledSegments = Math.round((progress / 100) * totalSegments);
-
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#080D1E] retro-grid-bg overflow-hidden transition-opacity duration-500 ${
-        fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
-      }`}
+      className={`fixed inset-0 z-50 comic-loading-screen overflow-hidden transition-opacity duration-500 ${fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"}`}
       role="status"
       aria-label={t("포트폴리오 로딩 중")}
     >
-      {/* 상단 별과 픽셀 구름 */}
-      <div className="relative w-full h-1/3 pointer-events-none">
-        <span className="absolute top-12 left-[14%] w-1 h-1 bg-white/80 animate-pulse" />
-        <span className="absolute top-20 left-[38%] w-1.5 h-1.5 bg-[#81D4FF] animate-pulse" />
-        <span className="absolute top-10 right-[25%] w-1 h-1 bg-white/70" />
-        <span className="absolute top-28 right-[14%] w-1.5 h-1.5 bg-[#A78BFA] animate-pulse" />
-        <PixelCloud className="absolute top-14 -left-4 w-32 sm:w-44 opacity-90" variant="blue" />
-        <PixelCloud className="absolute top-8 right-6 w-28 sm:w-36 opacity-80" variant="dark" />
-        <PixelCloud className="absolute top-36 left-[12%] w-24 opacity-70" variant="dark" />
-      </div>
+      <div className="comic-loading-deco comic-loading-deco-left" aria-hidden="true" />
+      <div className="comic-loading-deco comic-loading-deco-right" aria-hidden="true" />
+      <div className="comic-loading-cloud comic-loading-cloud-a" aria-hidden="true" />
+      <div className="comic-loading-cloud comic-loading-cloud-b" aria-hidden="true" />
 
-      {/* 중앙 LOADING... 웨이브 애니메이션 & 픽셀 분할 진행 바 */}
-      <div className="relative z-10 flex flex-col items-center px-4">
-        <div className="flex items-center justify-center mb-3">
-          <span className="w-1 h-3 bg-[#81D4FF] rotate-[-25deg] mx-1.5 opacity-80" />
-          <span className="w-1 h-4 bg-[#81D4FF] mx-1.5 opacity-90" />
-          <span className="w-1 h-3 bg-[#81D4FF] rotate-[25deg] mx-1.5 opacity-80" />
-        </div>
+      <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
+        <div className="comic-loading-badge">THE STORY BEGINS!</div>
+        <div className="comic-loading-panel mt-5">
+          <div className="comic-loading-kicker">SH PORTFOLIO · ISSUE 01</div>
+          <h1 className="comic-loading-title" aria-label="LOADING...">
+            {letters.map((char, idx) => (
+              <span key={idx} className="inline-block animate-pixel-wave" style={{ animationDelay: `${idx * 0.08}s` }}>
+                {char}
+              </span>
+            ))}
+          </h1>
+          <p className="comic-loading-subtitle">INITIALIZING THE COMIC PORTFOLIO...</p>
 
-        <h1
-          className="font-pixel text-2xl sm:text-4xl md:text-5xl tracking-wider text-white flex items-center select-none drop-shadow-[0_4px_0_#1D4ED8]"
-          aria-label="LOADING..."
-        >
-          {letters.map((char, idx) => (
-            <span
-              key={idx}
-              className="inline-block animate-pixel-wave"
-              style={{ animationDelay: `${idx * 0.1}s` }}
-            >
-              {char}
-            </span>
-          ))}
-        </h1>
-
-        <div className="mt-8 p-1.5 rounded-lg border-2 border-[#E2E8F0] bg-[#0B1228] shadow-[0_0_20px_rgba(77,124,254,0.35)]">
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: totalSegments }).map((_, idx) => {
-              const active = idx < filledSegments;
-              return (
-                <div
-                  key={idx}
-                  className={`w-4 sm:w-6 h-3.5 sm:h-4 rounded-[2px] transition-colors duration-150 ${
-                    active
-                      ? "bg-gradient-to-b from-[#7DD3FC] to-[#3B82F6] shadow-[0_0_8px_#60A5FA]"
-                      : "bg-[#172242]"
-                  }`}
-                />
-              );
-            })}
+          <div className="comic-progress-frame mt-7">
+            <div className="comic-progress-fill" style={{ width: `${progress}%` }} />
+            <div className="comic-progress-stripes" aria-hidden="true" />
           </div>
-        </div>
-
-        <p className="mt-4 font-display text-xs sm:text-sm tracking-[0.28em] text-[#CBD5E1] uppercase">
-          INITIALIZING PORTFOLIO...
-        </p>
-      </div>
-
-      {/* 하단 도시 실루엣 & 걸어가는 픽셀 캐릭터와 고양이 */}
-      <div className="relative w-full h-40 sm:h-48 flex items-end overflow-hidden pointer-events-none">
-        <svg
-          viewBox="0 0 1200 180"
-          preserveAspectRatio="none"
-          className="w-full h-full"
-          shapeRendering="crispEdges"
-        >
-          <rect x="0" y="95" width="75" height="75" fill="#131C38" />
-          <rect x="18" y="110" width="8" height="10" fill="#3B82F6" opacity="0.6" />
-          <rect x="42" y="110" width="8" height="10" fill="#60A5FA" opacity="0.5" />
-          <rect x="18" y="130" width="8" height="10" fill="#3B82F6" opacity="0.4" />
-          <rect x="85" y="115" width="95" height="55" fill="#0F172E" />
-          <rect x="190" y="80" width="70" height="90" fill="#162142" />
-          <rect x="208" y="98" width="10" height="10" fill="#60A5FA" opacity="0.5" />
-          <rect x="232" y="98" width="10" height="10" fill="#60A5FA" opacity="0.5" />
-          <rect x="275" y="122" width="160" height="48" fill="#111933" />
-          <rect x="740" y="110" width="130" height="60" fill="#121B36" />
-          <rect x="890" y="85" width="85" height="85" fill="#172347" />
-          <rect x="908" y="102" width="10" height="10" fill="#93C5FD" opacity="0.6" />
-          <rect x="935" y="102" width="10" height="10" fill="#93C5FD" opacity="0.6" />
-          <rect x="1032" y="14" width="4" height="32" fill="#64748B" />
-          <rect x="1022" y="46" width="24" height="10" fill="#475569" />
-          <rect x="1016" y="56" width="36" height="12" fill="#334155" />
-          <rect x="1020" y="59" width="28" height="4" fill="#81D4FF" />
-          <rect x="1026" y="68" width="16" height="102" fill="#1E293B" />
-          <rect x="1085" y="92" width="115" height="78" fill="#131C38" />
-          <rect x="1105" y="108" width="10" height="10" fill="#60A5FA" opacity="0.5" />
-          <rect x="1135" y="108" width="10" height="10" fill="#60A5FA" opacity="0.5" />
-
-          <rect x="0" y="164" width="1200" height="6" fill="#22C55E" />
-          <rect x="0" y="170" width="1200" height="10" fill="#15803D" />
-        </svg>
-
-        <div className="absolute bottom-3 left-0 animate-walk-across flex items-end gap-3">
-          <svg viewBox="0 0 24 20" className="w-9 h-8 animate-bounce" shapeRendering="crispEdges">
-            <rect x="2" y="6" width="3" height="6" fill="#F8FAFC" />
-            <rect x="5" y="10" width="12" height="6" fill="#FFFFFF" />
-            <rect x="13" y="4" width="8" height="7" fill="#FFFFFF" />
-            <rect x="13" y="2" width="2" height="2" fill="#FFFFFF" />
-            <rect x="19" y="2" width="2" height="2" fill="#FFFFFF" />
-            <rect x="18" y="6" width="2" height="2" fill="#0F172A" />
-            <rect x="6" y="16" width="2" height="3" fill="#CBD5E1" />
-            <rect x="14" y="16" width="2" height="3" fill="#CBD5E1" />
-          </svg>
-
-          <svg viewBox="0 0 32 36" className="w-12 h-14 animate-walk-bob" shapeRendering="crispEdges">
-            <rect x="6" y="15" width="5" height="11" fill="#2563EB" />
-            <rect x="10" y="3" width="13" height="5" fill="#0F172A" />
-            <rect x="8" y="6" width="17" height="7" fill="#1E293B" />
-            <rect x="11" y="12" width="12" height="8" fill="#FDE6D8" />
-            <rect x="19" y="14" width="2" height="3" fill="#0F172A" />
-            <rect x="11" y="20" width="12" height="9" fill="#FFFFFF" />
-            <rect x="11" y="20" width="12" height="3" fill="#3B82F6" />
-            <rect x="12" y="29" width="4" height="5" fill="#1E293B" />
-            <rect x="18" y="29" width="4" height="5" fill="#0F172A" />
-          </svg>
+          <div className="mt-3 text-[11px] sm:text-xs font-black tracking-[0.24em] text-[#17212B]">{progress}%</div>
         </div>
       </div>
     </div>
   );
 };
+
 
 /**
  * ============================================================================
@@ -2694,36 +1867,54 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
       title: "About Me",
       subtitle: t("나를 소개합니다"),
       icon: "about",
+      chapter: "CH. 01",
+      span: "sm:col-span-2 lg:col-span-2 lg:row-span-2",
+      tone: "comic-card--sky",
     },
     {
       id: "projects",
       title: "Projects",
       subtitle: t("개발 프로젝트"),
       icon: "projects",
+      chapter: "CH. 02",
+      span: "lg:col-span-2",
+      tone: "comic-card--white",
     },
     {
       id: "research",
       title: "Research",
       subtitle: t("연구 및 논문"),
       icon: "research",
+      chapter: "CH. 03",
+      span: "lg:col-span-1",
+      tone: "comic-card--white",
     },
     {
       id: "awards",
       title: "Awards",
       subtitle: t("수상 및 성과"),
       icon: "awards",
+      chapter: "CH. 04",
+      span: "lg:col-span-1",
+      tone: "comic-card--sky",
     },
     {
       id: "activities",
       title: "Activities",
       subtitle: t("대외활동 및 경험"),
       icon: "activities",
+      chapter: "CH. 05",
+      span: "lg:col-span-2",
+      tone: "comic-card--white",
     },
     {
       id: "skills",
       title: "Skills",
       subtitle: t("기술 스택"),
       icon: "skills",
+      chapter: "CH. 06",
+      span: "lg:col-span-1",
+      tone: "comic-card--sky",
     },
   ];
 
@@ -2732,13 +1923,13 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
   return (
     <div className="space-y-10 pb-12">
       {/* 상단 히어로 & STATUS 섹션 */}
-      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
-        <div className="lg:col-span-5 space-y-5">
+      <section className="comic-cover relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="comic-intro lg:col-span-6 space-y-5"><div className="comic-issue">SH PORTFOLIO / VOL. 01 · 2026</div><div className="comic-cover-sticker">RETRO DEV STORY</div>
           <div className="space-y-2">
             <p className="font-display font-bold text-lg sm:text-xl text-[#E2E8F0] tracking-tight">
               {PROFILE_DATA.heroGreeting}
             </p>
-            <h1 className="font-pixel text-3xl sm:text-4xl xl:text-[42px] leading-tight text-white drop-shadow-[0_3px_0_#2563EB]">
+            <h1 className="comic-name font-pixel leading-tight">
               {PROFILE_DATA.heroName}
             </h1>
           </div>
@@ -2761,7 +1952,7 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 중앙 오리지널 치비 일러스트 캐릭터 */}
-        <div className="lg:col-span-4 flex justify-center">
+        <div className="lg:col-span-4 flex justify-center lg:-mt-4">
           <HeroPixelCharacter
             onCharacterClick={(unlocked) => {
               if (unlocked) onTriggerFireworks();
@@ -2770,7 +1961,7 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 우측 STATUS 카드 */}
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-2 lg:self-start">
           <div className="bento-card p-5 relative overflow-hidden">
             <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#2A3C6E]">
               <span className="font-display font-bold text-xs tracking-widest text-[#E2E8F0] uppercase">
@@ -2811,22 +2002,23 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
 
       {/* 중단 Bento Grid 6개 메뉴 카드 */}
       <section aria-label={t("주요 메뉴 바로가기")}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[minmax(138px,auto)] gap-4 sm:gap-5 comic-masonry-grid">
           {bentoItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className="bento-card bento-card-interactive group p-5 sm:p-6 flex items-center gap-4 text-left"
+              className={`comic-chapter ${item.span} ${item.tone} bento-card bento-card-interactive group p-5 sm:p-6 flex items-center gap-4 text-left`}
             >
-              <div className="shrink-0 w-14 h-14 rounded-xl bg-[#0D152C] border border-[#283B6E] flex items-center justify-center group-hover:border-[#60A5FA] transition-colors">
+              <div className="comic-icon-wrap shrink-0 w-16 h-16 rounded-[18px] flex items-center justify-center transition-colors">
                 <BentoMenuIcon type={item.icon} />
               </div>
               <div className="min-w-0 flex-1">
+                <span className="comic-chapter-no">{item.chapter}</span>
                 <h2 className="font-display font-bold text-lg text-white group-hover:text-[#81D4FF] transition-colors">
                   {item.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#94A3B8] mt-0.5 truncate">
+                <p className="text-xs sm:text-sm text-[#94A3B8] mt-0.5">
                   {item.subtitle}
                 </p>
               </div>
@@ -3484,14 +2676,14 @@ const ProjectDetailView = ({ project, onBack }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#81D4FF]">
-            {t("01. 개발 배경 및 목적")}
+            <span className="comic-story-label">THE PROBLEM</span>{t("01. 개발 배경 및 목적")}
           </h2>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">{project.background}</p>
         </div>
 
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#81D4FF]">
-            {t("02. 핵심 기능")}
+            <span className="comic-story-label">THE SOLUTION</span>{t("02. 핵심 기능")}
           </h2>
           <ul className="space-y-1.5 text-sm text-[#CBD5E1]">
             {project.features.map((feat, idx) => (
@@ -3505,7 +2697,7 @@ const ProjectDetailView = ({ project, onBack }) => {
 
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#A78BFA]">
-            {t("03. 문제 해결 과정")}
+            <span className="comic-story-label">THE CHALLENGE</span>{t("03. 문제 해결 과정")}
           </h2>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">
             {project.troubleshooting}
@@ -3514,7 +2706,7 @@ const ProjectDetailView = ({ project, onBack }) => {
 
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#A78BFA]">
-            {t("04. 프로젝트를 통해 배운 점")}
+            <span className="comic-story-label">THE RESULT</span>{t("04. 프로젝트를 통해 배운 점")}
           </h2>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">{project.learnings}</p>
         </div>
@@ -3708,10 +2900,9 @@ const AwardsView = () => {
   const awards = localize(BASE_AWARDS_DATA, lang);
   const certs = localize(BASE_CERTIFICATIONS_DATA, lang);
   const all = [...awards, ...certs];
-  const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState(all[0].id);
   const [imageError, setImageError] = useState(false);
-  const items = filter === "awards" ? awards : filter === "certs" ? certs : all;
+  const items = all;
   const selected = items.find(i => i.id === selectedId) || items[0];
   const evidence = AWARD_EVIDENCE[selected.id] || {};
   const tier = item => AWARD_TIERS[item.id] || ["인증", "Credential", "blue"];
@@ -3726,15 +2917,15 @@ const AwardsView = () => {
       <div className="flex gap-1.5" aria-hidden="true">{all.map(i=><span key={i.id} className="achievement-slot" style={{background: i.type === "AWARD" ? "#527cfa" : "#7b65d6"}}/>)}</div>
       <p className="text-xs text-[#94A3B8]">{en ? "Collected awards and credentials · select a badge to explore its details." : "획득한 수상 및 자격 업적 · 배지를 선택해 상세 기록을 확인하세요."}</p>
     </section>
-    <div className="flex flex-wrap gap-2" aria-label={en?"Filter achievements":"업적 분류"}>{[["all",en?"All":"전체",all.length],["awards",en?"Awards":"수상",awards.length],["certs",en?"Credentials":"자격·역량",certs.length]].map(([id,label,count])=><button type="button" key={id} aria-pressed={filter===id} onClick={()=>{setFilter(id);select((id==="awards"?awards:id==="certs"?certs:all)[0].id);}} className="achievement-filter">{label} <span>{count}</span></button>)}</div>
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
-      <section className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label={en?"Achievement badges":"업적 배지 목록"}>
-        {items.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
+      <div className="lg:col-span-3 space-y-7">
+        {[{id:"awards",title:"HALL OF FAME",label:en?"Awards":"수상경력",items:awards},{id:"credentials",title:"CREDENTIALS",label:en?"Certifications & SW competency":"자격증 및 SW 역량",items:certs}].map(section=><section key={section.id} className={`comic-record comic-record-${section.id}`} aria-label={section.label}><div className="comic-record-heading"><span>{section.title}</span><strong>{String(section.items.length).padStart(2,"0")}</strong><small>{section.label}</small></div><div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{section.items.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
           <div className="flex items-center justify-between gap-2"><div className={`achievement-icon tier-${tier(item)[2]}`}><AwardPixelIcon type={item.iconType}/></div><div className="text-right"><span className="text-[10px] font-display text-[#81D4FF]">UNLOCKED</span><div className={`achievement-rank tier-${tier(item)[2]}`}>{tier(item)[en?1:0]}</div></div></div>
           <div><h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">{item.title}</h3><p className="text-xs text-[#94A3B8] mt-1">{item.issuer}</p></div>
           <div className="flex items-center justify-between text-xs text-[#94A3B8]"> <span>{date(item) || (en?"View record":"기록 보기")}</span><ChevronRight className="w-4 h-4"/></div>
         </button>)}
-      </section>
+      </div></section>)}
+      </div>
       <section className="lg:col-span-2 bento-card p-5 sm:p-6 space-y-4 lg:sticky lg:top-24" aria-label={en?"Selected achievement":"선택한 업적 상세"} aria-live="polite">
         <div className="flex items-center gap-3"><div className={`achievement-icon achievement-icon-large tier-${tier(selected)[2]}`}><AwardPixelIcon type={selected.iconType}/></div><div><span className="font-display text-xs text-[#81D4FF]">ACHIEVEMENT UNLOCKED</span><div className={`achievement-rank tier-${tier(selected)[2]}`}>{tier(selected)[en?1:0]}</div></div></div>
         <h2 className="text-xl font-bold text-white">{selected.title}</h2>
@@ -4077,11 +3268,11 @@ const ContactView = () => {
  * ============================================================================
  */
 export default function App() {
-  const [theme, setTheme] = useState(() => readPreference("sh_theme", "light", ["dark", "light"]));
+  const [theme, setTheme] = useState(() => readPreference("sh_comic_v6_theme", "light", ["dark", "light"]));
   const [lang, setLang] = useState(() => readPreference("sh_lang", "ko", ["ko", "en"]));
   const t = value => localize(value, lang);
   useEffect(() => {
-    try { localStorage.setItem("sh_theme", theme); localStorage.setItem("sh_lang", lang); } catch {}
+    try { localStorage.setItem("sh_comic_v6_theme", theme); localStorage.setItem("sh_lang", lang); } catch {}
     document.documentElement.lang = lang;
     document.documentElement.dataset.shTheme = theme;
     return () => { delete document.documentElement.dataset.shTheme; };
@@ -4174,39 +3365,9 @@ export default function App() {
           background-size: auto, auto, auto, 22px 22px, 22px 22px;
         }
 
-        .retro-grid-bg::before {
-          content: '';
-          position: fixed;
-          inset: 0;
-          pointer-events: none;
-          z-index: -1;
-          opacity: 0.55;
-          background:
-            radial-gradient(circle at 8% 16%, rgba(255,255,255,0.95) 0 28px, transparent 29px),
-            radial-gradient(circle at 12% 19%, rgba(255,255,255,0.95) 0 42px, transparent 43px),
-            radial-gradient(circle at 17% 15%, rgba(255,255,255,0.95) 0 26px, transparent 27px),
-            radial-gradient(circle at 82% 22%, rgba(255,255,255,0.92) 0 30px, transparent 31px),
-            radial-gradient(circle at 86% 25%, rgba(255,255,255,0.92) 0 48px, transparent 49px),
-            radial-gradient(circle at 90% 20%, rgba(255,255,255,0.92) 0 26px, transparent 27px),
-            radial-gradient(circle at 78% 78%, rgba(255,255,255,0.85) 0 22px, transparent 23px),
-            radial-gradient(circle at 83% 80%, rgba(255,255,255,0.85) 0 36px, transparent 37px),
-            radial-gradient(circle at 87% 76%, rgba(255,255,255,0.85) 0 18px, transparent 19px);
-        }
 
-        .retro-grid-bg::after {
-          content: '';
-          position: fixed;
-          inset: 0;
-          pointer-events: none;
-          z-index: -1;
-          opacity: 0.16;
-          background-image:
-            linear-gradient(18deg, transparent 0 48%, rgba(23,23,23,0.95) 49% 50%, transparent 51% 100%),
-            linear-gradient(-12deg, transparent 0 50%, rgba(23,23,23,0.95) 51% 52%, transparent 53% 100%);
-          background-size: 560px 240px, 440px 210px;
-          background-position: -120px 130px, right -60px bottom 180px;
-          background-repeat: no-repeat;
-        }
+
+
 
         .bento-card,
         .achievement-card,
@@ -4282,11 +3443,7 @@ export default function App() {
           font-family: 'Archivo Black', 'Pretendard', sans-serif;
         }
 
-        .hero-character-glow {
-          background:
-            radial-gradient(circle at 50% 50%, rgba(109,206,245,0.60) 0 26%, rgba(184,228,250,0.35) 26% 45%, rgba(255,255,255,0) 45% 100%);
-          filter: blur(12px);
-        }
+
 
         .comic-character-frame {
           background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.80));
@@ -4474,7 +3631,7 @@ export default function App() {
           background: #0F172A;
           color: #F8FAFC;
         }
-        [data-portfolio-theme='dark'] .retro-grid-bg {
+        [data-portfolio-theme='dark'].retro-grid-bg, [data-portfolio-theme='dark'] .retro-grid-bg {
           background-color:#0F172A;
           background-image:
             linear-gradient(rgba(15,23,42,0.92), rgba(15,23,42,0.92)),
@@ -4497,6 +3654,220 @@ export default function App() {
         [data-portfolio-theme='dark'] .hero-greeting {
           box-shadow: 4px 4px 0 #B8E4FA !important;
         }
+
+        /* SKY COMIC V5 — paper, brush ink and editorial panels */
+        [data-portfolio-theme] {--paper:#fffefa;--ink:#17212b;--sky:#6DCEF5;--soft:#B8E4FA;--panel:#fffefa;--shadow:#17212b;}
+        [data-portfolio-theme="dark"] {--paper:#162536;--ink:#e9f6ff;--panel:#203448;--soft:#294c63;--shadow:#070e17;}
+        .retro-grid-bg, [data-portfolio-theme="dark"].retro-grid-bg, [data-portfolio-theme="dark"] .retro-grid-bg {background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.10'/%3E%3C/svg%3E");background-size:180px 180px;}
+        .retro-grid-bg::before,.retro-grid-bg::after {display:none;}
+        [data-portfolio-theme] .bento-card,[data-portfolio-theme] .achievement-card,[data-portfolio-theme] .achievement-stat,[data-portfolio-theme] .achievement-evidence {background:var(--panel);border:2.5px solid var(--ink);border-radius:3px;box-shadow:5px 5px 0 var(--shadow);}
+        .bento-card::before,.achievement-card::before {display:none;}
+        [data-portfolio-theme] .bento-card-interactive:hover {transform:translate(-2px,-3px) rotate(-.5deg);box-shadow:8px 8px 0 var(--shadow);border-color:var(--ink);}
+        [data-portfolio-theme] header,[data-portfolio-theme] footer {background:var(--panel)!important;border-color:var(--ink)!important;border-width:0 0 3px;backdrop-filter:none;}
+        [data-portfolio-theme] footer {border-width:3px 0 0;}
+        .comic-cover {padding:clamp(16px,3vw,34px);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--shadow);background:var(--panel);border-radius:3px;isolation:isolate;}
+        .comic-cover::after {content:'';position:absolute;right:0;bottom:0;width:90px;height:26px;background:repeating-linear-gradient(125deg,transparent 0 6px,var(--ink) 6px 7px,transparent 7px 12px);opacity:.20;pointer-events:none;z-index:-1;}
+        .comic-issue {display:inline-block;background:#17212b;color:#fff;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;}
+        [data-portfolio-theme] .comic-name {font-family:Bangers,Impact,'Arial Black',sans-serif;font-size:clamp(56px,8vw,105px);letter-spacing:.015em;color:#6DCEF5!important;-webkit-text-stroke:2px #17212b;paint-order:stroke fill;text-shadow:4px 5px 0 #17212b;transform:rotate(-3deg);width:max-content;max-width:100%;}
+        [data-portfolio-theme] main h1:not(.comic-name) {font-family:Bangers,Impact,'Pretendard',sans-serif;font-size:clamp(32px,5vw,54px);letter-spacing:.035em;line-height:1.1;}
+        .comic-character-frame {width:100%;max-width:345px;background:#B8E4FA;border:2.5px solid #17212b;border-radius:3px!important;box-shadow:5px 5px 0 #17212b!important;}
+        [data-portfolio-theme] .hero-character-art {filter:none!important;display:block;height:auto;}
+        .hero-character-glow,.comic-puff,.comic-spark,.wow-sticker {display:none;}
+        .comic-chapter {min-height:112px;}
+        [data-portfolio-theme="light"] .comic-chapter:nth-child(even) {background:#B8E4FA;}
+        .comic-chapter-no {font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--ink);display:block;margin-bottom:5px;}
+        .comic-chapter h2 {font-family:Bangers,Impact,sans-serif;font-size:25px;letter-spacing:.035em;}
+        .comic-record {border:2.5px solid var(--ink);background:var(--panel);padding:12px;box-shadow:5px 5px 0 var(--shadow);}
+        .comic-record-heading {display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 15px;background:#6DCEF5;color:#17212b;border:2px solid #17212b;margin-bottom:14px;font-family:Bangers,Impact,sans-serif;font-size:30px;letter-spacing:.035em;}
+        .comic-record-credentials .comic-record-heading {background:#B8E4FA;}
+        .comic-record-heading strong {font-size:34px;grid-row:span 2;}.comic-record-heading small{font:700 13px Pretendard,sans-serif;}
+        .comic-story-label {display:block;font:26px Bangers,Impact,sans-serif;color:var(--ink);letter-spacing:.04em;margin-bottom:7px;}
+        .comic-page-pop {position:fixed;right:8%;top:100px;z-index:35;pointer-events:none;background:#fff;color:#17212b;border:3px solid #17212b;box-shadow:4px 4px 0 #17212b;padding:5px 14px;font:28px Bangers,Impact,sans-serif;transform:rotate(8deg);animation:comicPop .65s ease both;}
+        @keyframes comicPop {0%{opacity:0;transform:scale(.5) rotate(-9deg)}30%{opacity:1;transform:scale(1.1) rotate(8deg)}70%{opacity:1}100%{opacity:0;transform:translateY(-12px) rotate(8deg)}}
+        .animate-page-fade {animation:comicFlip .3s ease-out both;transform-origin:left top;}
+        @keyframes comicFlip {from{opacity:.35;transform:perspective(900px) rotateY(-4deg) translateX(5px)}to{opacity:1;transform:none}}
+        .comic-celebration {position:absolute;left:50%;top:32%;transform:translateX(-50%) rotate(-5deg);background:#6DCEF5;color:#17212b;border:4px solid #17212b;box-shadow:8px 8px 0 #17212b;padding:15px 30px;font:clamp(55px,10vw,100px) Bangers,Impact,sans-serif;text-align:center;animation:comicCelebration 3.4s both;}
+        .comic-celebration small {display:block;font:800 13px Pretendard,sans-serif;letter-spacing:.12em;}
+        @keyframes comicCelebration {0%{opacity:0;transform:translateX(-50%) scale(.2)}12%,75%{opacity:1;transform:translateX(-50%) rotate(-5deg) scale(1)}100%{opacity:0}}
+        .comic-eyes {animation:comicBlink 5s infinite;transform-origin:150px 107px;}@keyframes comicBlink {0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+        .comic-chopsticks {animation:comicEat 1.4s ease-in-out infinite;transform-origin:190px 190px;}@keyframes comicEat {50%{transform:rotate(8deg) translate(-4px,-5px)}}
+        @keyframes comicParticle {0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(100deg)}}
+        .animate-firework-particle {animation:comicParticle 1s ease-out both;clip-path:polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%);box-shadow:none!important;}
+        .animate-firework-flash {animation:comicPop .6s both;}
+        [data-portfolio-theme] .resume-download {border-radius:3px!important;}
+        [data-portfolio-theme="dark"] .comic-cover {color:#e9f6ff;}
+        [data-portfolio-theme="light"] .comic-intro [class*="text-[#CBD5E1]"] {color:#34495b!important;}
+        [data-portfolio-theme="light"] [role="status"].retro-grid-bg {background-color:#B8E4FA;color:#17212b;}
+        [data-portfolio-theme="light"] [role="status"] h1 {color:#6DCEF5!important;-webkit-text-stroke:1.5px #17212b;text-shadow:3px 3px #17212b;}
+        button:focus-visible,a:focus-visible {outline:3px solid #329bc9;outline-offset:4px;}
+        @media(max-width:640px){.comic-cover {gap:22px;}.comic-name{font-size:64px!important;}.comic-page-pop{right:12px;}.comic-record-heading{font-size:25px;}.comic-character-frame{max-width:280px;}}
+        @media(prefers-reduced-motion:reduce){.animate-page-fade,.animate-hero-breathe,.animate-hero-float,.comic-eyes,.comic-chopsticks,.animate-pixel-wave,.animate-walk-across,.animate-walk-bob{animation:none!important;}.comic-page-pop{display:none;}.comic-celebration{animation:none;}.bento-card-interactive:hover{transform:none!important;}}
+
+
+
+        .comic-page-bg,
+        .retro-grid-bg {
+          background-color: #F4EBD7;
+          background-image:
+            radial-gradient(circle at 12% 15%, rgba(255,255,255,0.56) 0 10px, transparent 11px),
+            radial-gradient(circle at 85% 10%, rgba(255,255,255,0.42) 0 12px, transparent 13px),
+            radial-gradient(circle at 80% 78%, rgba(255,255,255,0.30) 0 14px, transparent 15px),
+            radial-gradient(circle at 18% 86%, rgba(109,206,245,0.12) 0 18px, transparent 19px),
+            linear-gradient(180deg, rgba(255,250,240,0.93), rgba(247,240,221,0.94)),
+            repeating-linear-gradient(0deg, rgba(86,66,37,0.032) 0 1px, transparent 1px 5px),
+            repeating-linear-gradient(90deg, rgba(86,66,37,0.022) 0 1px, transparent 1px 7px);
+          background-size: auto, auto, auto, auto, auto, auto, auto;
+        }
+
+        .retro-grid-bg::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: -1;
+          opacity: .22;
+          background-image:
+            radial-gradient(rgba(108,83,53,0.18) 0.7px, transparent 0.8px),
+            radial-gradient(rgba(108,83,53,0.11) 0.7px, transparent 0.8px);
+          background-position: 0 0, 12px 9px;
+          background-size: 19px 19px, 23px 23px;
+          mix-blend-mode: multiply;
+        }
+
+        .retro-grid-bg::after {
+          content:'';
+          position: fixed;
+          inset: 0;
+          pointer-events:none;
+          z-index:-1;
+          opacity:.14;
+          background:
+            linear-gradient(15deg, transparent 0 45%, rgba(50,40,24,0.96) 46% 47%, transparent 48% 100%),
+            linear-gradient(-15deg, transparent 0 45%, rgba(50,40,24,0.92) 46% 47%, transparent 48% 100%);
+          background-size: 320px 180px, 300px 160px;
+          background-position: left 22px top 70px, right 32px bottom 50px;
+          background-repeat: no-repeat;
+        }
+
+        .comic-cover {position:relative; overflow:hidden;}
+        .comic-cover-sticker {
+          position:absolute; right:22px; top:20px; transform: rotate(8deg);
+          background:#fff; border:3px solid #17212B; box-shadow:4px 4px 0 #17212B;
+          font-family:Bangers, Impact, sans-serif; font-size:22px; padding:4px 12px; color:#2F7FEF; letter-spacing:.05em;
+        }
+        .comic-intro p, .comic-intro .text-sm, .comic-intro .text-base {max-width: 58ch;}
+
+        .comic-masonry-grid .comic-chapter {align-items:flex-start;}
+        .comic-card--sky {background: linear-gradient(180deg, #E4F6FF, #BEE8FB) !important;}
+        .comic-card--white {background: linear-gradient(180deg, #FFFDF8, #F2EAD7) !important;}
+        .comic-icon-wrap {border:3px solid #17212B; background:#fff; box-shadow:3px 3px 0 #17212B;}
+        .comic-card--sky .comic-icon-wrap {background:#fff;}
+        .comic-card--white .comic-icon-wrap {background:#DFF3FC;}
+        .comic-chapter {position:relative; min-height:136px;}
+        .comic-chapter::after {
+          content:''; position:absolute; right:12px; bottom:12px; width:38px; height:12px;
+          background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(23,33,43,.92) 5px 6px, transparent 6px 11px);
+          opacity:.18;
+        }
+        .comic-chapter h2 {line-height:1.05;}
+        .comic-card--sky h2, .comic-card--white h2 {color:#17212B !important;}
+        .comic-card--sky p, .comic-card--white p {color:#334155 !important;}
+
+        .hero-greeting {
+          background:#fff;
+          border:3px solid #17212B;
+          box-shadow:5px 5px 0 #17212B;
+          border-radius:18px;
+          color:#17212B;
+          font-family:'Archivo Black','Pretendard',sans-serif;
+        }
+        .comic-character-frame {
+          background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(252,246,234,.9));
+          border:4px solid #17212B;
+          box-shadow:8px 8px 0 #17212B, 0 12px 24px rgba(23,23,23,.10);
+        }
+        .hero-character-glow {
+          background: radial-gradient(circle at 50% 50%, rgba(109,206,245,.55) 0 26%, rgba(184,228,250,.32) 26% 46%, rgba(255,255,255,0) 46% 100%);
+          filter: blur(15px);
+        }
+        .comic-puff { box-shadow:4px 4px 0 #17212B; }
+        .comic-puff-a { left:-10px; top:48px; transform:scale(.66) rotate(-13deg); }
+        .comic-puff-b { right:-14px; top:28px; transform:scale(.74) rotate(7deg); }
+        .comic-puff-c { right:18px; bottom:34px; transform:scale(.58) rotate(-10deg); }
+        .wow-sticker { top:92px; right:-20px; }
+
+        .comic-loading-screen {
+          background:
+            linear-gradient(180deg, rgba(255,251,243,.95), rgba(244,235,215,.98)),
+            repeating-linear-gradient(0deg, rgba(86,66,37,.038) 0 1px, transparent 1px 6px),
+            repeating-linear-gradient(90deg, rgba(86,66,37,.018) 0 1px, transparent 1px 8px);
+        }
+        .comic-loading-panel {
+          width:min(92vw, 620px);
+          background:linear-gradient(180deg, #fffef9, #f5ecdc);
+          border:4px solid #17212B;
+          box-shadow:10px 10px 0 #17212B;
+          padding:28px 22px 26px;
+          position:relative;
+        }
+        .comic-loading-panel::before {
+          content:'POW!';
+          position:absolute; right:-18px; top:-18px; background:#6DCEF5; color:#17212B;
+          border:4px solid #17212B; box-shadow:4px 4px 0 #17212B; padding:3px 12px 1px;
+          font-family:Bangers, Impact, sans-serif; font-size:28px; letter-spacing:.06em; transform:rotate(10deg);
+        }
+        .comic-loading-badge {
+          background:#17212B; color:#fff; border:3px solid #17212B; box-shadow:4px 4px 0 #6DCEF5;
+          padding:6px 12px; font-size:12px; font-weight:900; letter-spacing:.22em;
+        }
+        .comic-loading-kicker {
+          display:inline-block; background:#DFF3FC; border:3px solid #17212B; box-shadow:3px 3px 0 #17212B;
+          padding:5px 10px; font-size:11px; font-weight:900; letter-spacing:.18em; color:#17212B;
+        }
+        .comic-loading-title {
+          margin-top:18px; font-family:Bangers, Impact, sans-serif; font-size:clamp(44px, 9vw, 88px);
+          color:#6DCEF5; -webkit-text-stroke:2px #17212B; text-shadow:5px 5px 0 #17212B; line-height:1;
+        }
+        .comic-loading-subtitle {
+          margin-top:10px; font-size:12px; font-weight:800; letter-spacing:.24em; color:#17212B;
+        }
+        .comic-progress-frame {
+          position:relative; height:22px; border:3px solid #17212B; background:#fff; overflow:hidden;
+          box-shadow:4px 4px 0 #17212B;
+        }
+        .comic-progress-fill {
+          position:absolute; inset:0 auto 0 0; background:linear-gradient(90deg, #B8E4FA, #6DCEF5); transition:width .18s linear;
+        }
+        .comic-progress-stripes {
+          position:absolute; inset:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,.3) 0 12px, rgba(255,255,255,0) 12px 24px); mix-blend-mode:screen;
+        }
+        .comic-loading-cloud {
+          position:absolute; width:112px; height:64px; border:4px solid #17212B; border-radius:999px; background:#fff; box-shadow:5px 5px 0 #17212B;
+        }
+        .comic-loading-cloud::before, .comic-loading-cloud::after {
+          content:''; position:absolute; border:4px solid #17212B; background:#fff; border-radius:999px;
+        }
+        .comic-loading-cloud::before { width:55px; height:55px; left:10px; top:-20px; }
+        .comic-loading-cloud::after { width:70px; height:70px; right:8px; top:-30px; }
+        .comic-loading-cloud-a { left:8%; top:14%; transform:scale(.9) rotate(-8deg); }
+        .comic-loading-cloud-b { right:8%; bottom:16%; transform:scale(.72) rotate(8deg); }
+        .comic-loading-deco {
+          position:absolute; width:170px; height:120px; opacity:.11;
+          background:repeating-linear-gradient(135deg, #17212B 0 2px, transparent 2px 12px);
+        }
+        .comic-loading-deco-left { left:0; top:0; clip-path:polygon(0 0, 100% 0, 0 100%); }
+        .comic-loading-deco-right { right:0; bottom:0; clip-path:polygon(100% 0, 100% 100%, 0 100%); }
+
+        @media (max-width: 1024px) {
+          .comic-cover-sticker { position:static; display:inline-block; margin-top:4px; transform:rotate(4deg); }
+        }
+        @media (max-width: 640px) {
+          .comic-masonry-grid { grid-template-columns: 1fr; }
+          .comic-chapter { min-height: 120px; }
+          .comic-loading-panel { padding:22px 16px 20px; }
+          .comic-loading-panel::before { right:-10px; top:-16px; font-size:24px; }
+        }
+
       `}</style>
 
       {/* 최초 접속 웨이브 로딩 화면 */}
@@ -4519,8 +3890,9 @@ export default function App() {
         {/* 메인 컨테이너 */}
         <main
           key={lang + activePage + (selectedProject?.id || "")}
-          className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-9 animate-page-fade"
+          className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-7 sm:pt-9 animate-page-fade"
         >
+          <span className="comic-page-pop" aria-hidden="true">{activePage === "home" ? "HELLO!" : "FLIP!"}</span>
           {activePage === "home" && (
             <HomeView
               onNavigate={handleNavigate}
@@ -4552,7 +3924,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-white">SH Portfolio</span>
             <span>·</span>
-            <span>Modern Bento Grid &amp; Retro Pixel Art</span>
+            <span>Sky Blue Comic Edition · Vol. 01</span>
           </div>
           <div className="flex items-center gap-4">
             <a
