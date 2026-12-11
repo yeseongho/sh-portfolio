@@ -739,10 +739,30 @@ const readPreference = (key, fallback, allowed) => {
 };
 
 const PixelCloud = ({ className = "", variant = "blue" }) => (
-  <svg viewBox="0 0 160 90" className={className} aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <path d="M45 74 Q20 85 16 65 Q-2 51 17 39 Q10 17 35 20 Q45 -2 68 13 Q89 -4 105 17 Q133 7 139 32 Q161 39 150 58 Q143 77 119 70 L105 83 L99 68 Q80 87 66 72 L48 86 Z" fill="#fffaf0" stroke="#171717" strokeWidth="3.5" strokeLinejoin="round"/>
-    <path d="M22 45 Q37 57 51 47 Q53 66 74 62 M112 24 Q99 37 111 46 M120 61 Q134 58 138 46" fill="none" stroke="#d8d5ce" strokeWidth="5" strokeLinecap="round"/>
-    <path d="M4 16 L14 25 M148 9 L140 20 M155 77 L145 73" stroke="#171717" strokeWidth="3" strokeLinecap="round"/>
+  <svg
+    viewBox="0 0 64 28"
+    className={className}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    shapeRendering="crispEdges"
+  >
+    {variant === "blue" ? (
+      <>
+        <rect x="20" y="2" width="20" height="4" fill="#6E8BFF" />
+        <rect x="14" y="6" width="32" height="4" fill="#5D7CF6" />
+        <rect x="8" y="10" width="44" height="4" fill="#4D7CFE" />
+        <rect x="4" y="14" width="54" height="4" fill="#3B63D6" />
+        <rect x="2" y="18" width="60" height="4" fill="#2A469E" />
+        <rect x="8" y="22" width="48" height="4" fill="#1D3173" />
+      </>
+    ) : (
+      <>
+        <rect x="22" y="4" width="16" height="4" fill="#374B8A" />
+        <rect x="14" y="8" width="32" height="4" fill="#2B3C73" />
+        <rect x="6" y="12" width="48" height="4" fill="#212F5E" />
+        <rect x="10" y="16" width="40" height="4" fill="#182349" />
+      </>
+    )}
   </svg>
 );
 
@@ -860,13 +880,19 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
       )}
 
       {/* 배경 발광 */}
-      <div className="hero-character-glow absolute w-72 h-72 rounded-full bg-[#4D7CFE]/15 blur-3xl pointer-events-none" />
+      <div className="hero-character-glow absolute w-72 h-72 rounded-full pointer-events-none" />
+      <div className="comic-puff comic-puff-a" aria-hidden="true" />
+      <div className="comic-puff comic-puff-b" aria-hidden="true" />
+      <div className="comic-puff comic-puff-c" aria-hidden="true" />
+      <div className="comic-spark comic-spark-a" aria-hidden="true">★</div>
+      <div className="comic-spark comic-spark-b" aria-hidden="true">✦</div>
+      <div className="wow-sticker" aria-hidden="true">WOW!</div>
 
       <button
         type="button"
         onClick={handleClick}
         aria-label={t("예성호 일러스트 캐릭터 (클릭 시 인사, 5번 클릭 시 폭죽)")}
-        className="relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81D4FF] rounded-3xl p-1 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+        className="comic-character-frame relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6DCEF5] rounded-[28px] p-3 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
       >
         <svg
           viewBox="0 0 260 225"
@@ -2706,13 +2732,13 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
   return (
     <div className="space-y-10 pb-12">
       {/* 상단 히어로 & STATUS 섹션 */}
-      <section className="comic-hero relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
+      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
         <div className="lg:col-span-5 space-y-5">
           <div className="space-y-2">
             <p className="font-display font-bold text-lg sm:text-xl text-[#E2E8F0] tracking-tight">
               {PROFILE_DATA.heroGreeting}
             </p>
-            <h1 className="comic-name font-pixel text-3xl sm:text-4xl xl:text-[42px] leading-tight text-white">
+            <h1 className="font-pixel text-3xl sm:text-4xl xl:text-[42px] leading-tight text-white drop-shadow-[0_3px_0_#2563EB]">
               {PROFILE_DATA.heroName}
             </h1>
           </div>
@@ -2735,9 +2761,7 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 중앙 오리지널 치비 일러스트 캐릭터 */}
-        <div className="comic-character lg:col-span-4 flex justify-center relative">
-          <PixelCloud className="comic-puff puff-left" />
-          <PixelCloud className="comic-puff puff-right" />
+        <div className="lg:col-span-4 flex justify-center">
           <HeroPixelCharacter
             onCharacterClick={(unlocked) => {
               if (unlocked) onTriggerFireworks();
@@ -3684,10 +3708,10 @@ const AwardsView = () => {
   const awards = localize(BASE_AWARDS_DATA, lang);
   const certs = localize(BASE_CERTIFICATIONS_DATA, lang);
   const all = [...awards, ...certs];
-  
+  const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState(all[0].id);
   const [imageError, setImageError] = useState(false);
-  const items = all;
+  const items = filter === "awards" ? awards : filter === "certs" ? certs : all;
   const selected = items.find(i => i.id === selectedId) || items[0];
   const evidence = AWARD_EVIDENCE[selected.id] || {};
   const tier = item => AWARD_TIERS[item.id] || ["인증", "Credential", "blue"];
@@ -3702,19 +3726,15 @@ const AwardsView = () => {
       <div className="flex gap-1.5" aria-hidden="true">{all.map(i=><span key={i.id} className="achievement-slot" style={{background: i.type === "AWARD" ? "#527cfa" : "#7b65d6"}}/>)}</div>
       <p className="text-xs text-[#94A3B8]">{en ? "Collected awards and credentials · select a badge to explore its details." : "획득한 수상 및 자격 업적 · 배지를 선택해 상세 기록을 확인하세요."}</p>
     </section>
+    <div className="flex flex-wrap gap-2" aria-label={en?"Filter achievements":"업적 분류"}>{[["all",en?"All":"전체",all.length],["awards",en?"Awards":"수상",awards.length],["certs",en?"Credentials":"자격·역량",certs.length]].map(([id,label,count])=><button type="button" key={id} aria-pressed={filter===id} onClick={()=>{setFilter(id);select((id==="awards"?awards:id==="certs"?certs:all)[0].id);}} className="achievement-filter">{label} <span>{count}</span></button>)}</div>
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
-      <div className="lg:col-span-3 space-y-6">
-      {[{id:"awards", list:awards, title:en?"Awards":"수상경력", label:"01 / AWARDS", Icon:Trophy},{id:"credentials", list:certs, title:en?"Certifications & competency":"자격증 및 SW 역량", label:"02 / CREDENTIALS", Icon:Award}].map(({id,list,title,label,Icon}) => <section key={id} className={`comic-record-group ${id}`} aria-label={title}>
-        <div className="comic-record-heading"><Icon className="w-6 h-6"/><div><span>{label}</span><h2>{title}</h2></div><strong>{String(list.length).padStart(2,"0")}</strong></div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 sm:p-4">
-        {list.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
+      <section className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label={en?"Achievement badges":"업적 배지 목록"}>
+        {items.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
           <div className="flex items-center justify-between gap-2"><div className={`achievement-icon tier-${tier(item)[2]}`}><AwardPixelIcon type={item.iconType}/></div><div className="text-right"><span className="text-[10px] font-display text-[#81D4FF]">UNLOCKED</span><div className={`achievement-rank tier-${tier(item)[2]}`}>{tier(item)[en?1:0]}</div></div></div>
           <div><h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">{item.title}</h3><p className="text-xs text-[#94A3B8] mt-1">{item.issuer}</p></div>
           <div className="flex items-center justify-between text-xs text-[#94A3B8]"> <span>{date(item) || (en?"View record":"기록 보기")}</span><ChevronRight className="w-4 h-4"/></div>
         </button>)}
-        </div>
-      </section>)}
-      </div>
+      </section>
       <section className="lg:col-span-2 bento-card p-5 sm:p-6 space-y-4 lg:sticky lg:top-24" aria-label={en?"Selected achievement":"선택한 업적 상세"} aria-live="polite">
         <div className="flex items-center gap-3"><div className={`achievement-icon achievement-icon-large tier-${tier(selected)[2]}`}><AwardPixelIcon type={selected.iconType}/></div><div><span className="font-display text-xs text-[#81D4FF]">ACHIEVEMENT UNLOCKED</span><div className={`achievement-rank tier-${tier(selected)[2]}`}>{tier(selected)[en?1:0]}</div></div></div>
         <h2 className="text-xl font-bold text-white">{selected.title}</h2>
@@ -4103,383 +4123,380 @@ export default function App() {
 
   return (
     <PortfolioContext.Provider value={{lang, t}}>
-    <div data-portfolio-theme={theme} className="min-h-screen bg-[#090E20] text-[#F1F5F9] retro-grid-bg flex flex-col selection:bg-[#4D7CFE] selection:text-white">
+    <div data-portfolio-theme={theme} className="min-h-screen retro-grid-bg comic-page-bg flex flex-col text-[#111827] selection:bg-[#6DCEF5] selection:text-[#111827]">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bangers&family=Space+Grotesk:wght@500;700&display=swap');
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-        .resume-download { background:#315bc9; color:#fff; border:1px solid #7197ff; transition:transform .2s, background .2s; }
-        .resume-download:hover { background:#2448ad; transform:translateY(-2px); }
-        .achievement-stat { display:flex; flex-direction:column; align-items:center; padding:16px 6px; border:1px solid #314578; background:#101a34; border-radius:14px; color:#81d4ff; }
-        .achievement-slot { flex:1; height:7px; border-radius:2px; }
-        .achievement-unlocked { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#86efac; border:1px solid #26734d; border-radius:999px; padding:7px 12px; }
-        .achievement-filter { border:1px solid #314578; border-radius:10px; padding:8px 13px; font-size:13px; color:#cbd5e1; background:#131c35; }
-        .achievement-filter[aria-pressed=true] { border-color:#81d4ff; background:#213c77; color:#fff; }
-        .achievement-card { transition:transform .18s,border-color .18s; }
-        .achievement-card:hover { transform:translateY(-2px); border-color:#81d4ff; }
-        .achievement-card[aria-pressed=true] { border-color:#81d4ff; box-shadow:0 0 0 1px #4d7cfe; }
-        .achievement-icon { width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:12px; background:#101a34; }
-        .achievement-icon-large { width:66px;height:66px;flex-shrink:0; }
-        .achievement-rank { font-size:11px;font-weight:700;margin-top:3px; }
-        .tier-silver { color:#cbd5e1; } .tier-gold { color:#fbbf24; } .tier-bronze { color:#e6a06c; } .tier-green {color:#86efac;} .tier-blue {color:#93c5fd;}
-        .achievement-evidence { border:1px dashed #314578; border-radius:12px; }
-        [data-portfolio-theme=light] .achievement-stat {background:#edf2fc;border-color:#c3d0ed;color:#315bc9;}
-        [data-portfolio-theme=light] .achievement-icon {background:#f1f5ff;}
-        [data-portfolio-theme=light] .achievement-filter {background:#edf2fc;border-color:#c3d0ed;color:#475569;}
-        [data-portfolio-theme=light] .achievement-filter[aria-pressed=true] {background:#dbe8ff;color:#2349a8;border-color:#527cfa;}
-        [data-portfolio-theme=light] .achievement-unlocked {color:#166534;border-color:#86b99a;}
-        [data-portfolio-theme=light] .achievement-evidence {border-color:#b7c7e8;}
-        [data-portfolio-theme=light] .tier-silver {color:#475569;} [data-portfolio-theme=light] .tier-gold {color:#946300;} [data-portfolio-theme=light] .tier-bronze {color:#a65b2b;} [data-portfolio-theme=light] .tier-green {color:#166534;} [data-portfolio-theme=light] .tier-blue {color:#315bc9;}
 
+        :root {
+          --comic-sky: #6DCEF5;
+          --comic-sky-soft: #B8E4FA;
+          --comic-paper: #F8FCFF;
+          --comic-paper-deep: #E7F5FC;
+          --comic-ink: #171717;
+          --comic-line: #0f172a;
+          --comic-accent: #2F7FEF;
+          --comic-shadow: 6px 6px 0 var(--comic-ink);
+          --comic-shadow-soft: 0 16px 30px rgba(23, 23, 23, 0.10);
+        }
+
+        * { box-sizing: border-box; }
 
         body {
           font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-          background-color: #090E20;
-          color: #F1F5F9;
+          background: #EAF7FF;
+          color: var(--comic-ink);
           overflow-x: hidden;
         }
 
+        .comic-page-bg { color: var(--comic-ink); }
+
         .font-pixel {
-          font-family: 'Press Start 2P', monospace;
+          font-family: 'Bangers', 'Archivo Black', cursive;
+          letter-spacing: 0.05em;
         }
 
         .font-display {
-          font-family: 'Space Grotesk', 'Pretendard', sans-serif;
+          font-family: 'Archivo Black', 'Space Grotesk', 'Pretendard', sans-serif;
+          letter-spacing: 0.02em;
         }
 
         .retro-grid-bg {
+          position: relative;
+          isolation: isolate;
+          background-color: #EAF7FF;
           background-image:
-            linear-gradient(to right, rgba(77, 124, 254, 0.055) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(77, 124, 254, 0.055) 1px, transparent 1px);
-          background-size: 22px 22px;
+            linear-gradient(rgba(248,252,255,0.92), rgba(248,252,255,0.92)),
+            repeating-linear-gradient(135deg, rgba(109,206,245,0.14) 0 4px, transparent 4px 30px),
+            repeating-linear-gradient(45deg, rgba(184,228,250,0.40) 0 2px, transparent 2px 18px),
+            linear-gradient(0deg, rgba(23,23,23,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(23,23,23,0.03) 1px, transparent 1px);
+          background-size: auto, auto, auto, 22px 22px, 22px 22px;
+        }
+
+        .retro-grid-bg::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: -1;
+          opacity: 0.55;
+          background:
+            radial-gradient(circle at 8% 16%, rgba(255,255,255,0.95) 0 28px, transparent 29px),
+            radial-gradient(circle at 12% 19%, rgba(255,255,255,0.95) 0 42px, transparent 43px),
+            radial-gradient(circle at 17% 15%, rgba(255,255,255,0.95) 0 26px, transparent 27px),
+            radial-gradient(circle at 82% 22%, rgba(255,255,255,0.92) 0 30px, transparent 31px),
+            radial-gradient(circle at 86% 25%, rgba(255,255,255,0.92) 0 48px, transparent 49px),
+            radial-gradient(circle at 90% 20%, rgba(255,255,255,0.92) 0 26px, transparent 27px),
+            radial-gradient(circle at 78% 78%, rgba(255,255,255,0.85) 0 22px, transparent 23px),
+            radial-gradient(circle at 83% 80%, rgba(255,255,255,0.85) 0 36px, transparent 37px),
+            radial-gradient(circle at 87% 76%, rgba(255,255,255,0.85) 0 18px, transparent 19px);
+        }
+
+        .retro-grid-bg::after {
+          content: '';
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: -1;
+          opacity: 0.16;
+          background-image:
+            linear-gradient(18deg, transparent 0 48%, rgba(23,23,23,0.95) 49% 50%, transparent 51% 100%),
+            linear-gradient(-12deg, transparent 0 50%, rgba(23,23,23,0.95) 51% 52%, transparent 53% 100%);
+          background-size: 560px 240px, 440px 210px;
+          background-position: -120px 130px, right -60px bottom 180px;
+          background-repeat: no-repeat;
+        }
+
+        .bento-card,
+        .achievement-card,
+        .achievement-stat,
+        .achievement-evidence {
+          background: linear-gradient(180deg, var(--comic-paper), var(--comic-paper-deep));
+          border: 3px solid var(--comic-ink);
+          border-radius: 20px;
+          box-shadow: var(--comic-shadow), var(--comic-shadow-soft);
+          color: var(--comic-ink);
+          backdrop-filter: none;
         }
 
         .bento-card {
-          background: linear-gradient(155deg, rgba(22, 33, 64, 0.92) 0%, rgba(15, 23, 46, 0.96) 100%);
-          border: 1.5px solid rgba(77, 124, 254, 0.42);
-          border-radius: 18px;
-          box-shadow:
-            inset 0 0 0 1px rgba(167, 139, 250, 0.14),
-            0 10px 28px -8px rgba(4, 8, 22, 0.75);
-          backdrop-filter: blur(8px);
+          position: relative;
+          overflow: hidden;
         }
 
-        .bento-card-interactive {
-          transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+        .bento-card::before,
+        .achievement-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(109,206,245,0.16), transparent 38%, rgba(255,255,255,0.12));
+          pointer-events: none;
         }
 
-        .bento-card-interactive:hover {
-          transform: translateY(-4px);
-          border-color: rgba(129, 212, 255, 0.85);
-          box-shadow:
-            inset 0 0 0 1px rgba(129, 212, 255, 0.3),
-            0 14px 32px -6px rgba(77, 124, 254, 0.32);
+        .bento-card-interactive,
+        .achievement-card {
+          transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
-
-        html[data-sh-theme="light"] body { background: #ffffff; color: #172554; }
-        [data-portfolio-theme="light"] { background-color: #fff; color: #172554; }
-
-        /* Light-mode character: soft blue halo and subtle contact shadow. */
-        [data-portfolio-theme="light"] .hero-character-glow {
-          background: radial-gradient(ellipse at center, rgba(147,197,253,.18) 0%, rgba(191,219,254,.09) 42%, transparent 72%);
-          filter: blur(18px);
-        }
-        [data-portfolio-theme="light"] .hero-character-art {
-          filter: drop-shadow(0 3px 5px rgba(45,67,110,.10));
-        }
-        [data-portfolio-theme="light"] .hero-ground-shadow {
-          fill: #64748b;
-          opacity: .20;
-          rx: 88px;
-          ry: 4px;
-        }
-        [data-portfolio-theme="light"] .hero-greeting {
-          box-shadow: 0 4px 12px rgba(77,124,254,.15);
+        .bento-card-interactive:hover,
+        .achievement-card:hover {
+          transform: translate(-2px, -3px) rotate(-0.3deg);
+          box-shadow: 9px 9px 0 var(--comic-ink), 0 18px 30px rgba(23,23,23,0.14);
+          border-color: var(--comic-accent);
         }
 
-        [data-portfolio-theme="light"] .bento-card { background: linear-gradient(155deg,#fff,#f1f5ff); border-color:#c3d0ed; box-shadow:0 6px 20px rgba(38,63,116,.10); }
-        [data-portfolio-theme="light"] .bento-card-interactive:hover { border-color:#5379d9; box-shadow:0 10px 24px rgba(38,63,116,.16); }
-        [data-portfolio-theme="light"] [class*="bg-[#0B1736]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0D142B]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#172242]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0B1226]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#16254D]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1B284B]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#2B3A55]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#182956]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0F172A]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0B1228]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#162347]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#132247]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1D3166]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#090E20]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#16264F]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1E1B4B]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0D152C]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#080D1E]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#112047]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#131C35]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1E3266]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1D3570]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#070B1A]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#1B2D63]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#182B59]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1A2D63]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0A1022]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#223975]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1C2F63]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#18254A]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1A2B59]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1A274D]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="text-[#E2E8F0]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#94A3B8]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#81D4FF]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#34D399]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#E2B857]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#93C5FD]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#60A5FA]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#CBD5E1]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#B48A3E]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#4D7CFE]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#C4B5FD]"]:not(.project-artwork):not(.project-artwork *) { color: #4338a6; }
-        [data-portfolio-theme="light"] [class*="text-[#F1F5F9]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#A78BFA]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="border-[#283A6E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2C4078]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#243461]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#3B2E73]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2B3A55]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#283863]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2A3C6E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#283B6E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2D3F73]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#182342]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#344982]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#1E2C52]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2B3E75]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2E427A]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#263766]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2A3B6B]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#23335E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#22325E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#253663]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2D4075]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#24335C]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#1E2B4D]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2A3D73]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="from-[#1B3B36]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-from: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="from-[#131C35]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-from: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="to-[#17254B]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-to: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="to-[#18264D]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-to: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="to-[#0E1E2B]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-to: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="via-[#1A2F42]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-via: #edf2fc; }
-        [data-portfolio-theme="light"] [class~="text-white"]:not(.project-artwork):not(.project-artwork *):not([class*="bg-[#4D7CFE]"]):not([class*="bg-blue-"]):not([class*="bg-[#3B82F6]"]) { color:#172554; }
-        [data-portfolio-theme="light"] [class~="text-amber-300"]:not(.project-artwork):not(.project-artwork *) { color:#92400e; }
-        [data-portfolio-theme="light"] [class~="text-emerald-300"]:not(.project-artwork):not(.project-artwork *) { color:#047857; }
-        [data-portfolio-theme="light"] [class*="hover:text-white"]:not(.project-artwork):not(.project-artwork *):hover { color:#172554; }
+        .resume-download {
+          background: var(--comic-sky);
+          color: var(--comic-ink);
+          border: 3px solid var(--comic-ink);
+          box-shadow: 4px 4px 0 var(--comic-ink);
+          font-weight: 800;
+          transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+        .resume-download:hover { background: #94ddfb; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--comic-ink); }
+
+        .achievement-stat { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 8px; }
+        .achievement-slot { flex:1; height:7px; border-radius:999px; background:#D6EFFF; }
+        .achievement-unlocked {
+          display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800;
+          color:var(--comic-ink); border:3px solid var(--comic-ink); border-radius:999px;
+          padding:7px 12px; background:#D2F9D9; box-shadow: 3px 3px 0 var(--comic-ink);
+        }
+        .achievement-filter {
+          border:3px solid var(--comic-ink); border-radius:999px; padding:9px 14px; font-size:13px;
+          color:var(--comic-ink); background:#fff; box-shadow:3px 3px 0 var(--comic-ink); font-weight:700;
+        }
+        .achievement-filter[aria-pressed=true] { background:var(--comic-sky); }
+        .achievement-icon { width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:3px solid currentColor;border-radius:14px; background:#fff; box-shadow:3px 3px 0 currentColor; }
+        .achievement-icon-large { width:66px;height:66px;flex-shrink:0; }
+        .achievement-rank { font-size:11px;font-weight:800;margin-top:3px; }
+        .tier-silver { color:#64748b; } .tier-gold { color:#c58d00; } .tier-bronze { color:#ad5e26; } .tier-green {color:#1f8f4d;} .tier-blue {color:#2563eb;}
+
+        .hero-greeting {
+          border: 3px solid var(--comic-ink) !important;
+          box-shadow: 5px 5px 0 var(--comic-ink) !important;
+          border-radius: 18px !important;
+          background: #ffffff !important;
+          color: var(--comic-ink) !important;
+          font-family: 'Archivo Black', 'Pretendard', sans-serif;
+        }
+
+        .hero-character-glow {
+          background:
+            radial-gradient(circle at 50% 50%, rgba(109,206,245,0.60) 0 26%, rgba(184,228,250,0.35) 26% 45%, rgba(255,255,255,0) 45% 100%);
+          filter: blur(12px);
+        }
+
+        .comic-character-frame {
+          background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.80));
+          border: 4px solid var(--comic-ink);
+          box-shadow: 7px 7px 0 var(--comic-ink), 0 12px 24px rgba(23,23,23,0.10);
+        }
+
+        .hero-character-art {
+          filter: drop-shadow(7px 7px 0 rgba(23,23,23,0.98)) drop-shadow(0 12px 24px rgba(23,23,23,0.18));
+        }
+
+        .comic-puff {
+          position: absolute;
+          width: 56px;
+          height: 56px;
+          background: #fff;
+          border: 4px solid var(--comic-ink);
+          box-shadow: 4px 4px 0 var(--comic-ink);
+          border-radius: 50%;
+          pointer-events: none;
+        }
+        .comic-puff::before,
+        .comic-puff::after {
+          content: '';
+          position: absolute;
+          background: #fff;
+          border: 4px solid var(--comic-ink);
+          border-radius: 50%;
+        }
+        .comic-puff::before { width: 30px; height: 30px; left: -12px; top: 14px; }
+        .comic-puff::after { width: 34px; height: 34px; right: -10px; top: 8px; }
+        .comic-puff-a { left: -8px; top: 32px; transform: scale(.62) rotate(-14deg); }
+        .comic-puff-b { right: -8px; top: 16px; transform: scale(.76) rotate(9deg); }
+        .comic-puff-c { right: 24px; bottom: 28px; transform: scale(.56) rotate(-8deg); }
+
+        .comic-spark {
+          position:absolute; font-size:22px; font-weight:900; color:var(--comic-sky); -webkit-text-stroke: 1.6px var(--comic-ink);
+          text-shadow: 2px 2px 0 #fff; pointer-events:none;
+        }
+        .comic-spark-a { left: 8px; bottom: 42px; transform: rotate(-14deg); }
+        .comic-spark-b { right: 12px; top: 76px; transform: rotate(18deg); }
+
+        .wow-sticker {
+          position:absolute; right:-18px; top:82px; z-index:10; transform: rotate(10deg);
+          background: #ffffff; color:var(--comic-accent); font-family:'Bangers', cursive; font-size:24px; letter-spacing:0.06em;
+          border:4px solid var(--comic-ink); border-radius:16px; padding:2px 12px 4px; box-shadow:4px 4px 0 var(--comic-ink);
+          -webkit-text-stroke: 0.8px var(--comic-ink);
+        }
+
+        .achievement-card[aria-pressed=true] { border-color: var(--comic-accent); box-shadow: 7px 7px 0 var(--comic-ink), 0 0 0 2px rgba(47,127,239,0.24); }
+
+        html[data-sh-theme='light'] body { background:#EAF7FF; color:var(--comic-ink); }
+        [data-portfolio-theme='light'] { background-color:#EAF7FF; color:var(--comic-ink); }
+
+        [data-portfolio-theme='light'] .hero-ground-shadow { fill: rgba(23,23,23,0.18); opacity:1; }
+
+        [data-portfolio-theme='light'] [class*='bg-[#0B1736]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0D142B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#172242]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0B1226]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#16254D]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1B284B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#2B3A55]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#182956]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0F172A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0B1228]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#162347]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#132247]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1D3166]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#090E20]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#16264F]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1E1B4B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0D152C]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#080D1E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#112047]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#131C35]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1E3266]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1D3570]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#070B1A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1B2D63]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#182B59]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1A2D63]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0A1022]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#223975]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1C2F63]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#18254A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1A2B59]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1A274D]']:not(.project-artwork):not(.project-artwork *) {
+          background-color: var(--comic-paper) !important;
+        }
+
+        [data-portfolio-theme='light'] [class*='text-[#E2E8F0]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#94A3B8]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#CBD5E1]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#F1F5F9]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class~='text-white']:not(.project-artwork):not(.project-artwork *):not([class*='bg-[#4D7CFE]']):not([class*='bg-blue-']):not([class*='bg-[#3B82F6]']) {
+          color: var(--comic-ink) !important;
+        }
+        [data-portfolio-theme='light'] [class*='text-[#81D4FF]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#93C5FD]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#60A5FA]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#4D7CFE]']:not(.project-artwork):not(.project-artwork *) {
+          color: var(--comic-accent) !important;
+        }
+
+        [data-portfolio-theme='light'] [class*='border-[#283A6E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2C4078]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#243461]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#3B2E73]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2B3A55]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#283863]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2A3C6E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#283B6E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2D3F73]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#182342]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#344982]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#1E2C52]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2B3E75]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2E427A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#263766]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2A3B6B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#23335E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#22325E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#253663]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2D4075]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#24335C]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#1E2B4D]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2A3D73]']:not(.project-artwork):not(.project-artwork *) {
+          border-color: var(--comic-ink) !important;
+        }
+
+        [data-portfolio-theme='light'] [class*='drop-shadow-[0_3px_0_#2563EB]'] {
+          text-shadow: 4px 4px 0 var(--comic-ink);
+        }
+
+        h1, h2, h3 {
+          letter-spacing: 0.01em;
+        }
 
         @keyframes pixelWave {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          30% {
-            transform: translateY(-14px);
-          }
-          60% {
-            transform: translateY(0px);
-          }
+          0%, 100% { transform: translateY(0px); }
+          30% { transform: translateY(-14px); }
+          60% { transform: translateY(0px); }
         }
-
-        .animate-pixel-wave {
-          animation: pixelWave 1.4s ease-in-out infinite;
-        }
+        .animate-pixel-wave { animation: pixelWave 1.4s ease-in-out infinite; }
 
         @keyframes walkAcross {
-          0% {
-            transform: translateX(12vw);
-          }
-          100% {
-            transform: translateX(52vw);
-          }
+          0% { transform: translateX(12vw); }
+          100% { transform: translateX(52vw); }
         }
-
-        .animate-walk-across {
-          animation: walkAcross 2.4s linear forwards;
-        }
+        .animate-walk-across { animation: walkAcross 2.4s linear forwards; }
 
         @keyframes walkBob {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-3px);
-          }
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
         }
-
-        .animate-walk-bob {
-          animation: walkBob 0.35s ease-in-out infinite;
-        }
-
-        @keyframes heroFloat {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-4px);
-          }
-        }
-
-        .animate-hero-float {
-          animation: heroFloat 2.8s ease-in-out infinite;
-        }
+        .animate-walk-bob { animation: walkBob 0.55s ease-in-out infinite; }
 
         @keyframes heroBreathe {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-1.5px);
-          }
+          0%,100% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-1px) scale(1.01); }
         }
+        .animate-hero-breathe { transform-origin: center bottom; animation: heroBreathe 2.4s ease-in-out infinite; }
 
-        .animate-hero-breathe {
-          animation: heroBreathe 3.2s ease-in-out infinite;
+        @keyframes heroFloat {
+          0%,100% { transform: translateY(0); }
+          50% { transform: translateY(-4px); }
         }
+        .animate-hero-float { animation: heroFloat 2.2s ease-in-out infinite; }
 
-        @keyframes heroBlink {
-          0%, 92%, 100% {
-            transform: scaleY(1);
-          }
-          96% {
-            transform: scaleY(0.1);
-          }
+        @keyframes comicPulse {
+          0%,100% { transform: rotate(10deg) scale(1); }
+          50% { transform: rotate(8deg) scale(1.06); }
         }
+        .wow-sticker { animation: comicPulse 1.8s ease-in-out infinite; }
 
-        .animate-hero-blink {
-          animation: heroBlink 4.2s infinite;
+        @keyframes flickerStar {
+          0%,100% { opacity:1; transform: scale(1) rotate(0deg); }
+          50% { opacity:.7; transform: scale(1.12) rotate(10deg); }
         }
+        .comic-spark { animation: flickerStar 1.5s ease-in-out infinite; }
 
-        @keyframes eatChopsticks {
-          0%, 100% {
-            transform: rotate(0deg) translate(0px, 0px);
-          }
-          50% {
-            transform: rotate(-14deg) translate(-5px, -10px);
-          }
+        [data-portfolio-theme='dark'] body,
+        [data-portfolio-theme='dark'] {
+          background: #0F172A;
+          color: #F8FAFC;
         }
-
-        .animate-eat-chopsticks {
-          transform-origin: 140px 140px;
-          animation: eatChopsticks 1.35s ease-in-out infinite;
+        [data-portfolio-theme='dark'] .retro-grid-bg {
+          background-color:#0F172A;
+          background-image:
+            linear-gradient(rgba(15,23,42,0.92), rgba(15,23,42,0.92)),
+            repeating-linear-gradient(135deg, rgba(109,206,245,0.08) 0 4px, transparent 4px 30px),
+            repeating-linear-gradient(45deg, rgba(184,228,250,0.12) 0 2px, transparent 2px 18px);
         }
-
-        @keyframes pageFadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+        [data-portfolio-theme='dark'] .bento-card,
+        [data-portfolio-theme='dark'] .achievement-card,
+        [data-portfolio-theme='dark'] .achievement-stat,
+        [data-portfolio-theme='dark'] .achievement-evidence {
+          background: linear-gradient(180deg, #13203A, #0F1A2E);
+          border-color: #EAF7FF;
+          color:#F8FAFC;
+          box-shadow: 6px 6px 0 #B8E4FA;
         }
-
-        .animate-page-fade {
-          animation: pageFadeIn 0.28s ease-out forwards;
+        [data-portfolio-theme='dark'] .resume-download,
+        [data-portfolio-theme='dark'] .achievement-filter,
+        [data-portfolio-theme='dark'] .achievement-unlocked,
+        [data-portfolio-theme='dark'] .comic-character-frame,
+        [data-portfolio-theme='dark'] .hero-greeting {
+          box-shadow: 4px 4px 0 #B8E4FA !important;
         }
-
-        @keyframes fireworkParticle {
-          0% {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(0.4);
-          }
-          65% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0;
-            transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15);
-          }
-        }
-
-        .animate-firework-particle {
-          opacity: 0;
-          animation: fireworkParticle 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes fireworkFlash {
-          0% {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.2);
-          }
-          20% {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(2.4);
-          }
-          100% {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.1);
-          }
-        }
-
-        .animate-firework-flash {
-          opacity: 0;
-          animation: fireworkFlash 0.6s ease-out forwards;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .animate-pixel-wave,
-          .animate-walk-across,
-          .animate-walk-bob,
-          .animate-hero-float,
-          .animate-hero-breathe,
-          .animate-hero-blink,
-          .animate-eat-chopsticks,
-          .animate-page-fade,
-          .animate-firework-particle,
-          .animate-firework-flash {
-            animation: none !important;
-            transition: none !important;
-          }
-        }
-
-        /* American comic-book theme: ink, paper, halftone and offset print shadows */
-        [data-portfolio-theme] { --ink:#171717; --paper:#242b39; --canvas:#151b26; --fg:#eef9ff; --muted:#cbd5e1; --accent:#6dcef5; --dot:rgba(255,255,255,.08); }
-        [data-portfolio-theme="light"] { --paper:#f8fcff; --canvas:#e4f3fa; --fg:#202020; --muted:#405363; --accent:#6dcef5; --dot:rgba(30,91,125,.13); }
-        [data-portfolio-theme].retro-grid-bg, [data-portfolio-theme] .retro-grid-bg { background-color:var(--canvas)!important; background-image:radial-gradient(var(--dot) 1px,transparent 1.3px)!important; background-size:8px 8px!important; color:var(--fg); }
-        [data-portfolio-theme] .font-pixel { font-family:'Barlow Condensed','Pretendard',Impact,sans-serif; font-weight:900; letter-spacing:.035em; }
-        [data-portfolio-theme] h1.font-pixel { font-style:italic; font-size:clamp(2.4rem,5vw,4rem); line-height:1.05; }
-        [data-portfolio-theme] .bento-card { background:var(--paper)!important; border:2px solid var(--ink)!important; border-radius:5px!important; box-shadow:5px 5px 0 var(--ink)!important; backdrop-filter:none; }
-        [data-portfolio-theme] .bento-card-interactive:hover, [data-portfolio-theme] .achievement-card:hover { transform:translate(-2px,-3px); box-shadow:8px 8px 0 var(--ink)!important; }
-        [data-portfolio-theme] .bento-card-interactive:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink)!important; }
-        [data-portfolio-theme] header, [data-portfolio-theme] footer { background:var(--paper)!important; border-color:var(--ink)!important; border-width:0 0 3px; }
-        [data-portfolio-theme] footer {border-width:3px 0 0;}
-        [data-portfolio-theme] .resume-download { background:#6dcef5!important; color:#171717!important; border:2px solid #171717; border-radius:3px; box-shadow:3px 3px 0 #171717; }
-        [data-portfolio-theme] .comic-hero { isolation:isolate; border:3px solid #171717; border-radius:4px; padding:clamp(18px,3vw,36px); background:var(--paper); box-shadow:7px 7px 0 #171717; }
-        [data-portfolio-theme] .comic-character { isolation:isolate; min-width:0; }
-        .comic-character:before { content:''; position:absolute; z-index:-2; inset:-8px -8px; border-radius:50%; background:radial-gradient(circle,#6dcef5 0%,#6dcef5 14%,transparent 65%),repeating-conic-gradient(from 12deg,#39a9d8 0deg 9deg,#d9f4ff 9deg 21deg); mask-image:radial-gradient(ellipse,#000 42%,transparent 74%); }
-        .comic-character:after { content:''; position:absolute; z-index:-1; inset:0; background:radial-gradient(#171717 1px,transparent 1.4px); background-size:7px 7px; opacity:.20; mask-image:radial-gradient(ellipse,transparent 20%,#000 45%,transparent 73%); pointer-events:none; }
-        [data-portfolio-theme] .comic-name { color:#6dcef5!important; -webkit-text-stroke:1.5px #171717; paint-order:stroke fill; text-shadow:3px 4px 0 #171717; font-size:clamp(3.5rem,7vw,6rem)!important; }
-        .comic-puff { position:absolute; width:88px; pointer-events:none; z-index:2; animation:comic-puff 4s ease-in-out infinite; }
-        .puff-left {left:0;top:3%;transform:rotate(-17deg);}
-        .puff-right {right:0;bottom:14%;width:73px;animation-delay:-2s;}
-        @keyframes comic-puff {0%,100% {scale:1;translate:0 0;} 50% {scale:1.08;translate:0 -5px;}}
-        [data-portfolio-theme] .hero-character-glow {display:none;}
-        [data-portfolio-theme] .hero-character-art {filter:drop-shadow(3px 4px 0 #171717);}
-        [data-portfolio-theme] .hero-greeting {border:2px solid #171717;box-shadow:3px 3px 0 #171717;}
-        [data-portfolio-theme] .achievement-stat {background:var(--paper);color:var(--fg);border:2px solid #171717;border-radius:3px;box-shadow:3px 3px 0 #171717;}
-        [data-portfolio-theme] .achievement-card[aria-pressed=true] {outline:3px solid #2389bc;outline-offset:-4px;}
-        .comic-record-group {border:2px solid #171717;background:var(--paper);box-shadow:5px 5px 0 #171717;}
-        .comic-record-heading {display:flex;align-items:center;gap:12px;padding:12px 16px;background:#6dcef5;color:#171717;border-bottom:2px solid #171717; background-image:radial-gradient(#17171720 1px,transparent 1.4px);background-size:7px 7px;}
-        .credentials .comic-record-heading {background-color:#b8e4fa;}
-        .comic-record-heading span {font-size:11px;font-weight:900;letter-spacing:.12em;}
-        .comic-record-heading h2 {font-size:1.25rem;font-weight:900;line-height:1.2;}
-        .comic-record-heading strong {margin-left:auto;font:900 2.5rem/1 'Barlow Condensed',Impact,sans-serif;}
-        [data-portfolio-theme="light"] .achievement-page .achievement-icon {background:#d9f2ff;border-color:#171717;}
-        [data-portfolio-theme="light"] .achievement-page .credentials .achievement-icon {background:#edf8ff;}
-        [data-portfolio-theme] :focus-visible {outline:3px solid #2389bc;outline-offset:3px;}
-        @media(max-width:640px){.comic-puff{width:65px}.comic-hero{gap:24px!important}.comic-character:before{inset:0;}}
-        @media(prefers-reduced-motion:reduce){.comic-puff{animation:none;}}
       `}</style>
 
       {/* 최초 접속 웨이브 로딩 화면 */}
@@ -4535,7 +4552,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-white">SH Portfolio</span>
             <span>·</span>
-            <span>Retro American Comic Book &amp; Pixel Art</span>
+            <span>Modern Bento Grid &amp; Retro Pixel Art</span>
           </div>
           <div className="flex items-center gap-4">
             <a
