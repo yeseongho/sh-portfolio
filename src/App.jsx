@@ -738,13 +738,7 @@ const readPreference = (key, fallback, allowed) => {
   try { const value = localStorage.getItem(key); return allowed.includes(value) ? value : fallback; } catch { return fallback; }
 };
 
-const ComicCloud = ({ className = "", variant = "blue" }) => (
-  <svg viewBox="0 0 160 90" className={className} aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <path d="M45 74 Q20 85 16 65 Q-2 51 17 39 Q10 17 35 20 Q45 -2 68 13 Q89 -4 105 17 Q133 7 139 32 Q161 39 150 58 Q143 77 119 70 L105 83 L99 68 Q80 87 66 72 L48 86 Z" fill="#fffaf0" stroke="#171717" strokeWidth="3.5" strokeLinejoin="round"/>
-    <path d="M22 45 Q37 57 51 47 Q53 66 74 62 M112 24 Q99 37 111 46 M120 61 Q134 58 138 46" fill="none" stroke="#d8d5ce" strokeWidth="5" strokeLinecap="round"/>
-    <path d="M4 16 L14 25 M148 9 L140 20 M155 77 L145 73" stroke="#171717" strokeWidth="3" strokeLinecap="round"/>
-  </svg>
-);
+const PixelCloud = ({ className = "", variant = "blue" }) => <svg viewBox="0 0 120 62" className={className} aria-hidden="true"><path d="M13 48Q-1 39 12 28Q7 12 25 15Q37-2 53 12Q70 1 81 17Q104 10 106 29Q126 42 105 51H39L22 59 26 50Z" fill="#fff" stroke="#17212b" strokeWidth="3.5" strokeLinejoin="round"/><path d="M20 38q10 10 25 6m39 1 15-5" fill="none" stroke="#9acde4" strokeWidth="3" strokeLinecap="round"/></svg>;
 
 const PixelHeart = ({ filled = true }) => (
   <svg
@@ -860,714 +854,52 @@ const HeroPixelCharacter = ({ onCharacterClick }) => {
       )}
 
       {/* 배경 발광 */}
-      <div className="hero-character-glow absolute w-72 h-72 rounded-full bg-[#4D7CFE]/15 blur-3xl pointer-events-none" />
+      <div className="hero-character-glow absolute w-72 h-72 rounded-full pointer-events-none" />
+      <div className="comic-puff comic-puff-a" aria-hidden="true" />
+      <div className="comic-puff comic-puff-b" aria-hidden="true" />
+      <div className="comic-puff comic-puff-c" aria-hidden="true" />
+      <div className="comic-spark comic-spark-a" aria-hidden="true">★</div>
+      <div className="comic-spark comic-spark-b" aria-hidden="true">✦</div>
+      <div className="wow-sticker" aria-hidden="true">WOW!</div>
 
       <button
         type="button"
         onClick={handleClick}
         aria-label={t("예성호 일러스트 캐릭터 (클릭 시 인사, 5번 클릭 시 폭죽)")}
-        className="relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#81D4FF] rounded-3xl p-1 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+        className="comic-character-frame relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6DCEF5] rounded-[28px] p-3 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
       >
-        <svg
-          viewBox="0 0 260 225"
-          className="hero-character-art w-[260px] h-[225px] sm:w-[300px] sm:h-[260px] drop-shadow-[0_14px_28px_rgba(5,10,28,0.85)]"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <linearGradient id="hairGrad" x1="80" y1="30" x2="170" y2="125" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#1E294B" />
-              <stop offset="60%" stopColor="#11182F" />
-              <stop offset="100%" stopColor="#090D1C" />
-            </linearGradient>
-            <linearGradient id="skinGrad" x1="95" y1="80" x2="155" y2="140" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFE9D6" />
-              <stop offset="100%" stopColor="#F5C9AC" />
-            </linearGradient>
-            <linearGradient id="hoodieBlue" x1="115" y1="125" x2="185" y2="180" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#4D8BFF" />
-              <stop offset="100%" stopColor="#1D4ED8" />
-            </linearGradient>
-            <linearGradient id="laptopLid" x1="35" y1="138" x2="112" y2="186" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3B4D7A" />
-              <stop offset="50%" stopColor="#1E294B" />
-              <stop offset="100%" stopColor="#11182E" />
-            </linearGradient>
-            <linearGradient id="headsetCup" x1="145" y1="80" x2="178" y2="118" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#CBD5E1" />
-            </linearGradient>
-            <linearGradient id="riceBowlGrad" x1="78" y1="142" x2="118" y2="164" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="70%" stopColor="#E2E8F0" />
-              <stop offset="100%" stopColor="#94A3B8" />
-            </linearGradient>
-            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#4D7CFE" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          {/* 주변 십자 별 반짝임 */}
-          <g className="animate-pulse">
-            <circle cx="64" cy="34" r="10" fill="url(#starGlow)" />
-            <path d="M64 25V43M55 34H73" stroke="#93C5FD" strokeWidth="2.4" strokeLinecap="round" />
-            <path d="M138 18V28M133 23H143" stroke="#BFDBFE" strokeWidth="2" strokeLinecap="round" />
-            <path d="M26 112V124M20 118H32" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="222" cy="144" r="11" fill="url(#starGlow)" />
-            <path d="M222 134V154M212 144H232" stroke="#60A5FA" strokeWidth="2.4" strokeLinecap="round" />
-          </g>
-
-          {/* 좌측 작은 풀잎 */}
-          <g transform="translate(8, 196)">
-            <path d="M4 12C4 7 7 5 9 12" fill="#22C55E" />
-            <path d="M10 12C10 4 14 2 16 12" fill="#4ADE80" />
-            <path d="M16 12C17 7 20 6 21 12" fill="#16A34A" />
-          </g>
-
-          {/* 상태 말풍선: 수면('자는 중..') / 식사('밥먹는 중 !') / 개발(하트 말풍선) */}
-          {isSleeping ? (
-            <g className="animate-hero-float">
-              <rect
-                x="156"
-                y="24"
-                width="84"
-                height="34"
-                rx="12"
-                fill="#131C35"
-                stroke="#81D4FF"
-                strokeWidth="2.2"
-              />
-              <path
-                d="M174 58L168 67L184 58"
-                fill="#131C35"
-                stroke="#81D4FF"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <path d="M172 57.5H185" stroke="#131C35" strokeWidth="2.8" />
-              <text
-                x="198"
-                y="45"
-                textAnchor="middle"
-                fill="#E0F2FE"
-                fontSize="12"
-                fontWeight="700"
-                fontFamily="Pretendard, sans-serif"
-              >
-                {t("자는 중..")}
-              </text>
-              <text
-                x="138"
-                y="54"
-                fill="#81D4FF"
-                fontSize="13"
-                fontWeight="800"
-                fontFamily="Space Grotesk, sans-serif"
-              >
-                Z
-              </text>
-              <text
-                x="148"
-                y="42"
-                fill="#A78BFA"
-                fontSize="10"
-                fontWeight="800"
-                fontFamily="Space Grotesk, sans-serif"
-              >
-                z
-              </text>
+        <svg viewBox="0 0 300 255" className="hero-character-art w-full max-w-[320px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={lang === "en" ? "Comic programmer mascot" : "코믹북 개발자 캐릭터"}>
+          <g stroke="#17212b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M13 76 Q1 65 13 56 Q6 40 25 42 Q37 25 48 42 Q67 39 66 55 Q80 66 62 76 L47 77 L55 91 L34 78Z" fill="#fff"/>
+            <path d="M247 175 Q233 161 249 154 Q243 137 261 139 Q275 122 286 141 Q302 142 291 158 Q303 173 283 178 L269 179 L252 192 L257 179Z" fill="#fff"/>
+            <path d="M18 104l-9 9m15-4l-4 14M270 91l14-10m-10 20l17-3" fill="none"/>
+            <path d="M44 16l5 11 12 2-9 8 2 12-10-6-11 6 2-12-9-8 12-2z" fill="#6DCEF5"/>
+            <ellipse cx="150" cy="232" rx="103" ry="8" fill="#9dc9df" stroke="none"/>
+            <g className={isSleeping ? "" : "animate-hero-breathe"}>
+              <path d="M102 197 Q69 192 62 213 Q55 230 83 231 L210 231 Q236 229 226 212 Q215 195 189 197Z" fill="#26394a"/>
+              <path d="M72 217 Q83 205 106 215 L112 229 H77Q65 228 72 217Z M187 215 Q211 204 226 217 L227 229H185Z" fill="#fff"/>
+              <path d="M99 142 Q75 155 77 191 L96 212 H201 L223 190 Q221 153 193 142Z" fill="#6DCEF5"/>
+              <path d="M191 151 Q212 166 212 197 L195 210 H174 L183 167Z" fill="#329bc9" stroke="none"/>
+              <path d="M108 141 Q150 126 192 141 L174 168 150 158 124 169Z" fill="#fff"/>
+              <path d="M139 162l-4 27m27-27l5 27M89 178l14 7m99-8l-11 9" fill="none"/>
+              <g transform={isSleeping ? "translate(0 10) rotate(-9 150 99)" : undefined}>
+                <path d="M92 82 Q82 49 117 32 Q144 18 179 32 Q218 41 211 88 L200 123 Q185 150 150 150 Q111 149 99 124Z" fill="#263746"/>
+                <path d="M103 79 Q114 59 148 61 Q184 58 199 84 L199 110 Q194 138 162 145 Q129 150 109 128 Q98 115 103 79Z" fill="#ffe4cc"/>
+                <path d="M184 88 L198 82 198 111 Q190 140 164 145 L154 139 Q184 126 184 88Z" fill="#efb493" stroke="none"/>
+                <path d="M92 88 Q78 65 96 44 L88 41 112 36 105 28 Q137 16 168 27 Q208 30 217 67 L210 93 193 80 179 61 163 82 151 65 132 81 125 68 107 92Z" fill="#192a38"/>
+                <path d="M103 50 Q124 32 151 37 L128 44 119 55 M162 38 Q186 40 198 57" stroke="#78a8bf" strokeWidth="4" fill="none"/>
+                <path d="M102 67 Q105 28 151 27 Q199 26 207 72" fill="none" stroke="#17212b" strokeWidth="11"/>
+                <path d="M102 67 Q105 28 151 27 Q199 26 207 72" fill="none" stroke="#fff" strokeWidth="6"/>
+                <rect x="88" y="77" width="18" height="38" rx="8" fill="#fff"/><rect x="195" y="77" width="19" height="38" rx="8" fill="#fff"/>
+                <path d="M201 86v19M94 86v19" stroke="#329bc9" strokeWidth="4"/>
+                {isSleeping ? <path d="M116 106q9 8 18 0m31 0q9 8 18 0" fill="none"/> : isEating ? <path d="M115 106q9-12 19 0m31 0q9-12 19 0" fill="none"/> : <g className="comic-eyes"><path d="M115 96l20-3m30 0l19 3" fill="none"/><ellipse cx="126" cy="107" rx="6" ry="9" fill="#17212b"/><ellipse cx="174" cy="107" rx="6" ry="9" fill="#17212b"/><circle cx="128" cy="104" r="2" fill="white" stroke="none"/><circle cx="176" cy="104" r="2" fill="white" stroke="none"/></g>}
+                <path d="M147 111l-3 7 7 1" fill="none" strokeWidth="2"/>
+                {isSleeping ? <ellipse cx="150" cy="130" rx="4" ry="3" fill="#ad655b"/> : <path d="M137 125 Q150 133 164 125 Q158 141 150 140 Q141 139 137 125Z" fill="#a84c50"/>}
+                <path d="M111 121l4 4m2-6l4 4m60-4l4 4m2-6l4 4" stroke="#d17b75" strokeWidth="2"/>
+              </g>
+              {isSleeping ? <g><path d="M91 184Q119 169 155 184L181 197 169 209H104Z" fill="#fff"/><path d="M206 181Q180 170 149 189L128 203 140 211H195Z" fill="#6DCEF5"/></g> : isEating ? <g><path d="M91 181q14-17 32-6l15 16-14 13-28-5Z" fill="#ffe4cc"/><path d="M125 188q25-13 50 0l-7 23h-36z" fill="#fff"/><ellipse cx="150" cy="188" rx="25" ry="7" fill="#fff"/><g className="comic-chopsticks"><path d="M205 180q-12-15-23-6l-10 14 11 9 22-5z" fill="#ffe4cc"/><path d="M184 180l-28-30m35 26l-29-31" strokeWidth="2.5"/></g></g> : <g><path d="M89 182q12-16 31-4l15 12-13 14-27-5m116-17q-12-16-31-4l-15 12 13 14 27-5" fill="#ffe4cc"/><path d="M77 173H207L222 219H90Z" fill="#26394a"/><path d="M90 219h132l-9 8H98Z" fill="#fff"/><path d="M138 191l-9 7 9 7m19-14l9 7-9 7m-8-15l-5 16" stroke="#6DCEF5" fill="none"/></g>}
             </g>
-          ) : isEating ? (
-            <g className="animate-hero-float">
-              <rect
-                x="152"
-                y="24"
-                width="92"
-                height="34"
-                rx="12"
-                fill="#131C35"
-                stroke="#FBBF24"
-                strokeWidth="2.2"
-              />
-              <path
-                d="M174 58L168 67L184 58"
-                fill="#131C35"
-                stroke="#FBBF24"
-                strokeWidth="2.2"
-                strokeLinejoin="round"
-              />
-              <path d="M172 57.5H185" stroke="#131C35" strokeWidth="2.8" />
-              <text
-                x="198"
-                y="45"
-                textAnchor="middle"
-                fill="#FEF3C7"
-                fontSize="12"
-                fontWeight="700"
-                fontFamily="Pretendard, sans-serif"
-              >
-                {t("밥먹는 중 !")}
-              </text>
-            </g>
-          ) : (
-            <g className="animate-hero-float">
-              <rect
-                x="174"
-                y="34"
-                width="48"
-                height="42"
-                rx="12"
-                fill="#FFFFFF"
-                stroke="#0F172A"
-                strokeWidth="2.5"
-              />
-              <path
-                d="M188 76L185 86L197 76"
-                fill="#FFFFFF"
-                stroke="#0F172A"
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-              />
-              <path d="M186.5 75.5H198" stroke="#FFFFFF" strokeWidth="3" />
-              <path
-                d="M198 64.5C198 64.5 186 56.5 186 49.5C186 45.8 188.9 43 192.5 43C195 43 197 44.4 198 46.5C199 44.4 201 43 203.5 43C207.1 43 210 45.8 210 49.5C210 56.5 198 64.5 198 64.5Z"
-                fill="#F43F5E"
-                stroke="#0F172A"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-            </g>
-          )}
-
-          {/* 바닥 그림자 */}
-          <ellipse className="hero-ground-shadow" cx="132" cy="208" rx="108" ry="6" fill="#050917" opacity="0.85" />
-
-          {/* 캐릭터 본체 */}
-          <g className={isSleeping ? "" : "animate-hero-breathe"}>
-            {/* 파란 백팩 */}
-            <path
-              d="M156 132C171 132 181 143 181 160C181 174 173 184 160 184H150V132H156Z"
-              fill="url(#hoodieBlue)"
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M167 142C172 146 174 154 173 166"
-              stroke="#93C5FD"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-
-            {/* 앉은 다리 & 신발 */}
-            <path
-              d="M72 184C60 184 52 191 52 199C52 204 58 207 68 207H154C164 207 170 203 170 197C170 189 160 184 146 184H72Z"
-              fill="#1E294B"
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <ellipse
-              cx="116"
-              cy="197"
-              rx="18"
-              ry="10"
-              fill="#27355E"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-            />
-
-            {/* 상체 화이트 & 블루 후드 */}
-            <path
-              d="M94 134C94 126 105 122 126 122C147 122 158 128 158 140V182C158 186 153 188 145 188H102C95 188 92 184 92 178L94 134Z"
-              fill="#F8FAFC"
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M100 130C106 138 118 141 132 140C146 139 156 134 159 127C162 121 153 117 140 118H108C100 118 96 124 100 130Z"
-              fill="url(#hoodieBlue)"
-              stroke="#0F172A"
-              strokeWidth="2.3"
-            />
-            <path
-              d="M117 139V174M128 140V174"
-              stroke="#60A5FA"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-
-            {isSleeping ? (
-              /* 수면 모션: 팔을 모으고 고개를 숙여 잠든 자세 */
-              <g>
-                <path
-                  d="M96 156C106 150 134 150 144 158C149 162 146 171 136 171H102C93 171 91 161 96 156Z"
-                  fill="#F1F5F9"
-                  stroke="#0F172A"
-                  strokeWidth="2.4"
-                />
-                <g transform="translate(-4, 14) rotate(-8 125 100)">
-                  <path
-                    d="M84 94C84 74 102 62 126 62C148 62 162 75 162 96C162 118 148 130 123 130C98 130 84 117 84 94Z"
-                    fill="url(#skinGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2.5"
-                  />
-                  <path
-                    d="M94 104C97 108 103 108 106 104"
-                    stroke="#0F172A"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M122 104C125 108 131 108 134 104"
-                    stroke="#0F172A"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                  <ellipse cx="95" cy="112" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.65" />
-                  <ellipse cx="132" cy="112" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.65" />
-                  <circle cx="113" cy="115" r="2.2" fill="#B45309" />
-
-                  <path
-                    d="M78 96C75 76 84 56 104 47C98 46 92 47 86 50C93 41 107 37 123 38C146 39 167 53 173 74C178 89 175 105 166 114C164 103 160 95 154 91C150 96 144 98 137 96C132 89 125 85 117 86C112 93 105 96 97 95C91 90 85 91 78 96Z"
-                    fill="url(#hairGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2.5"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M106 39C128 36 154 50 160 79"
-                    stroke="#F8FAFC"
-                    strokeWidth="6.5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M106 39C128 36 154 50 160 79"
-                    stroke="#0F172A"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <ellipse
-                    cx="159"
-                    cy="95"
-                    rx="13"
-                    ry="16"
-                    fill="url(#headsetCup)"
-                    stroke="#0F172A"
-                    strokeWidth="2.4"
-                  />
-                </g>
-              </g>
-            ) : isEating ? (
-              /* 식사 모션 (12:00~13:00, 17:00~18:00): 행복한 웃음 + 밥그릇 & 젓가락질 */
-              <g>
-                {/* 얼굴 */}
-                <path
-                  d="M84 94C84 74 102 62 126 62C148 62 162 75 162 96C162 118 148 130 123 130C98 130 84 117 84 94Z"
-                  fill="url(#skinGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                />
-
-                {/* 기분 좋게 휘어진 반달 웃음 눈 */}
-                <path
-                  d="M93 103C96 98 102 98 105 103"
-                  stroke="#0F172A"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M121 103C124 98 130 98 133 103"
-                  stroke="#0F172A"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-
-                {/* 발그레한 볼터치 & 맛있게 먹는 입 */}
-                <ellipse cx="94" cy="111" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.72" />
-                <ellipse cx="132" cy="111" rx="5.5" ry="3" fill="#FDA4AF" opacity="0.72" />
-                <ellipse
-                  cx="113"
-                  cy="115"
-                  rx="4.2"
-                  ry="3.2"
-                  fill="#F43F5E"
-                  stroke="#0F172A"
-                  strokeWidth="1.6"
-                />
-
-                {/* 헤어스타일 */}
-                <path
-                  d="M78 96C75 76 84 56 104 47C98 46 92 47 86 50C93 41 107 37 123 38C146 39 167 53 173 74C178 89 175 105 166 114C164 103 160 95 154 91C150 96 144 98 137 96C132 89 125 85 117 86C112 93 105 96 97 95C91 90 85 91 78 96Z"
-                  fill="url(#hairGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M84 68C87 60 94 54 102 52"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-
-                {/* 흰색 오버이어 헤드셋 */}
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#F8FAFC"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <ellipse
-                  cx="159"
-                  cy="95"
-                  rx="13"
-                  ry="16"
-                  fill="url(#headsetCup)"
-                  stroke="#0F172A"
-                  strokeWidth="2.4"
-                />
-                <ellipse
-                  cx="156"
-                  cy="95"
-                  rx="7.5"
-                  ry="10"
-                  fill="#E2E8F0"
-                  stroke="#94A3B8"
-                  strokeWidth="1.5"
-                />
-
-                {/* 왼손으로 받쳐 든 따끈한 밥그릇 */}
-                <g>
-                  {/* 고봉 흰쌀밥 */}
-                  <path
-                    d="M81 144C84 133 112 133 115 144Z"
-                    fill="#FFFFFF"
-                    stroke="#0F172A"
-                    strokeWidth="2.2"
-                  />
-                  {/* 밥그릇 본체 */}
-                  <path
-                    d="M78 144H118C117 156 109 162 98 162C87 162 79 156 78 144Z"
-                    fill="url(#riceBowlGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2.3"
-                  />
-                  <path d="M81 149H115" stroke="#3B82F6" strokeWidth="2.2" />
-                  {/* 모락모락 김 애니메이션 */}
-                  <path
-                    d="M90 130C88 125 92 121 90 116"
-                    stroke="#E2E8F0"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    opacity="0.85"
-                  />
-                  <path
-                    d="M105 129C103 124 107 120 105 115"
-                    stroke="#E2E8F0"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    opacity="0.85"
-                  />
-                  {/* 왼손 */}
-                  <ellipse
-                    cx="85"
-                    cy="155"
-                    rx="7"
-                    ry="5.5"
-                    fill="url(#skinGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2"
-                  />
-                </g>
-
-                {/* 오른팔 & 젓가락질 애니메이션 */}
-                <g className="animate-eat-chopsticks">
-                  <path
-                    d="M140 140C150 143 151 154 139 156L127 155"
-                    fill="#F8FAFC"
-                    stroke="#0F172A"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                  {/* 젓가락 */}
-                  <line
-                    x1="128"
-                    y1="152"
-                    x2="101"
-                    y2="137"
-                    stroke="#D97706"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1="127"
-                    y1="156"
-                    x2="100"
-                    y2="142"
-                    stroke="#B45309"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                  {/* 오른손 */}
-                  <circle
-                    cx="127"
-                    cy="154"
-                    r="6"
-                    fill="url(#skinGrad)"
-                    stroke="#0F172A"
-                    strokeWidth="2"
-                  />
-                </g>
-              </g>
-            ) : (
-              /* 평상시 코딩 모션 */
-              <g>
-                {/* 오른팔 및 손 */}
-                <path
-                  d="M140 140C151 142 156 153 152 164C148 172 135 173 118 171"
-                  fill="#F8FAFC"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <ellipse
-                  cx="113"
-                  cy="170"
-                  rx="8"
-                  ry="6"
-                  fill="url(#skinGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                />
-
-                {/* 얼굴 */}
-                <path
-                  d="M84 94C84 74 102 62 126 62C148 62 162 75 162 96C162 118 148 130 123 130C98 130 84 117 84 94Z"
-                  fill="url(#skinGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                />
-
-                {/* 깜빡이는 큰 눈 */}
-                <g className="animate-hero-blink" style={{ transformOrigin: "114px 102px" }}>
-                  <rect x="94" y="94" width="10" height="15" rx="5" fill="#0F172A" />
-                  <circle cx="97" cy="98" r="2.2" fill="#FFFFFF" />
-                  <rect x="122" y="94" width="10" height="15" rx="5" fill="#0F172A" />
-                  <circle cx="125" cy="98" r="2.2" fill="#FFFFFF" />
-                </g>
-
-                {/* 볼터치 & 미소 */}
-                <ellipse cx="94" cy="112" rx="5" ry="2.8" fill="#FDA4AF" opacity="0.6" />
-                <ellipse cx="132" cy="112" rx="5" ry="2.8" fill="#FDA4AF" opacity="0.6" />
-                <path
-                  d="M110 114C112 116.5 116 116.5 118 114"
-                  stroke="#9A3412"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-
-                {/* 헤어스타일 */}
-                <path
-                  d="M78 96C75 76 84 56 104 47C98 46 92 47 86 50C93 41 107 37 123 38C146 39 167 53 173 74C178 89 175 105 166 114C164 103 160 95 154 91C150 96 144 98 137 96C132 89 125 85 117 86C112 93 105 96 97 95C91 90 85 91 78 96Z"
-                  fill="url(#hairGrad)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M84 68C87 60 94 54 102 52"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  opacity="0.7"
-                />
-                <ellipse cx="114" cy="54" rx="5" ry="2.5" fill="#6366F1" opacity="0.55" />
-                <ellipse cx="127" cy="55" rx="4" ry="2" fill="#6366F1" opacity="0.45" />
-
-                {/* 흰색 오버이어 헤드셋 */}
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#F8FAFC"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M106 39C128 36 154 50 160 79"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <ellipse
-                  cx="159"
-                  cy="95"
-                  rx="13"
-                  ry="16"
-                  fill="url(#headsetCup)"
-                  stroke="#0F172A"
-                  strokeWidth="2.4"
-                />
-                <ellipse
-                  cx="156"
-                  cy="95"
-                  rx="7.5"
-                  ry="10"
-                  fill="#E2E8F0"
-                  stroke="#94A3B8"
-                  strokeWidth="1.5"
-                />
-              </g>
-            )}
-
-            {/* 노트북 (식사 중일 때는 덮어서 옆에 내려둔 상태, 코딩/수면 중일 때는 펼쳐진 상태) */}
-            {isEating ? (
-              <g>
-                {/* 덮어서 책상 바닥에 내려둔 슬림 노트북 */}
-                <rect
-                  x="26"
-                  y="181"
-                  width="66"
-                  height="6"
-                  rx="3"
-                  fill="#3B4D7A"
-                  stroke="#0F172A"
-                  strokeWidth="2.2"
-                />
-                <rect
-                  x="24"
-                  y="187"
-                  width="70"
-                  height="5"
-                  rx="2.5"
-                  fill="#94A3B8"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                />
-                <line
-                  x1="32"
-                  y1="183.5"
-                  x2="86"
-                  y2="183.5"
-                  stroke="#93C5FD"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </g>
-            ) : (
-              <g>
-                <rect
-                  x="44"
-                  y="183"
-                  width="82"
-                  height="6"
-                  rx="3"
-                  fill="#94A3B8"
-                  stroke="#0F172A"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M34 140C34 136 37 134 41 134H105C109 134 112 136 113 140L118 183H40L34 140Z"
-                  fill="url(#laptopLid)"
-                  stroke="#0F172A"
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M39 137H106"
-                  stroke="#E2E8F0"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                {/* 노트북 화면 코드 심볼 </> */}
-                <path
-                  d="M64 153L56 159L64 165M88 153L96 159L88 165M79 151L73 167"
-                  stroke={isSleeping ? "#64748B" : "#E0F2FE"}
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </g>
-            )}
-          </g>
-
-          {/* 우측 엎드린 흰 고양이 */}
-          <g transform="translate(174, 166)">
-            <ellipse cx="32" cy="39" rx="28" ry="4" fill="#050917" opacity="0.7" />
-            <path
-              d="M52 33C60 33 65 29 64 24C63 20 58 21 56 25"
-              stroke="#F8FAFC"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M52 33C60 33 65 29 64 24C63 20 58 21 56 25"
-              stroke="#0F172A"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M14 22C14 14 24 11 36 12C48 13 55 20 55 29C55 35 49 38 38 38H14C8 38 5 34 6 29C7 24 11 22 14 22Z"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-            />
-            <path
-              d="M8 16L6 4L16 10M28 16L32 4L22 10"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-              strokeLinejoin="round"
-            />
-            <path d="M9 13L8 7L14 11" fill="#FBCFE8" />
-            <path d="M27 13L29 7L23 11" fill="#FBCFE8" />
-            <ellipse
-              cx="19"
-              cy="20"
-              rx="14"
-              ry="11"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2.2"
-            />
-            <path
-              d="M11 20C12.5 21.5 14.5 21.5 16 20M22 20C23.5 21.5 25.5 21.5 27 20"
-              stroke="#0F172A"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <ellipse cx="10" cy="23" rx="3" ry="1.8" fill="#FDA4AF" opacity="0.7" />
-            <ellipse cx="28" cy="23" rx="3" ry="1.8" fill="#FDA4AF" opacity="0.7" />
-            <path
-              d="M17 23.5L19 25L21 23.5"
-              stroke="#0F172A"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <ellipse
-              cx="10"
-              cy="35"
-              rx="6"
-              ry="3.5"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2"
-            />
-            <ellipse
-              cx="24"
-              cy="35"
-              rx="6"
-              ry="3.5"
-              fill="#FFFFFF"
-              stroke="#0F172A"
-              strokeWidth="2"
-            />
+            <g transform="translate(218 13)" className="animate-hero-float"><path d="M0 7Q0 0 8 0H66Q74 0 74 8V29Q74 37 65 37H22L8 47 11 37H8Q0 37 0 29Z" fill="#fff"/><text x="37" y="25" textAnchor="middle" fill="#17212b" stroke="none" fontSize="19" fontWeight="900" fontStyle="italic">{isSleeping ? "ZZZ" : isEating ? "YUM!" : "CODE!"}</text></g>
           </g>
         </svg>
       </button>
@@ -1626,6 +958,7 @@ const FireworksEffect = ({ onComplete }) => {
 
   return (
     <div className="fixed inset-0 z-50 pointer-events-none overflow-hidden">
+      <div className="comic-celebration" aria-hidden="true">POW!<small>ACHIEVEMENT UNLOCKED</small></div>
       {bursts.map((burst) => (
         <div
           key={burst.id}
@@ -2375,9 +1708,9 @@ const LoadingScreen = ({ onComplete }) => {
         <span className="absolute top-20 left-[38%] w-1.5 h-1.5 bg-[#81D4FF] animate-pulse" />
         <span className="absolute top-10 right-[25%] w-1 h-1 bg-white/70" />
         <span className="absolute top-28 right-[14%] w-1.5 h-1.5 bg-[#A78BFA] animate-pulse" />
-        <ComicCloud className="absolute top-14 -left-4 w-32 sm:w-44 opacity-90" variant="blue" />
-        <ComicCloud className="absolute top-8 right-6 w-28 sm:w-36 opacity-80" variant="dark" />
-        <ComicCloud className="absolute top-36 left-[12%] w-24 opacity-70" variant="dark" />
+        <PixelCloud className="absolute top-14 -left-4 w-32 sm:w-44 opacity-90" variant="blue" />
+        <PixelCloud className="absolute top-8 right-6 w-28 sm:w-36 opacity-80" variant="dark" />
+        <PixelCloud className="absolute top-36 left-[12%] w-24 opacity-70" variant="dark" />
       </div>
 
       {/* 중앙 LOADING... 웨이브 애니메이션 & 픽셀 분할 진행 바 */}
@@ -2704,16 +2037,15 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
   const featuredProjects = PROJECTS_DATA.slice(0, 2);
 
   return (
-    <div className="comic-home space-y-10 pb-12">
+    <div className="space-y-10 pb-12">
       {/* 상단 히어로 & STATUS 섹션 */}
-      <section className="comic-hero relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
-        <div className="comic-issue"><span>SH / THE PORTFOLIO</span><span>VOL. 01 · 2026</span></div>
-        <div className="comic-intro lg:col-span-5 space-y-5">
+      <section className="comic-cover relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="comic-intro lg:col-span-5 space-y-5"><div className="comic-issue">SH PORTFOLIO / VOL. 01 · 2026</div>
           <div className="space-y-2">
             <p className="font-display font-bold text-lg sm:text-xl text-[#E2E8F0] tracking-tight">
               {PROFILE_DATA.heroGreeting}
             </p>
-            <h1 className="comic-name font-pixel text-3xl sm:text-4xl xl:text-[42px] leading-tight text-white">
+            <h1 className="comic-name font-pixel leading-tight">
               {PROFILE_DATA.heroName}
             </h1>
           </div>
@@ -2736,10 +2068,7 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 중앙 오리지널 치비 일러스트 캐릭터 */}
-        <div className="comic-character lg:col-span-4 flex justify-center relative">
-          <svg className="comic-effects" viewBox="0 0 320 280" aria-hidden="true"><g fill="#17212b"><path d="M18 65l34 12-39-3z M27 48l28 21-22-29z M278 200l28 14-33-5z M284 189l24 1-22 6z"/><path d="M270 24l6 13 14 4-14 5-5 14-5-14-14-5 14-4z" fill="#fff" stroke="#171717" strokeWidth="2"/><path d="M40 213l4 9 10 3-10 3-4 10-4-10-10-3 10-3z" fill="#fff" stroke="#171717" strokeWidth="2"/></g></svg>
-          <ComicCloud className="comic-puff puff-left" />
-          <ComicCloud className="comic-puff puff-right" />
+        <div className="lg:col-span-4 flex justify-center">
           <HeroPixelCharacter
             onCharacterClick={(unlocked) => {
               if (unlocked) onTriggerFireworks();
@@ -2748,7 +2077,7 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
         </div>
 
         {/* 우측 STATUS 카드 */}
-        <div className="comic-status lg:col-span-3">
+        <div className="lg:col-span-3">
           <div className="bento-card p-5 relative overflow-hidden">
             <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-[#2A3C6E]">
               <span className="font-display font-bold text-xs tracking-widest text-[#E2E8F0] uppercase">
@@ -2795,13 +2124,12 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className="comic-menu bento-card bento-card-interactive group p-5 sm:p-6 flex items-center gap-4 text-left"
+              className="comic-chapter bento-card bento-card-interactive group p-5 sm:p-6 flex items-center gap-4 text-left"
             >
               <div className="shrink-0 w-14 h-14 rounded-xl bg-[#0D152C] border border-[#283B6E] flex items-center justify-center group-hover:border-[#60A5FA] transition-colors">
                 <BentoMenuIcon type={item.icon} />
               </div>
-              <div className="min-w-0 flex-1">
-                <span className="comic-index">CH. {String(index + 1).padStart(2,"0")}</span>
+              <div className="min-w-0 flex-1"><span className="comic-chapter-no">CH. {String(index + 1).padStart(2, "0")}</span>
                 <h2 className="font-display font-bold text-lg text-white group-hover:text-[#81D4FF] transition-colors">
                   {item.title}
                 </h2>
@@ -3463,14 +2791,14 @@ const ProjectDetailView = ({ project, onBack }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#81D4FF]">
-            {t("01. 개발 배경 및 목적")}
+            <span className="comic-story-label">THE PROBLEM</span>{t("01. 개발 배경 및 목적")}
           </h2>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">{project.background}</p>
         </div>
 
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#81D4FF]">
-            {t("02. 핵심 기능")}
+            <span className="comic-story-label">THE SOLUTION</span>{t("02. 핵심 기능")}
           </h2>
           <ul className="space-y-1.5 text-sm text-[#CBD5E1]">
             {project.features.map((feat, idx) => (
@@ -3484,7 +2812,7 @@ const ProjectDetailView = ({ project, onBack }) => {
 
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#A78BFA]">
-            {t("03. 문제 해결 과정")}
+            <span className="comic-story-label">THE CHALLENGE</span>{t("03. 문제 해결 과정")}
           </h2>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">
             {project.troubleshooting}
@@ -3493,7 +2821,7 @@ const ProjectDetailView = ({ project, onBack }) => {
 
         <div className="bento-card p-6 space-y-2.5">
           <h2 className="font-display font-bold text-base text-[#A78BFA]">
-            {t("04. 프로젝트를 통해 배운 점")}
+            <span className="comic-story-label">THE RESULT</span>{t("04. 프로젝트를 통해 배운 점")}
           </h2>
           <p className="text-sm text-[#CBD5E1] leading-relaxed">{project.learnings}</p>
         </div>
@@ -3687,7 +3015,6 @@ const AwardsView = () => {
   const awards = localize(BASE_AWARDS_DATA, lang);
   const certs = localize(BASE_CERTIFICATIONS_DATA, lang);
   const all = [...awards, ...certs];
-  
   const [selectedId, setSelectedId] = useState(all[0].id);
   const [imageError, setImageError] = useState(false);
   const items = all;
@@ -3698,7 +3025,7 @@ const AwardsView = () => {
   useEffect(() => setImageError(false), [selected.id]);
   const select = id => { setSelectedId(id); setImageError(false); };
   return <div className="space-y-7 pb-12 achievement-page">
-    <div className="flex items-center gap-3"><BentoMenuIcon type="awards"/><div><span className="font-display text-xs tracking-widest text-[#81D4FF]">ACHIEVEMENT COLLECTION</span><h1 className="font-pixel text-2xl sm:text-3xl text-white mt-2">ACHIEVEMENTS!</h1></div></div>
+    <div className="flex items-center gap-3"><BentoMenuIcon type="awards"/><div><span className="font-display text-xs tracking-widest text-[#81D4FF]">ACHIEVEMENT COLLECTION</span><h1 className="font-pixel text-2xl sm:text-3xl text-white mt-2">Awards</h1></div></div>
     <section className="bento-card p-5 sm:p-7 space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap"><div><p className="font-display text-xs tracking-widest text-[#81D4FF]">PLAYER RECORD</p><h2 className="text-xl font-bold text-white mt-1">{en ? "Achievement collection" : "업적 컬렉션"}</h2></div><span className="achievement-unlocked"><CheckCircle2 className="w-4 h-4"/> UNLOCKED {String(all.length).padStart(2,"0")}</span></div>
       <div className="grid grid-cols-3 gap-2 sm:gap-4">{[[all.length,en?"Total":"전체 업적"],[awards.length,en?"Awards":"수상"],[certs.length,en?"Credentials":"자격·역량"]].map(([n,label]) => <div key={label} className="achievement-stat"><span className="font-pixel text-lg sm:text-2xl">{String(n).padStart(2,"0")}</span><span className="text-xs text-[#94A3B8] mt-2">{label}</span></div>)}</div>
@@ -3706,17 +3033,13 @@ const AwardsView = () => {
       <p className="text-xs text-[#94A3B8]">{en ? "Collected awards and credentials · select a badge to explore its details." : "획득한 수상 및 자격 업적 · 배지를 선택해 상세 기록을 확인하세요."}</p>
     </section>
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-start">
-      <div className="lg:col-span-3 space-y-6">
-      {[{id:"awards", list:awards, title:en?"Awards":"수상경력", label:"01 / AWARDS", Icon:Trophy},{id:"credentials", list:certs, title:en?"Certifications & competency":"자격증 및 SW 역량", label:"02 / CREDENTIALS", Icon:Award}].map(({id,list,title,label,Icon}) => <section key={id} className={`comic-record-group ${id}`} aria-label={title}>
-        <div className="comic-record-heading"><Icon className="w-6 h-6"/><div><span>{label}</span><h2>{title}</h2></div><strong>{String(list.length).padStart(2,"0")}</strong></div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 sm:p-4">
-        {list.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
+      <div className="lg:col-span-3 space-y-7">
+        {[{id:"awards",title:"HALL OF FAME",label:en?"Awards":"수상경력",items:awards},{id:"credentials",title:"CREDENTIALS",label:en?"Certifications & SW competency":"자격증 및 SW 역량",items:certs}].map(section=><section key={section.id} className={`comic-record comic-record-${section.id}`} aria-label={section.label}><div className="comic-record-heading"><span>{section.title}</span><strong>{String(section.items.length).padStart(2,"0")}</strong><small>{section.label}</small></div><div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{section.items.map(item=><button type="button" key={item.id} onClick={()=>select(item.id)} aria-pressed={selected.id===item.id} className="bento-card achievement-card p-4 text-left space-y-3">
           <div className="flex items-center justify-between gap-2"><div className={`achievement-icon tier-${tier(item)[2]}`}><AwardPixelIcon type={item.iconType}/></div><div className="text-right"><span className="text-[10px] font-display text-[#81D4FF]">UNLOCKED</span><div className={`achievement-rank tier-${tier(item)[2]}`}>{tier(item)[en?1:0]}</div></div></div>
           <div><h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">{item.title}</h3><p className="text-xs text-[#94A3B8] mt-1">{item.issuer}</p></div>
           <div className="flex items-center justify-between text-xs text-[#94A3B8]"> <span>{date(item) || (en?"View record":"기록 보기")}</span><ChevronRight className="w-4 h-4"/></div>
         </button>)}
-        </div>
-      </section>)}
+      </div></section>)}
       </div>
       <section className="lg:col-span-2 bento-card p-5 sm:p-6 space-y-4 lg:sticky lg:top-24" aria-label={en?"Selected achievement":"선택한 업적 상세"} aria-live="polite">
         <div className="flex items-center gap-3"><div className={`achievement-icon achievement-icon-large tier-${tier(selected)[2]}`}><AwardPixelIcon type={selected.iconType}/></div><div><span className="font-display text-xs text-[#81D4FF]">ACHIEVEMENT UNLOCKED</span><div className={`achievement-rank tier-${tier(selected)[2]}`}>{tier(selected)[en?1:0]}</div></div></div>
@@ -3968,8 +3291,8 @@ const ContactView = () => {
   return (
     <div className="space-y-8 pb-12">
       <div className="bento-card p-8 sm:p-12 text-center space-y-5 relative overflow-hidden">
-        <ComicCloud className="absolute top-6 left-6 w-28 opacity-40 pointer-events-none" variant="blue" />
-        <ComicCloud className="absolute bottom-6 right-6 w-28 opacity-40 pointer-events-none" variant="dark" />
+        <PixelCloud className="absolute top-6 left-6 w-28 opacity-40 pointer-events-none" variant="blue" />
+        <PixelCloud className="absolute bottom-6 right-6 w-28 opacity-40 pointer-events-none" variant="dark" />
 
         <span className="inline-block px-3.5 py-1 rounded-full text-xs font-display font-semibold bg-[#182956] text-[#81D4FF] border border-[#4D7CFE]/50">
           GET IN TOUCH
@@ -4060,11 +3383,11 @@ const ContactView = () => {
  * ============================================================================
  */
 export default function App() {
-  const [theme, setTheme] = useState(() => readPreference("sh_comic_v3_theme", "light", ["dark", "light"]));
+  const [theme, setTheme] = useState(() => readPreference("sh_comic_v5_theme", "light", ["dark", "light"]));
   const [lang, setLang] = useState(() => readPreference("sh_lang", "ko", ["ko", "en"]));
   const t = value => localize(value, lang);
   useEffect(() => {
-    try { localStorage.setItem("sh_comic_v3_theme", theme); localStorage.setItem("sh_lang", lang); } catch {}
+    try { localStorage.setItem("sh_comic_v5_theme", theme); localStorage.setItem("sh_lang", lang); } catch {}
     document.documentElement.lang = lang;
     document.documentElement.dataset.shTheme = theme;
     return () => { delete document.documentElement.dataset.shTheme; };
@@ -4106,394 +3429,395 @@ export default function App() {
 
   return (
     <PortfolioContext.Provider value={{lang, t}}>
-    <div data-portfolio-theme={theme} className="min-h-screen bg-[#090E20] text-[#F1F5F9] retro-grid-bg flex flex-col selection:bg-[#4D7CFE] selection:text-white">
+    <div data-portfolio-theme={theme} className="min-h-screen retro-grid-bg comic-page-bg flex flex-col text-[#111827] selection:bg-[#6DCEF5] selection:text-[#111827]">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bangers&family=Space+Grotesk:wght@500;700&display=swap');
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-        .resume-download { background:#315bc9; color:#fff; border:1px solid #7197ff; transition:transform .2s, background .2s; }
-        .resume-download:hover { background:#2448ad; transform:translateY(-2px); }
-        .achievement-stat { display:flex; flex-direction:column; align-items:center; padding:16px 6px; border:1px solid #314578; background:#101a34; border-radius:14px; color:#81d4ff; }
-        .achievement-slot { flex:1; height:7px; border-radius:2px; }
-        .achievement-unlocked { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#86efac; border:1px solid #26734d; border-radius:999px; padding:7px 12px; }
-        .achievement-filter { border:1px solid #314578; border-radius:10px; padding:8px 13px; font-size:13px; color:#cbd5e1; background:#131c35; }
-        .achievement-filter[aria-pressed=true] { border-color:#81d4ff; background:#213c77; color:#fff; }
-        .achievement-card { transition:transform .18s,border-color .18s; }
-        .achievement-card:hover { transform:translateY(-2px); border-color:#81d4ff; }
-        .achievement-card[aria-pressed=true] { border-color:#81d4ff; box-shadow:0 0 0 1px #4d7cfe; }
-        .achievement-icon { width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:12px; background:#101a34; }
-        .achievement-icon-large { width:66px;height:66px;flex-shrink:0; }
-        .achievement-rank { font-size:11px;font-weight:700;margin-top:3px; }
-        .tier-silver { color:#cbd5e1; } .tier-gold { color:#fbbf24; } .tier-bronze { color:#e6a06c; } .tier-green {color:#86efac;} .tier-blue {color:#93c5fd;}
-        .achievement-evidence { border:1px dashed #314578; border-radius:12px; }
-        [data-portfolio-theme=light] .achievement-stat {background:#edf2fc;border-color:#c3d0ed;color:#315bc9;}
-        [data-portfolio-theme=light] .achievement-icon {background:#f1f5ff;}
-        [data-portfolio-theme=light] .achievement-filter {background:#edf2fc;border-color:#c3d0ed;color:#475569;}
-        [data-portfolio-theme=light] .achievement-filter[aria-pressed=true] {background:#dbe8ff;color:#2349a8;border-color:#527cfa;}
-        [data-portfolio-theme=light] .achievement-unlocked {color:#166534;border-color:#86b99a;}
-        [data-portfolio-theme=light] .achievement-evidence {border-color:#b7c7e8;}
-        [data-portfolio-theme=light] .tier-silver {color:#475569;} [data-portfolio-theme=light] .tier-gold {color:#946300;} [data-portfolio-theme=light] .tier-bronze {color:#a65b2b;} [data-portfolio-theme=light] .tier-green {color:#166534;} [data-portfolio-theme=light] .tier-blue {color:#315bc9;}
 
+        :root {
+          --comic-sky: #6DCEF5;
+          --comic-sky-soft: #B8E4FA;
+          --comic-paper: #F8FCFF;
+          --comic-paper-deep: #E7F5FC;
+          --comic-ink: #171717;
+          --comic-line: #0f172a;
+          --comic-accent: #2F7FEF;
+          --comic-shadow: 6px 6px 0 var(--comic-ink);
+          --comic-shadow-soft: 0 16px 30px rgba(23, 23, 23, 0.10);
+        }
+
+        * { box-sizing: border-box; }
 
         body {
           font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-          background-color: #090E20;
-          color: #F1F5F9;
+          background: #EAF7FF;
+          color: var(--comic-ink);
           overflow-x: hidden;
         }
 
+        .comic-page-bg { color: var(--comic-ink); }
+
         .font-pixel {
-          font-family: 'Press Start 2P', monospace;
+          font-family: 'Bangers', 'Archivo Black', cursive;
+          letter-spacing: 0.05em;
         }
 
         .font-display {
-          font-family: 'Space Grotesk', 'Pretendard', sans-serif;
+          font-family: 'Archivo Black', 'Space Grotesk', 'Pretendard', sans-serif;
+          letter-spacing: 0.02em;
         }
 
         .retro-grid-bg {
+          position: relative;
+          isolation: isolate;
+          background-color: #EAF7FF;
           background-image:
-            linear-gradient(to right, rgba(77, 124, 254, 0.055) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(77, 124, 254, 0.055) 1px, transparent 1px);
-          background-size: 22px 22px;
+            linear-gradient(rgba(248,252,255,0.92), rgba(248,252,255,0.92)),
+            repeating-linear-gradient(135deg, rgba(109,206,245,0.14) 0 4px, transparent 4px 30px),
+            repeating-linear-gradient(45deg, rgba(184,228,250,0.40) 0 2px, transparent 2px 18px),
+            linear-gradient(0deg, rgba(23,23,23,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(23,23,23,0.03) 1px, transparent 1px);
+          background-size: auto, auto, auto, 22px 22px, 22px 22px;
+        }
+
+
+
+
+
+        .bento-card,
+        .achievement-card,
+        .achievement-stat,
+        .achievement-evidence {
+          background: linear-gradient(180deg, var(--comic-paper), var(--comic-paper-deep));
+          border: 3px solid var(--comic-ink);
+          border-radius: 20px;
+          box-shadow: var(--comic-shadow), var(--comic-shadow-soft);
+          color: var(--comic-ink);
+          backdrop-filter: none;
         }
 
         .bento-card {
-          background: linear-gradient(155deg, rgba(22, 33, 64, 0.92) 0%, rgba(15, 23, 46, 0.96) 100%);
-          border: 1.5px solid rgba(77, 124, 254, 0.42);
-          border-radius: 18px;
-          box-shadow:
-            inset 0 0 0 1px rgba(167, 139, 250, 0.14),
-            0 10px 28px -8px rgba(4, 8, 22, 0.75);
-          backdrop-filter: blur(8px);
+          position: relative;
+          overflow: hidden;
         }
 
-        .bento-card-interactive {
-          transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+        .bento-card::before,
+        .achievement-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(109,206,245,0.16), transparent 38%, rgba(255,255,255,0.12));
+          pointer-events: none;
         }
 
-        .bento-card-interactive:hover {
-          transform: translateY(-4px);
-          border-color: rgba(129, 212, 255, 0.85);
-          box-shadow:
-            inset 0 0 0 1px rgba(129, 212, 255, 0.3),
-            0 14px 32px -6px rgba(77, 124, 254, 0.32);
+        .bento-card-interactive,
+        .achievement-card {
+          transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .bento-card-interactive:hover,
+        .achievement-card:hover {
+          transform: translate(-2px, -3px) rotate(-0.3deg);
+          box-shadow: 9px 9px 0 var(--comic-ink), 0 18px 30px rgba(23,23,23,0.14);
+          border-color: var(--comic-accent);
+        }
+
+        .resume-download {
+          background: var(--comic-sky);
+          color: var(--comic-ink);
+          border: 3px solid var(--comic-ink);
+          box-shadow: 4px 4px 0 var(--comic-ink);
+          font-weight: 800;
+          transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+        .resume-download:hover { background: #94ddfb; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--comic-ink); }
+
+        .achievement-stat { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 8px; }
+        .achievement-slot { flex:1; height:7px; border-radius:999px; background:#D6EFFF; }
+        .achievement-unlocked {
+          display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800;
+          color:var(--comic-ink); border:3px solid var(--comic-ink); border-radius:999px;
+          padding:7px 12px; background:#D2F9D9; box-shadow: 3px 3px 0 var(--comic-ink);
+        }
+        .achievement-filter {
+          border:3px solid var(--comic-ink); border-radius:999px; padding:9px 14px; font-size:13px;
+          color:var(--comic-ink); background:#fff; box-shadow:3px 3px 0 var(--comic-ink); font-weight:700;
+        }
+        .achievement-filter[aria-pressed=true] { background:var(--comic-sky); }
+        .achievement-icon { width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:3px solid currentColor;border-radius:14px; background:#fff; box-shadow:3px 3px 0 currentColor; }
+        .achievement-icon-large { width:66px;height:66px;flex-shrink:0; }
+        .achievement-rank { font-size:11px;font-weight:800;margin-top:3px; }
+        .tier-silver { color:#64748b; } .tier-gold { color:#c58d00; } .tier-bronze { color:#ad5e26; } .tier-green {color:#1f8f4d;} .tier-blue {color:#2563eb;}
+
+        .hero-greeting {
+          border: 3px solid var(--comic-ink) !important;
+          box-shadow: 5px 5px 0 var(--comic-ink) !important;
+          border-radius: 18px !important;
+          background: #ffffff !important;
+          color: var(--comic-ink) !important;
+          font-family: 'Archivo Black', 'Pretendard', sans-serif;
         }
 
 
-        html[data-sh-theme="light"] body { background: #ffffff; color: #172554; }
-        [data-portfolio-theme="light"] { background-color: #fff; color: #172554; }
 
-        /* Light-mode character: soft blue halo and subtle contact shadow. */
-        [data-portfolio-theme="light"] .hero-character-glow {
-          background: radial-gradient(ellipse at center, rgba(147,197,253,.18) 0%, rgba(191,219,254,.09) 42%, transparent 72%);
-          filter: blur(18px);
-        }
-        [data-portfolio-theme="light"] .hero-character-art {
-          filter: drop-shadow(0 3px 5px rgba(45,67,110,.10));
-        }
-        [data-portfolio-theme="light"] .hero-ground-shadow {
-          fill: #64748b;
-          opacity: .20;
-          rx: 88px;
-          ry: 4px;
-        }
-        [data-portfolio-theme="light"] .hero-greeting {
-          box-shadow: 0 4px 12px rgba(77,124,254,.15);
+        .comic-character-frame {
+          background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.80));
+          border: 4px solid var(--comic-ink);
+          box-shadow: 7px 7px 0 var(--comic-ink), 0 12px 24px rgba(23,23,23,0.10);
         }
 
-        [data-portfolio-theme="light"] .bento-card { background: linear-gradient(155deg,#fff,#f1f5ff); border-color:#c3d0ed; box-shadow:0 6px 20px rgba(38,63,116,.10); }
-        [data-portfolio-theme="light"] .bento-card-interactive:hover { border-color:#5379d9; box-shadow:0 10px 24px rgba(38,63,116,.16); }
-        [data-portfolio-theme="light"] [class*="bg-[#0B1736]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0D142B]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#172242]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0B1226]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#16254D]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1B284B]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#2B3A55]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#182956]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0F172A]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0B1228]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#162347]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#132247]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1D3166]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#090E20]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#16264F]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1E1B4B]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0D152C]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#080D1E]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#112047]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#131C35]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1E3266]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1D3570]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#070B1A]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#1B2D63]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#182B59]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1A2D63]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#0A1022]"]:not(.project-artwork):not(.project-artwork *) { background-color: #ffffff; }
-        [data-portfolio-theme="light"] [class*="bg-[#223975]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1C2F63]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#18254A]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1A2B59]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="bg-[#1A274D]"]:not(.project-artwork):not(.project-artwork *) { background-color: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="text-[#E2E8F0]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#94A3B8]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#81D4FF]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#34D399]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#E2B857]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#93C5FD]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#60A5FA]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#CBD5E1]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#B48A3E]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#4D7CFE]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="text-[#C4B5FD]"]:not(.project-artwork):not(.project-artwork *) { color: #4338a6; }
-        [data-portfolio-theme="light"] [class*="text-[#F1F5F9]"]:not(.project-artwork):not(.project-artwork *) { color: #475569; }
-        [data-portfolio-theme="light"] [class*="text-[#A78BFA]"]:not(.project-artwork):not(.project-artwork *) { color: #2456b5; }
-        [data-portfolio-theme="light"] [class*="border-[#283A6E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2C4078]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#243461]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#3B2E73]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2B3A55]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#283863]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2A3C6E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#283B6E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2D3F73]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#182342]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#344982]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#1E2C52]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2B3E75]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2E427A]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#263766]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2A3B6B]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#23335E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#22325E]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#253663]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2D4075]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#24335C]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#1E2B4D]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="border-[#2A3D73]"]:not(.project-artwork):not(.project-artwork *) { border-color: #c3d0ed; }
-        [data-portfolio-theme="light"] [class*="from-[#1B3B36]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-from: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="from-[#131C35]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-from: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="to-[#17254B]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-to: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="to-[#18264D]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-to: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="to-[#0E1E2B]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-to: #edf2fc; }
-        [data-portfolio-theme="light"] [class*="via-[#1A2F42]"]:not(.project-artwork):not(.project-artwork *) { --tw-gradient-via: #edf2fc; }
-        [data-portfolio-theme="light"] [class~="text-white"]:not(.project-artwork):not(.project-artwork *):not([class*="bg-[#4D7CFE]"]):not([class*="bg-blue-"]):not([class*="bg-[#3B82F6]"]) { color:#172554; }
-        [data-portfolio-theme="light"] [class~="text-amber-300"]:not(.project-artwork):not(.project-artwork *) { color:#92400e; }
-        [data-portfolio-theme="light"] [class~="text-emerald-300"]:not(.project-artwork):not(.project-artwork *) { color:#047857; }
-        [data-portfolio-theme="light"] [class*="hover:text-white"]:not(.project-artwork):not(.project-artwork *):hover { color:#172554; }
+        .hero-character-art {
+          filter: drop-shadow(7px 7px 0 rgba(23,23,23,0.98)) drop-shadow(0 12px 24px rgba(23,23,23,0.18));
+        }
+
+        .comic-puff {
+          position: absolute;
+          width: 56px;
+          height: 56px;
+          background: #fff;
+          border: 4px solid var(--comic-ink);
+          box-shadow: 4px 4px 0 var(--comic-ink);
+          border-radius: 50%;
+          pointer-events: none;
+        }
+        .comic-puff::before,
+        .comic-puff::after {
+          content: '';
+          position: absolute;
+          background: #fff;
+          border: 4px solid var(--comic-ink);
+          border-radius: 50%;
+        }
+        .comic-puff::before { width: 30px; height: 30px; left: -12px; top: 14px; }
+        .comic-puff::after { width: 34px; height: 34px; right: -10px; top: 8px; }
+        .comic-puff-a { left: -8px; top: 32px; transform: scale(.62) rotate(-14deg); }
+        .comic-puff-b { right: -8px; top: 16px; transform: scale(.76) rotate(9deg); }
+        .comic-puff-c { right: 24px; bottom: 28px; transform: scale(.56) rotate(-8deg); }
+
+        .comic-spark {
+          position:absolute; font-size:22px; font-weight:900; color:var(--comic-sky); -webkit-text-stroke: 1.6px var(--comic-ink);
+          text-shadow: 2px 2px 0 #fff; pointer-events:none;
+        }
+        .comic-spark-a { left: 8px; bottom: 42px; transform: rotate(-14deg); }
+        .comic-spark-b { right: 12px; top: 76px; transform: rotate(18deg); }
+
+        .wow-sticker {
+          position:absolute; right:-18px; top:82px; z-index:10; transform: rotate(10deg);
+          background: #ffffff; color:var(--comic-accent); font-family:'Bangers', cursive; font-size:24px; letter-spacing:0.06em;
+          border:4px solid var(--comic-ink); border-radius:16px; padding:2px 12px 4px; box-shadow:4px 4px 0 var(--comic-ink);
+          -webkit-text-stroke: 0.8px var(--comic-ink);
+        }
+
+        .achievement-card[aria-pressed=true] { border-color: var(--comic-accent); box-shadow: 7px 7px 0 var(--comic-ink), 0 0 0 2px rgba(47,127,239,0.24); }
+
+        html[data-sh-theme='light'] body { background:#EAF7FF; color:var(--comic-ink); }
+        [data-portfolio-theme='light'] { background-color:#EAF7FF; color:var(--comic-ink); }
+
+        [data-portfolio-theme='light'] .hero-ground-shadow { fill: rgba(23,23,23,0.18); opacity:1; }
+
+        [data-portfolio-theme='light'] [class*='bg-[#0B1736]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0D142B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#172242]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0B1226]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#16254D]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1B284B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#2B3A55]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#182956]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0F172A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0B1228]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#162347]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#132247]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1D3166]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#090E20]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#16264F]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1E1B4B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0D152C]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#080D1E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#112047]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#131C35]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1E3266]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1D3570]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#070B1A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1B2D63]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#182B59]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1A2D63]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#0A1022]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#223975]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1C2F63]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#18254A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1A2B59]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='bg-[#1A274D]']:not(.project-artwork):not(.project-artwork *) {
+          background-color: var(--comic-paper) !important;
+        }
+
+        [data-portfolio-theme='light'] [class*='text-[#E2E8F0]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#94A3B8]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#CBD5E1]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#F1F5F9]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class~='text-white']:not(.project-artwork):not(.project-artwork *):not([class*='bg-[#4D7CFE]']):not([class*='bg-blue-']):not([class*='bg-[#3B82F6]']) {
+          color: var(--comic-ink) !important;
+        }
+        [data-portfolio-theme='light'] [class*='text-[#81D4FF]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#93C5FD]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#60A5FA]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='text-[#4D7CFE]']:not(.project-artwork):not(.project-artwork *) {
+          color: var(--comic-accent) !important;
+        }
+
+        [data-portfolio-theme='light'] [class*='border-[#283A6E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2C4078]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#243461]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#3B2E73]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2B3A55]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#283863]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2A3C6E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#283B6E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2D3F73]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#182342]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#344982]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#1E2C52]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2B3E75]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2E427A]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#263766]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2A3B6B]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#23335E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#22325E]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#253663]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2D4075]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#24335C]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#1E2B4D]']:not(.project-artwork):not(.project-artwork *),
+        [data-portfolio-theme='light'] [class*='border-[#2A3D73]']:not(.project-artwork):not(.project-artwork *) {
+          border-color: var(--comic-ink) !important;
+        }
+
+        [data-portfolio-theme='light'] [class*='drop-shadow-[0_3px_0_#2563EB]'] {
+          text-shadow: 4px 4px 0 var(--comic-ink);
+        }
+
+        h1, h2, h3 {
+          letter-spacing: 0.01em;
+        }
 
         @keyframes pixelWave {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          30% {
-            transform: translateY(-14px);
-          }
-          60% {
-            transform: translateY(0px);
-          }
+          0%, 100% { transform: translateY(0px); }
+          30% { transform: translateY(-14px); }
+          60% { transform: translateY(0px); }
         }
-
-        .animate-pixel-wave {
-          animation: pixelWave 1.4s ease-in-out infinite;
-        }
+        .animate-pixel-wave { animation: pixelWave 1.4s ease-in-out infinite; }
 
         @keyframes walkAcross {
-          0% {
-            transform: translateX(12vw);
-          }
-          100% {
-            transform: translateX(52vw);
-          }
+          0% { transform: translateX(12vw); }
+          100% { transform: translateX(52vw); }
         }
-
-        .animate-walk-across {
-          animation: walkAcross 2.4s linear forwards;
-        }
+        .animate-walk-across { animation: walkAcross 2.4s linear forwards; }
 
         @keyframes walkBob {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-3px);
-          }
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
         }
-
-        .animate-walk-bob {
-          animation: walkBob 0.35s ease-in-out infinite;
-        }
-
-        @keyframes heroFloat {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-4px);
-          }
-        }
-
-        .animate-hero-float {
-          animation: heroFloat 2.8s ease-in-out infinite;
-        }
+        .animate-walk-bob { animation: walkBob 0.55s ease-in-out infinite; }
 
         @keyframes heroBreathe {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-1.5px);
-          }
+          0%,100% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-1px) scale(1.01); }
+        }
+        .animate-hero-breathe { transform-origin: center bottom; animation: heroBreathe 2.4s ease-in-out infinite; }
+
+        @keyframes heroFloat {
+          0%,100% { transform: translateY(0); }
+          50% { transform: translateY(-4px); }
+        }
+        .animate-hero-float { animation: heroFloat 2.2s ease-in-out infinite; }
+
+        @keyframes comicPulse {
+          0%,100% { transform: rotate(10deg) scale(1); }
+          50% { transform: rotate(8deg) scale(1.06); }
+        }
+        .wow-sticker { animation: comicPulse 1.8s ease-in-out infinite; }
+
+        @keyframes flickerStar {
+          0%,100% { opacity:1; transform: scale(1) rotate(0deg); }
+          50% { opacity:.7; transform: scale(1.12) rotate(10deg); }
+        }
+        .comic-spark { animation: flickerStar 1.5s ease-in-out infinite; }
+
+        [data-portfolio-theme='dark'] body,
+        [data-portfolio-theme='dark'] {
+          background: #0F172A;
+          color: #F8FAFC;
+        }
+        [data-portfolio-theme='dark'].retro-grid-bg, [data-portfolio-theme='dark'] .retro-grid-bg {
+          background-color:#0F172A;
+          background-image:
+            linear-gradient(rgba(15,23,42,0.92), rgba(15,23,42,0.92)),
+            repeating-linear-gradient(135deg, rgba(109,206,245,0.08) 0 4px, transparent 4px 30px),
+            repeating-linear-gradient(45deg, rgba(184,228,250,0.12) 0 2px, transparent 2px 18px);
+        }
+        [data-portfolio-theme='dark'] .bento-card,
+        [data-portfolio-theme='dark'] .achievement-card,
+        [data-portfolio-theme='dark'] .achievement-stat,
+        [data-portfolio-theme='dark'] .achievement-evidence {
+          background: linear-gradient(180deg, #13203A, #0F1A2E);
+          border-color: #EAF7FF;
+          color:#F8FAFC;
+          box-shadow: 6px 6px 0 #B8E4FA;
+        }
+        [data-portfolio-theme='dark'] .resume-download,
+        [data-portfolio-theme='dark'] .achievement-filter,
+        [data-portfolio-theme='dark'] .achievement-unlocked,
+        [data-portfolio-theme='dark'] .comic-character-frame,
+        [data-portfolio-theme='dark'] .hero-greeting {
+          box-shadow: 4px 4px 0 #B8E4FA !important;
         }
 
-        .animate-hero-breathe {
-          animation: heroBreathe 3.2s ease-in-out infinite;
-        }
-
-        @keyframes heroBlink {
-          0%, 92%, 100% {
-            transform: scaleY(1);
-          }
-          96% {
-            transform: scaleY(0.1);
-          }
-        }
-
-        .animate-hero-blink {
-          animation: heroBlink 4.2s infinite;
-        }
-
-        @keyframes eatChopsticks {
-          0%, 100% {
-            transform: rotate(0deg) translate(0px, 0px);
-          }
-          50% {
-            transform: rotate(-14deg) translate(-5px, -10px);
-          }
-        }
-
-        .animate-eat-chopsticks {
-          transform-origin: 140px 140px;
-          animation: eatChopsticks 1.35s ease-in-out infinite;
-        }
-
-        @keyframes pageFadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-page-fade {
-          animation: pageFadeIn 0.28s ease-out forwards;
-        }
-
-        @keyframes fireworkParticle {
-          0% {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(0.4);
-          }
-          65% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0;
-            transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15);
-          }
-        }
-
-        .animate-firework-particle {
-          opacity: 0;
-          animation: fireworkParticle 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes fireworkFlash {
-          0% {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.2);
-          }
-          20% {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(2.4);
-          }
-          100% {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.1);
-          }
-        }
-
-        .animate-firework-flash {
-          opacity: 0;
-          animation: fireworkFlash 0.6s ease-out forwards;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .animate-pixel-wave,
-          .animate-walk-across,
-          .animate-walk-bob,
-          .animate-hero-float,
-          .animate-hero-breathe,
-          .animate-hero-blink,
-          .animate-eat-chopsticks,
-          .animate-page-fade,
-          .animate-firework-particle,
-          .animate-firework-flash {
-            animation: none !important;
-            transition: none !important;
-          }
-        }
-
-        /* SKY COMIC V3 — no radial rays, no conic gradients */
-        [data-portfolio-theme] { --ink:#101820; --paper:#203244; --canvas:#142331; --fg:#f2fbff; --muted:#bad1df; --accent:#6dcef5; --dot:rgba(109,206,245,.16); --panel:#244359; }
-        [data-portfolio-theme="light"] { --paper:#fffefa; --canvas:#e5f5fc; --fg:#142331; --muted:#40596b; --dot:rgba(25,90,125,.16); --panel:#b8e4fa; }
-        [data-portfolio-theme].retro-grid-bg,[data-portfolio-theme] .retro-grid-bg {background-color:var(--canvas)!important;background-image:radial-gradient(var(--dot) 1.15px,transparent 1.5px)!important;background-size:8px 8px!important;color:var(--fg)!important;}
-        [data-portfolio-theme] .font-pixel {font-family:'Barlow Condensed',Impact,'Arial Black','Pretendard',sans-serif!important;font-weight:900;letter-spacing:.025em;}
-        [data-portfolio-theme] h1.font-pixel {font-style:italic;font-size:clamp(2.5rem,5vw,4.2rem);line-height:1.05;color:#6dcef5!important;-webkit-text-stroke:1.4px #101820;paint-order:stroke fill;text-shadow:3px 3px 0 #101820;}
-        [data-portfolio-theme] .bento-card {background:var(--paper)!important;border:2px solid var(--ink)!important;border-radius:2px!important;box-shadow:5px 5px 0 var(--ink)!important;backdrop-filter:none;}
-        [data-portfolio-theme] .bento-card-interactive:hover,[data-portfolio-theme] .achievement-card:hover {transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)!important;}
-        [data-portfolio-theme] .bento-card-interactive:active {transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)!important;}
-        [data-portfolio-theme] header,[data-portfolio-theme] footer {background:var(--paper)!important;border-color:var(--ink)!important;border-style:solid;border-width:0 0 3px;}
+        /* SKY COMIC V5 — paper, brush ink and editorial panels */
+        [data-portfolio-theme] {--paper:#fffefa;--ink:#17212b;--sky:#6DCEF5;--soft:#B8E4FA;--panel:#fffefa;--shadow:#17212b;}
+        [data-portfolio-theme="dark"] {--paper:#162536;--ink:#e9f6ff;--panel:#203448;--soft:#294c63;--shadow:#070e17;}
+        .retro-grid-bg, [data-portfolio-theme="dark"].retro-grid-bg, [data-portfolio-theme="dark"] .retro-grid-bg {background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.10'/%3E%3C/svg%3E");background-size:180px 180px;}
+        .retro-grid-bg::before,.retro-grid-bg::after {display:none;}
+        [data-portfolio-theme] .bento-card,[data-portfolio-theme] .achievement-card,[data-portfolio-theme] .achievement-stat,[data-portfolio-theme] .achievement-evidence {background:var(--panel);border:2.5px solid var(--ink);border-radius:3px;box-shadow:5px 5px 0 var(--shadow);}
+        .bento-card::before,.achievement-card::before {display:none;}
+        [data-portfolio-theme] .bento-card-interactive:hover {transform:translate(-2px,-3px) rotate(-.5deg);box-shadow:8px 8px 0 var(--shadow);border-color:var(--ink);}
+        [data-portfolio-theme] header,[data-portfolio-theme] footer {background:var(--panel)!important;border-color:var(--ink)!important;border-width:0 0 3px;backdrop-filter:none;}
         [data-portfolio-theme] footer {border-width:3px 0 0;}
-        [data-portfolio-theme] .resume-download {background:#6dcef5!important;color:#101820!important;border:2px solid #101820!important;border-radius:2px!important;box-shadow:3px 3px 0 #101820;}
-        [data-portfolio-theme] .comic-hero {isolation:isolate;border:3px solid #101820;border-radius:2px;padding:clamp(16px,3vw,34px);background:var(--paper);box-shadow:7px 7px 0 #101820;gap:24px;}
-        .comic-issue {grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;background:#101820;color:#fff;padding:9px 13px;font:800 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.14em;}
-        .comic-issue span:last-child {color:#6dcef5;}
-        .comic-intro {min-width:0;}
-        [data-portfolio-theme] .comic-name {font-size:clamp(3.8rem,7vw,6.3rem)!important;transform:rotate(-3deg);transform-origin:left center;line-height:1.05;letter-spacing:-.035em;text-shadow:5px 5px 0 #101820!important;-webkit-text-stroke:2px #101820!important;}
-        [data-portfolio-theme] .comic-intro p:first-child {font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:900;letter-spacing:.1em;}
-        [data-portfolio-theme] .comic-intro span {border-radius:2px!important;border:1.5px solid #101820!important;background:#b8e4fa!important;color:#142331!important;}
-        [data-portfolio-theme] .comic-character {isolation:isolate;min-width:0;padding:15px 0;min-height:290px;border:2px solid #101820;background-color:#6dcef5;background-image:radial-gradient(rgba(19,67,95,.30) 1.4px,transparent 1.8px);background-size:7px 7px;box-shadow:4px 4px 0 #101820;}
-        .comic-character:before {content:'';position:absolute;inset:14% 7%;z-index:-1;background:#d9f4ff;border:2px solid #101820;border-radius:46% 54% 42% 58% / 53% 41% 59% 47%;transform:rotate(-9deg);}
-        .comic-effects {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
-        .comic-puff {position:absolute;width:76px;pointer-events:none;z-index:2;animation:comic-puff 3.5s ease-in-out infinite;filter:drop-shadow(2px 2px 0 #101820);}
-        .puff-left {left:-10px;top:3%;transform:rotate(-17deg);}.puff-right {right:-8px;bottom:10%;width:65px;animation-delay:-1.7s;}
-        @keyframes comic-puff {0%,100% {transform:translateY(0) scale(1);}50%{transform:translateY(-5px) scale(1.07);}}
-        [data-portfolio-theme] .hero-character-glow {display:none;}
-        [data-portfolio-theme] .hero-character-art {filter:drop-shadow(3px 4px 0 #101820)!important;max-width:100%;height:auto;}
-        [data-portfolio-theme] .hero-greeting {border:2px solid #101820!important;box-shadow:3px 3px 0 #101820!important;border-radius:12px;}
-        [data-portfolio-theme] .comic-status .bento-card {border-top:8px solid #6dcef5!important;}
-        [data-portfolio-theme] .comic-menu {position:relative;min-height:112px;overflow:hidden;}
-        [data-portfolio-theme] .comic-menu:nth-child(2n) {background:var(--panel)!important;}
-        .comic-menu:after {content:'';position:absolute;right:0;top:0;width:54px;height:100%;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.6px);background-size:6px 6px;pointer-events:none;}
-        .comic-index {font:900 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.15em;color:var(--muted);}
-        [data-portfolio-theme] .comic-menu h2 {font-family:'Barlow Condensed','Pretendard',sans-serif;font-style:italic;font-size:1.55rem;line-height:1.1;font-weight:900;color:var(--fg)!important;}
-        [data-portfolio-theme] .comic-menu > div:first-child {border:2px solid #101820!important;border-radius:2px!important;background:#d9f4ff!important;}
-        [data-portfolio-theme] .achievement-stat {background:var(--paper)!important;color:var(--fg)!important;border:2px solid #101820!important;border-radius:2px!important;box-shadow:3px 3px 0 #101820;}
-        [data-portfolio-theme] .achievement-card[aria-pressed=true] {outline:3px solid #2389bc;outline-offset:-5px;}
-        .comic-record-group {border:2px solid #101820;background:var(--paper);box-shadow:5px 5px 0 #101820;}
-        .comic-record-heading {display:flex;align-items:center;gap:12px;padding:14px 16px;background:#6dcef5;color:#101820;border-bottom:3px solid #101820;background-image:radial-gradient(#10182020 1px,transparent 1.4px);background-size:7px 7px;}
-        .credentials .comic-record-heading {background-color:#b8e4fa;}
-        .comic-record-heading span {font-size:11px;font-weight:900;letter-spacing:.12em;}
-        .comic-record-heading h2 {font-size:1.25rem;font-weight:900;line-height:1.2;}
-        .comic-record-heading strong {margin-left:auto;font:900 2.5rem/1 'Barlow Condensed',Impact,sans-serif;}
-        [data-portfolio-theme="light"] .achievement-page .achievement-icon {background:#d9f2ff;border-color:#101820;}
-        [data-portfolio-theme="light"] .achievement-page .credentials .achievement-icon {background:#edf8ff;}
-        [data-portfolio-theme] :focus-visible {outline:3px solid #2389bc;outline-offset:3px;}
-        @media(max-width:640px){.comic-puff{width:58px}.comic-hero{gap:20px!important}.comic-character{min-height:250px}.comic-issue{font-size:11px}.comic-name{overflow-wrap:anywhere;}}
-        @media(prefers-reduced-motion:reduce){.comic-puff{animation:none;}}
+        .comic-cover {padding:clamp(16px,3vw,34px);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--shadow);background:var(--panel);border-radius:3px;isolation:isolate;}
+        .comic-cover::after {content:'';position:absolute;right:0;bottom:0;width:90px;height:26px;background:repeating-linear-gradient(125deg,transparent 0 6px,var(--ink) 6px 7px,transparent 7px 12px);opacity:.20;pointer-events:none;z-index:-1;}
+        .comic-issue {display:inline-block;background:#17212b;color:#fff;padding:6px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;}
+        [data-portfolio-theme] .comic-name {font-family:Bangers,Impact,'Arial Black',sans-serif;font-size:clamp(56px,8vw,105px);letter-spacing:.015em;color:#6DCEF5!important;-webkit-text-stroke:2px #17212b;paint-order:stroke fill;text-shadow:4px 5px 0 #17212b;transform:rotate(-3deg);width:max-content;max-width:100%;}
+        [data-portfolio-theme] main h1:not(.comic-name) {font-family:Bangers,Impact,'Pretendard',sans-serif;font-size:clamp(32px,5vw,54px);letter-spacing:.035em;line-height:1.1;}
+        .comic-character-frame {width:100%;max-width:345px;background:#B8E4FA;border:2.5px solid #17212b;border-radius:3px!important;box-shadow:5px 5px 0 #17212b!important;}
+        [data-portfolio-theme] .hero-character-art {filter:none!important;display:block;height:auto;}
+        .hero-character-glow,.comic-puff,.comic-spark,.wow-sticker {display:none;}
+        .comic-chapter {min-height:112px;}
+        [data-portfolio-theme="light"] .comic-chapter:nth-child(even) {background:#B8E4FA;}
+        .comic-chapter-no {font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--ink);display:block;margin-bottom:5px;}
+        .comic-chapter h2 {font-family:Bangers,Impact,sans-serif;font-size:25px;letter-spacing:.035em;}
+        .comic-record {border:2.5px solid var(--ink);background:var(--panel);padding:12px;box-shadow:5px 5px 0 var(--shadow);}
+        .comic-record-heading {display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 15px;background:#6DCEF5;color:#17212b;border:2px solid #17212b;margin-bottom:14px;font-family:Bangers,Impact,sans-serif;font-size:30px;letter-spacing:.035em;}
+        .comic-record-credentials .comic-record-heading {background:#B8E4FA;}
+        .comic-record-heading strong {font-size:34px;grid-row:span 2;}.comic-record-heading small{font:700 13px Pretendard,sans-serif;}
+        .comic-story-label {display:block;font:26px Bangers,Impact,sans-serif;color:var(--ink);letter-spacing:.04em;margin-bottom:7px;}
+        .comic-page-pop {position:fixed;right:8%;top:100px;z-index:35;pointer-events:none;background:#fff;color:#17212b;border:3px solid #17212b;box-shadow:4px 4px 0 #17212b;padding:5px 14px;font:28px Bangers,Impact,sans-serif;transform:rotate(8deg);animation:comicPop .65s ease both;}
+        @keyframes comicPop {0%{opacity:0;transform:scale(.5) rotate(-9deg)}30%{opacity:1;transform:scale(1.1) rotate(8deg)}70%{opacity:1}100%{opacity:0;transform:translateY(-12px) rotate(8deg)}}
+        .animate-page-fade {animation:comicFlip .3s ease-out both;transform-origin:left top;}
+        @keyframes comicFlip {from{opacity:.35;transform:perspective(900px) rotateY(-4deg) translateX(5px)}to{opacity:1;transform:none}}
+        .comic-celebration {position:absolute;left:50%;top:32%;transform:translateX(-50%) rotate(-5deg);background:#6DCEF5;color:#17212b;border:4px solid #17212b;box-shadow:8px 8px 0 #17212b;padding:15px 30px;font:clamp(55px,10vw,100px) Bangers,Impact,sans-serif;text-align:center;animation:comicCelebration 3.4s both;}
+        .comic-celebration small {display:block;font:800 13px Pretendard,sans-serif;letter-spacing:.12em;}
+        @keyframes comicCelebration {0%{opacity:0;transform:translateX(-50%) scale(.2)}12%,75%{opacity:1;transform:translateX(-50%) rotate(-5deg) scale(1)}100%{opacity:0}}
+        .comic-eyes {animation:comicBlink 5s infinite;transform-origin:150px 107px;}@keyframes comicBlink {0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+        .comic-chopsticks {animation:comicEat 1.4s ease-in-out infinite;transform-origin:190px 190px;}@keyframes comicEat {50%{transform:rotate(8deg) translate(-4px,-5px)}}
+        @keyframes comicParticle {0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(100deg)}}
+        .animate-firework-particle {animation:comicParticle 1s ease-out both;clip-path:polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%);box-shadow:none!important;}
+        .animate-firework-flash {animation:comicPop .6s both;}
+        [data-portfolio-theme] .resume-download {border-radius:3px!important;}
+        [data-portfolio-theme="dark"] .comic-cover {color:#e9f6ff;}
+        [data-portfolio-theme="light"] .comic-intro [class*="text-[#CBD5E1]"] {color:#34495b!important;}
+        [data-portfolio-theme="light"] [role="status"].retro-grid-bg {background-color:#B8E4FA;color:#17212b;}
+        [data-portfolio-theme="light"] [role="status"] h1 {color:#6DCEF5!important;-webkit-text-stroke:1.5px #17212b;text-shadow:3px 3px #17212b;}
+        button:focus-visible,a:focus-visible {outline:3px solid #329bc9;outline-offset:4px;}
+        @media(max-width:640px){.comic-cover {gap:22px;}.comic-name{font-size:64px!important;}.comic-page-pop{right:12px;}.comic-record-heading{font-size:25px;}.comic-character-frame{max-width:280px;}}
+        @media(prefers-reduced-motion:reduce){.animate-page-fade,.animate-hero-breathe,.animate-hero-float,.comic-eyes,.comic-chopsticks,.animate-pixel-wave,.animate-walk-across,.animate-walk-bob{animation:none!important;}.comic-page-pop{display:none;}.comic-celebration{animation:none;}.bento-card-interactive:hover{transform:none!important;}}
+
       `}</style>
 
       {/* 최초 접속 웨이브 로딩 화면 */}
@@ -4504,11 +3828,11 @@ export default function App() {
 
       {/* 장식용 배경 픽셀 구름 */}
       <div className="relative flex-1 overflow-x-clip">
-        <ComicCloud
+        <PixelCloud
           className="hidden xl:block absolute top-28 -left-6 w-36 opacity-50 pointer-events-none"
           variant="dark"
         />
-        <ComicCloud
+        <PixelCloud
           className="hidden lg:block absolute top-72 -right-4 w-40 opacity-85 pointer-events-none"
           variant="blue"
         />
@@ -4516,8 +3840,9 @@ export default function App() {
         {/* 메인 컨테이너 */}
         <main
           key={lang + activePage + (selectedProject?.id || "")}
-          className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 sm:pt-9 animate-page-fade"
+          className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-7 sm:pt-9 animate-page-fade"
         >
+          <span className="comic-page-pop" aria-hidden="true">{activePage === "home" ? "HELLO!" : "FLIP!"}</span>
           {activePage === "home" && (
             <HomeView
               onNavigate={handleNavigate}
@@ -4549,7 +3874,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-white">SH Portfolio</span>
             <span>·</span>
-            <span>Retro American Comic Book &amp; Pixel Art</span>
+            <span>Sky Blue Comic Edition · Vol. 01</span>
           </div>
           <div className="flex items-center gap-4">
             <a
