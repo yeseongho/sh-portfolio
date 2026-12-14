@@ -372,7 +372,7 @@ const BASE_ACTIVITIES_DATA = [
   {
     id: "act-1",
     period: "2025.02 ~ 2026.12",
-    status: "ACTIVE",
+    status: "COMPLETED",
     title: "대구FC 대학생 마케터 상상필드 7기~8기",
     role: "대학생 스포츠 마케터",
     description:
@@ -398,6 +398,19 @@ const BASE_ACTIVITIES_DATA = [
     description:
       "대구시의 스마트시티 정책과 도시 혁신 기술을 시민들에게 알리는 홍보 콘텐츠를 기획·제작하며 공공 기술 서비스에 대한 관심을 넓혔습니다.",
     tags: ["Smart City", "Public Tech", "Digital PR"],
+  },
+];
+
+const BASE_CAREER_DATA = [
+  {
+    id: "career-fpt-is",
+    period: "2027.01 (1개월)",
+    status: "COMPLETED",
+    title: "FPT IS 글로벌 인턴십",
+    role: "글로벌 IT 인턴",
+    location: "베트남 다낭",
+    description: "베트남 다낭 FPT IS에서 한 달간 글로벌 IT 인턴십에 참여했습니다.",
+    tags: ["Global Internship", "IT", "Vietnam"],
   },
 ];
 
@@ -537,6 +550,13 @@ const BASE_SKILLS_DATA = [
  */
 
 const ENGLISH = {
+  "인턴 및 직장 경력": "Internships & Work Experience",
+  "대외활동": "Extracurricular Activities",
+  "2027.01 (1개월)": "Jan 2027 (1 month)",
+  "FPT IS 글로벌 인턴십": "FPT IS Global Internship",
+  "글로벌 IT 인턴": "Global IT Intern",
+  "베트남 다낭": "Da Nang, Vietnam",
+  "베트남 다낭 FPT IS에서 한 달간 글로벌 IT 인턴십에 참여했습니다.": "Participated in a one-month global IT internship at FPT IS in Da Nang, Vietnam.",
   "AI로 문제를 해결하고,\n게임처럼 재미있게 개발합니다.": "I solve problems with AI,\nand make development as fun as games.",
   "대구가톨릭대학교": "Daegu Catholic University",
   "3학년": "Junior (Year 3)",
@@ -3748,7 +3768,9 @@ const AwardsView = () => {
 const ActivitiesView = () => {
   const { lang, t } = React.useContext(PortfolioContext);
   const ACTIVITIES_DATA = localize(BASE_ACTIVITIES_DATA, lang);
+  const CAREER_DATA = localize(BASE_CAREER_DATA, lang);
 
+  const [filter, setFilter] = useState("all");
   const [visibleIds, setVisibleIds] = useState({});
   const itemRefs = useRef([]);
 
@@ -3772,7 +3794,7 @@ const ActivitiesView = () => {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [filter]);
 
   return (
     <div className="space-y-8 pb-12">
@@ -3788,13 +3810,31 @@ const ActivitiesView = () => {
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-2" role="group" aria-label={lang === "en" ? "Filter activities" : "활동 분류"}>
+        {[["all", lang === "en" ? "All" : "전체", CAREER_DATA.length + ACTIVITIES_DATA.length], ["career", t("인턴 및 직장 경력"), CAREER_DATA.length], ["external", t("대외활동"), ACTIVITIES_DATA.length]].map(([id, label, count]) => (
+          <button type="button" key={id} aria-pressed={filter === id} onClick={() => setFilter(id)} className="achievement-filter">
+            {label} <span>{count}</span>
+          </button>
+        ))}
+      </div>
+
+      {[
+        { id: "career", label: "인턴 및 직장 경력", icon: Briefcase, items: CAREER_DATA },
+        { id: "external", label: "대외활동", icon: Users, items: ACTIVITIES_DATA },
+      ].filter(({ id }) => filter === "all" || filter === id).map(({ id, label, icon: SectionIcon, items }) => (
+        <section key={id} className="space-y-5" aria-labelledby={`experience-${id}`}>
+          <div className="flex items-center gap-3 border-b border-[#243461] pb-3">
+            <SectionIcon className="w-5 h-5 text-[#81D4FF]" />
+            <h2 id={`experience-${id}`} className="text-lg font-bold text-white">{t(label)}</h2>
+            <span className="text-xs text-[#94A3B8] font-display">{String(items.length).padStart(2, "0")}</span>
+          </div>
       <div className="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#4D7CFE] before:via-[#81D4FF] before:to-[#A78BFA]">
-        {ACTIVITIES_DATA.map((act, idx) => {
+        {items.map((act, idx) => {
           const isVisible = visibleIds[act.id] ?? true;
           return (
             <div
               key={act.id}
-              ref={(el) => (itemRefs.current[idx] = el)}
+              ref={(el) => (itemRefs.current[id === "career" ? idx : CAREER_DATA.length + idx] = el)}
               data-id={act.id}
               style={{ transitionDelay: `${idx * 120}ms` }}
               className={`relative transition-all duration-700 ${
@@ -3835,6 +3875,11 @@ const ActivitiesView = () => {
                   </p>
                 </div>
 
+                {act.location && (
+                  <div className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                    <MapPin className="w-3.5 h-3.5" />{act.location}
+                  </div>
+                )}
                 <p className="text-sm text-[#CBD5E1] leading-relaxed">
                   {act.description}
                 </p>
@@ -3843,9 +3888,9 @@ const ActivitiesView = () => {
                   {act.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 rounded-full text-xs bg-[#0D152C] text-[#94A3B8] border border-[#243461]"
+                      className="activity-hashtag"
                     >
-                      # {tag}
+                      #{tag}
                     </span>
                   ))}
                 </div>
@@ -3854,6 +3899,8 @@ const ActivitiesView = () => {
           );
         })}
       </div>
+        </section>
+      ))}
     </div>
   );
 };
@@ -4126,6 +4173,8 @@ export default function App() {
         .achievement-stat { display:flex; flex-direction:column; align-items:center; padding:16px 6px; border:1px solid #314578; background:#101a34; border-radius:14px; color:#81d4ff; }
         .achievement-slot { flex:1; height:7px; border-radius:2px; }
         .achievement-unlocked { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#86efac; border:1px solid #26734d; border-radius:999px; padding:7px 12px; }
+        .bento-card .activity-hashtag { display:inline-flex; align-items:center; font-size:10px !important; line-height:1.3 !important; font-weight:400; padding:2px 6px; border:1px solid #243461; border-radius:999px; background:transparent; color:#94A3B8; }
+        [data-portfolio-theme=light] .bento-card .activity-hashtag { color:#475569; border-color:#c3d0ed; }
         .achievement-filter { border:1px solid #314578; border-radius:10px; padding:8px 13px; font-size:13px; color:#cbd5e1; background:#131c35; }
         .achievement-filter[aria-pressed=true] { border-color:#81d4ff; background:#213c77; color:#fff; }
         .achievement-card { transition:transform .18s,border-color .18s; }
