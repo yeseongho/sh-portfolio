@@ -1775,6 +1775,8 @@ const BentoMenuIcon = ({ type }) => {
           <rect x="10" y="20" width="16" height="4" fill="#1D4ED8" />
         </svg>
       );
+    case "gallery":
+      return <svg viewBox="0 0 36 28" className="w-11 h-9" shapeRendering="crispEdges"><rect x="3" y="3" width="30" height="22" fill="#60A5FA"/><rect x="6" y="6" width="24" height="16" fill="#172554"/><rect x="23" y="8" width="4" height="4" fill="#FACC15"/><path d="M6 22 L15 11 L22 19 L26 15 L30 22 Z" fill="#7DD3FC"/></svg>;
     case "skills":
     default:
       return (
@@ -2547,6 +2549,7 @@ const Navbar = ({ activePage, onNavigate, theme, setTheme, setLang }) => {
     { id: "research", label: "Research" },
     { id: "awards", label: "Awards" },
     { id: "activities", label: "Activities" },
+    { id: "gallery", label: "Gallery" },
     { id: "contact", label: "Contact" },
   ];
 
@@ -2569,7 +2572,7 @@ const Navbar = ({ activePage, onNavigate, theme, setTheme, setLang }) => {
           </span>
         </button>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label={t("주 메뉴")}>
+        <nav className="hidden xl:flex items-center gap-1" aria-label={t("주 메뉴")}>
           {navItems.map((item) => {
             const isActive =
               activePage === item.id ||
@@ -2609,7 +2612,7 @@ const Navbar = ({ activePage, onNavigate, theme, setTheme, setLang }) => {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label={t("모바일 메뉴 열기")}
           aria-expanded={mobileMenuOpen}
-          className="lg:hidden p-2 rounded-lg bg-[#131C35] border border-[#283863] text-[#F1F5F9] hover:border-[#4D7CFE]"
+          className="xl:hidden p-2 rounded-lg bg-[#131C35] border border-[#283863] text-[#F1F5F9] hover:border-[#4D7CFE]"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -2617,7 +2620,7 @@ const Navbar = ({ activePage, onNavigate, theme, setTheme, setLang }) => {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0D142B] border-b border-[#24335C] px-4 py-3 space-y-1.5">
+        <div className="xl:hidden bg-[#0D142B] border-b border-[#24335C] px-4 py-3 space-y-1.5">
           {navItems.map((item) => {
             const isActive = activePage === item.id;
             return (
@@ -2732,6 +2735,12 @@ const HomeView = ({ onNavigate, onSelectProject, onTriggerFireworks }) => {
       title: "Activities",
       subtitle: t("대외활동 및 경험"),
       icon: "activities",
+    },
+    {
+      id: "gallery",
+      title: "Gallery",
+      subtitle: lang === "en" ? "Photos & project archive" : "활동사진 및 결과물",
+      icon: "gallery",
     },
     {
       id: "skills",
@@ -3765,7 +3774,7 @@ const AwardsView = () => {
 };
 
 // 5-7. ACTIVITIES VIEW (스크롤 기반 순차 타임라인)
-const ActivitiesView = () => {
+const ActivitiesView = ({ onNavigate }) => {
   const { lang, t } = React.useContext(PortfolioContext);
   const ACTIVITIES_DATA = localize(BASE_ACTIVITIES_DATA, lang);
   const CAREER_DATA = localize(BASE_CAREER_DATA, lang);
@@ -3809,6 +3818,8 @@ const ActivitiesView = () => {
           </h1>
         </div>
       </div>
+
+      <button type="button" onClick={() => onNavigate("gallery")} className="bento-card bento-card-interactive w-full p-4 flex items-center gap-4 text-left"><BentoMenuIcon type="gallery"/><div className="flex-1"><h2 className="font-display font-bold text-white">Gallery</h2><p className="text-sm text-slate-400">{lang === "en" ? "Browse activity photos and project outcomes" : "활동사진 및 프로젝트 결과물 보기"}</p></div><ChevronRight className="w-5 h-5 text-[#81D4FF]"/></button>
 
       <div className="flex flex-wrap gap-2" role="group" aria-label={lang === "en" ? "Filter activities" : "활동 분류"}>
         {[["all", lang === "en" ? "All" : "전체", CAREER_DATA.length + ACTIVITIES_DATA.length], ["career", t("인턴 및 직장 경력"), CAREER_DATA.length], ["external", t("대외활동"), ACTIVITIES_DATA.length]].map(([id, label, count]) => (
@@ -4117,6 +4128,53 @@ const ContactView = () => {
  * 6. MAIN APP COMPONENT (전체 상태 및 레이아웃 통합)
  * ============================================================================
  */
+// Gallery: configure these public values after setting up Supabase. Never use a service_role key here.
+const GALLERY_URL = "https://YOUR_PROJECT.supabase.co";
+const GALLERY_KEY = "YOUR_PUBLIC_ANON_KEY";
+const GalleryView = () => {
+  const {lang} = React.useContext(PortfolioContext);
+  const en = lang === "en";
+  const L = (ko, english) => en ? english : ko;
+  const [items,setItems] = useState([]), [filter,setFilter] = useState('all'), [selected,setSelected] = useState(null);
+  const [panel,setPanel] = useState(false), [session,setSession] = useState(null), [email,setEmail] = useState(''), [password,setPassword] = useState('');
+  const [title,setTitle] = useState(''), [category,setCategory] = useState('activities'), [description,setDescription] = useState(''), [file,setFile] = useState(null);
+  const [busy,setBusy] = useState(false), [message,setMessage] = useState('');
+  const configured = !GALLERY_URL.includes('YOUR_PROJECT') && !GALLERY_KEY.includes('YOUR_PUBLIC');
+  const categories = [['all',L('전체','All')],['activities',L('대외활동','Activities')],['internship',L('인턴십','Internship')],['projects',L('프로젝트','Projects')],['awards',L('수상·성과','Awards')],['other',L('기타','Other')]];
+  const request = async (path, options={}, token=GALLERY_KEY) => {
+    const response = await fetch(GALLERY_URL+path,{...options,headers:{apikey:GALLERY_KEY,Authorization:`Bearer ${token}`,...options.headers}});
+    if(!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+    const body = await response.text(); return body ? JSON.parse(body) : null;
+  };
+  const refresh = async () => { if(configured) setItems(await request('/rest/v1/portfolio_gallery?select=*&order=created_at.desc')); };
+  useEffect(()=>{refresh().catch(e=>setMessage(e.message));},[]);
+  const login = async e => {e.preventDefault();setBusy(true);setMessage('');try{
+    const auth=await request('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    const allowed=await request('/rest/v1/rpc/gallery_is_admin',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'},auth.access_token);
+    if(!allowed) throw new Error(L('관리자 계정이 아닙니다.','Not an administrator.'));
+    setSession(auth.access_token);setPassword('');
+  }catch(e){setMessage(e.message);}finally{setBusy(false);}};
+  const upload = async e => {e.preventDefault();const form=e.currentTarget;if(!session||!file)return;setBusy(true);setMessage('');let path;
+    try{const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];if(!ext||file.size>10*1024*1024)throw new Error(L('JPG, PNG, WEBP / 최대 10MB만 가능합니다.','JPG, PNG, WEBP up to 10MB only.'));
+      path=crypto.randomUUID()+'.'+ext;
+      await request('/storage/v1/object/portfolio-gallery/'+path,{method:'POST',headers:{'Content-Type':file.type},body:file},session);
+      try{await request('/rest/v1/portfolio_gallery',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({title:title.trim(),category,description:description.trim(),object_path:path})},session);}catch(e){await request('/storage/v1/object/portfolio-gallery',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[path]})},session).catch(()=>{});throw e;}
+      setTitle('');setDescription('');setFile(null);form.reset();await refresh();setMessage(L('등록 완료','Uploaded'));
+    }catch(e){setMessage(e.message);}finally{setBusy(false);}};
+  const remove = async item => {if(!session||!window.confirm(L('사진을 삭제할까요?','Delete this photo?')))return;setBusy(true);try{await request('/rest/v1/portfolio_gallery?id=eq.'+encodeURIComponent(item.id),{method:'DELETE'},session);await request('/storage/v1/object/portfolio-gallery',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[item.object_path]})},session);await refresh();setSelected(null);}catch(e){setMessage(e.message);await refresh().catch(()=>{});}finally{setBusy(false);}};
+  const url=item=>GALLERY_URL+'/storage/v1/object/public/portfolio-gallery/'+encodeURIComponent(item.object_path);
+  const field='w-full rounded-lg border border-[#40518A] bg-[#10182D] text-white p-3 text-sm';
+  return <div className="space-y-6 pb-12"><div className="flex flex-wrap items-center justify-between gap-3"><div><span className="text-xs tracking-widest text-[#81D4FF]">MEMORY ARCHIVE</span><h1 className="font-pixel text-2xl sm:text-3xl text-white mt-2">Gallery</h1><p className="text-sm text-slate-400 mt-3">{L('활동의 순간과 프로젝트 결과물을 기록합니다.','A collection of activities and project outcomes.')}</p></div><button className="achievement-filter" onClick={()=>{setPanel(!panel);setMessage('');}}>{L('관리자','Admin')}</button></div>
+  {!configured&&<p className="text-sm text-slate-400">{L('사진 저장소 연결 전입니다. 갤러리 화면은 이용할 수 있으며, 사진 등록은 Supabase 연결 후 가능합니다.','Gallery is visible. Connect Supabase to enable uploads.')}</p>}
+  {panel&&<section className="rounded-xl border border-[#40518A] bg-[#171C32] p-4 space-y-3"><h2 className="font-bold text-white">{L('관리자 전용','Administrator only')}</h2>{!session?<form onSubmit={login} className="space-y-3"><input className={field} type="email" placeholder={L('관리자 이메일','Admin email')} value={email} onChange={e=>setEmail(e.target.value)} required/><input className={field} type="password" placeholder={L('비밀번호','Password')} value={password} onChange={e=>setPassword(e.target.value)} required/><button className="achievement-filter" disabled={!configured||busy}>{L('로그인','Sign in')}</button></form>:<><button className="achievement-filter" onClick={()=>{setSession(null);setPassword('');}}>{L('로그아웃','Sign out')}</button><form onSubmit={upload} className="space-y-3"><input className={field} value={title} onChange={e=>setTitle(e.target.value)} placeholder={L('사진 제목','Title')} required maxLength={120}/><select className={field} value={category} onChange={e=>setCategory(e.target.value)}>{categories.slice(1).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select><textarea className={field} value={description} onChange={e=>setDescription(e.target.value)} placeholder={L('활동 설명','Description')} maxLength={2000}/><input className={field} type="file" accept="image/jpeg,image/png,image/webp" required onChange={e=>setFile(e.target.files[0])}/><button className="achievement-filter" disabled={busy}>{L('사진 등록','Upload photo')}</button></form></>}</section>}
+  {message&&<p role="status" className="text-sm text-[#81D4FF] break-words">{message}</p>}
+  <div className="flex flex-wrap gap-2">{categories.map(([id,label])=><button key={id} className="achievement-filter" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{label} {items.filter(x=>id==='all'||x.category===id).length}</button>)}</div>
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">{items.filter(x=>filter==='all'||x.category===filter).map(item=><article key={item.id} className="rounded-xl border border-[#40518A] bg-[#171C32] overflow-hidden"><button className="w-full text-left" onClick={()=>setSelected(item)}><img loading="lazy" src={url(item)} alt={item.title} className="w-full aspect-[4/3] object-cover"/><div className="p-4"><p className="text-xs text-[#81D4FF]">{categories.find(x=>x[0]===item.category)?.[1]}</p><h3 className="font-bold text-white mt-1">{item.title}</h3><p className="text-sm text-slate-400 mt-2 whitespace-pre-wrap">{item.description}</p></div></button>{session&&<button disabled={busy} className="achievement-filter m-3" onClick={()=>remove(item)}>{L('삭제','Delete')}</button>}</article>)}</div>
+  {!items.filter(x=>filter==='all'||x.category===filter).length&&<div className="border border-dashed border-[#40518A] rounded-xl p-12 text-center text-slate-400">{L('아직 등록된 사진이 없습니다. 관리자 로그인 후 사진을 등록할 수 있습니다.','No photos yet.')}</div>}
+  {selected&&<div role="dialog" aria-modal="true" className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4" onClick={()=>setSelected(null)}><div className="max-w-5xl w-full max-h-[95vh] overflow-auto" onClick={e=>e.stopPropagation()}><button className="text-white block ml-auto p-3" onClick={()=>setSelected(null)}>{L('닫기','Close')} ✕</button><img src={url(selected)} alt={selected.title} className="max-h-[75vh] w-full object-contain"/><h2 className="text-white font-bold mt-3">{selected.title}</h2><p className="text-slate-300 whitespace-pre-wrap">{selected.description}</p></div></div>}
+  </div>;
+};
+
 export default function App() {
   const [theme, setTheme] = useState(() => readPreference("sh_theme", "dark", ["dark", "light"]));
   const [lang, setLang] = useState(() => readPreference("sh_lang", "ko", ["ko", "en"]));
@@ -4548,7 +4606,8 @@ export default function App() {
           )}
           {activePage === "research" && <ResearchView />}
           {activePage === "awards" && <AwardsView />}
-          {activePage === "activities" && <ActivitiesView />}
+          {activePage === "activities" && <ActivitiesView onNavigate={handleNavigate} />}
+          {activePage === "gallery" && <GalleryView />}
           {activePage === "skills" && <SkillsView />}
           {activePage === "contact" && <ContactView />}
         </main>
